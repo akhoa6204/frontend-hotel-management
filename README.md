@@ -15,6 +15,7 @@ The interface is split into two focused design systems: a calm, editorial hospit
 ## Contents
 
 - [Highlights](#highlights)
+- [Client UI](#client-ui)
 - [Product Areas](#product-areas)
 - [Tech Stack](#tech-stack)
 - [Application Flow](#application-flow)
@@ -48,6 +49,49 @@ The interface is split into two focused design systems: a calm, editorial hospit
 - Weekly staff scheduling with reusable shift definitions.
 - Promotion, hotel service, review visibility, and employee account management.
 - Separate staff profile and security settings.
+
+## Client UI
+
+The guest side uses the **Gốm lam** design language: white glaze, cobalt blue and arched frames, inspired by Vietnamese blue-and-white ceramics. Each screen is designed for desktop, tablet and mobile.
+
+Screenshots live in [`images/client`](images/client) (`desktop/` 1440px, `tablet/` 834px, `mobile/` 390px). They were captured from the running app with sample data.
+
+### Desktop
+
+<table>
+  <tr><td align="center" valign="top"><strong>Home</strong><br><img src="images/client/desktop/home.jpg" alt="desktop home" width="420"></td><td align="center" valign="top"><strong>Room search</strong><br><img src="images/client/desktop/search.jpg" alt="desktop search" width="420"></td></tr>
+  <tr><td align="center" valign="top"><strong>Room detail</strong><br><img src="images/client/desktop/room-detail.jpg" alt="desktop room-detail" width="420"></td><td align="center" valign="top"><strong>Booking</strong><br><img src="images/client/desktop/booking.jpg" alt="desktop booking" width="420"></td></tr>
+  <tr><td align="center" valign="top"><strong>Payment</strong><br><img src="images/client/desktop/payment.jpg" alt="desktop payment" width="420"></td><td align="center" valign="top"><strong>My bookings</strong><br><img src="images/client/desktop/my-bookings.jpg" alt="desktop my-bookings" width="420"></td></tr>
+  <tr><td align="center" valign="top"><strong>Booking detail</strong><br><img src="images/client/desktop/booking-detail.jpg" alt="desktop booking-detail" width="420"></td><td align="center" valign="top"><strong>Profile</strong><br><img src="images/client/desktop/profile.jpg" alt="desktop profile" width="420"></td></tr>
+  <tr><td align="center" valign="top"><strong>My reviews</strong><br><img src="images/client/desktop/my-reviews.jpg" alt="desktop my-reviews" width="420"></td><td align="center" valign="top"><strong>Sign in</strong><br><img src="images/client/desktop/login.jpg" alt="desktop login" width="420"></td></tr>
+  <tr><td align="center" valign="top"><strong>Register</strong><br><img src="images/client/desktop/register.jpg" alt="desktop register" width="420"></td><td align="center" valign="top"><strong>404</strong><br><img src="images/client/desktop/not-found.jpg" alt="desktop not-found" width="420"></td></tr>
+</table>
+
+### Tablet
+
+<table>
+  <tr><td align="center" valign="top"><strong>Home</strong><br><img src="images/client/tablet/home.jpg" alt="tablet home" width="200"></td><td align="center" valign="top"><strong>Room detail</strong><br><img src="images/client/tablet/room-detail.jpg" alt="tablet room-detail" width="200"></td><td align="center" valign="top"><strong>Booking</strong><br><img src="images/client/tablet/booking.jpg" alt="tablet booking" width="200"></td><td align="center" valign="top"><strong>Booking detail</strong><br><img src="images/client/tablet/booking-detail.jpg" alt="tablet booking-detail" width="200"></td></tr>
+</table>
+
+### Mobile
+
+<table>
+  <tr><td align="center" valign="top"><strong>Home</strong><br><img src="images/client/mobile/home.jpg" alt="mobile home" width="180"></td><td align="center" valign="top"><strong>Room search</strong><br><img src="images/client/mobile/search.jpg" alt="mobile search" width="180"></td><td align="center" valign="top"><strong>Room detail</strong><br><img src="images/client/mobile/room-detail.jpg" alt="mobile room-detail" width="180"></td></tr>
+  <tr><td align="center" valign="top"><strong>Booking</strong><br><img src="images/client/mobile/booking.jpg" alt="mobile booking" width="180"></td><td align="center" valign="top"><strong>Payment</strong><br><img src="images/client/mobile/payment.jpg" alt="mobile payment" width="180"></td><td align="center" valign="top"><strong>My bookings</strong><br><img src="images/client/mobile/my-bookings.jpg" alt="mobile my-bookings" width="180"></td></tr>
+</table>
+
+<details>
+<summary>All tablet and mobile screens</summary>
+
+#### Tablet
+
+<img src="images/client/tablet/home.jpg" alt="tablet home" width="160"> <img src="images/client/tablet/search.jpg" alt="tablet search" width="160"> <img src="images/client/tablet/room-detail.jpg" alt="tablet room-detail" width="160"> <img src="images/client/tablet/booking.jpg" alt="tablet booking" width="160"> <img src="images/client/tablet/payment.jpg" alt="tablet payment" width="160"> <img src="images/client/tablet/my-bookings.jpg" alt="tablet my-bookings" width="160"> <img src="images/client/tablet/booking-detail.jpg" alt="tablet booking-detail" width="160"> <img src="images/client/tablet/profile.jpg" alt="tablet profile" width="160"> <img src="images/client/tablet/my-reviews.jpg" alt="tablet my-reviews" width="160"> <img src="images/client/tablet/login.jpg" alt="tablet login" width="160"> <img src="images/client/tablet/register.jpg" alt="tablet register" width="160"> <img src="images/client/tablet/not-found.jpg" alt="tablet not-found" width="160">
+
+#### Mobile
+
+<img src="images/client/mobile/home.jpg" alt="mobile home" width="160"> <img src="images/client/mobile/search.jpg" alt="mobile search" width="160"> <img src="images/client/mobile/room-detail.jpg" alt="mobile room-detail" width="160"> <img src="images/client/mobile/booking.jpg" alt="mobile booking" width="160"> <img src="images/client/mobile/payment.jpg" alt="mobile payment" width="160"> <img src="images/client/mobile/my-bookings.jpg" alt="mobile my-bookings" width="160"> <img src="images/client/mobile/booking-detail.jpg" alt="mobile booking-detail" width="160"> <img src="images/client/mobile/profile.jpg" alt="mobile profile" width="160"> <img src="images/client/mobile/my-reviews.jpg" alt="mobile my-reviews" width="160"> <img src="images/client/mobile/login.jpg" alt="mobile login" width="160"> <img src="images/client/mobile/register.jpg" alt="mobile register" width="160"> <img src="images/client/mobile/not-found.jpg" alt="mobile not-found" width="160">
+
+</details>
 
 ## Product Areas
 
