@@ -2,6 +2,7 @@ import { Box, Button, Stack, TextField, Typography } from "@mui/material";
 import type { FormEvent } from "react";
 import type { Form } from "../../useAccountProfilePage";
 import { useTranslation } from "react-i18next";
+import { glaze } from "../../../../../clientTheme";
 
 type PasswordField = "password" | "newPassword" | "confirmPassword";
 
@@ -23,14 +24,14 @@ const ChangePasswordTab = ({ form, onChangeField, onSubmit, errors, saving }: Pr
   const { t } = useTranslation("client");
   return (
   <Box component="section" aria-labelledby="account-security-title">
-    <Typography id="account-security-title" component="h2" sx={{ color: "text.primary", fontFamily: 'Georgia, "Times New Roman", serif', fontSize: { xs: 24, sm: 27 } }}>
+    <Typography id="account-security-title" component="h2" variant="h5">
       {t("profile.security.title")}
     </Typography>
     <Typography color="text.secondary" variant="body2" sx={{ mt: 0.65, maxWidth: 600, lineHeight: 1.65 }}>
       {t("profile.security.description")}
     </Typography>
 
-    <Box component="form" onSubmit={onSubmit} noValidate sx={{ mt: 3.5, pt: 3, borderTop: "1px solid", borderColor: "divider" }}>
+    <Box component="form" onSubmit={onSubmit} noValidate sx={{ mt: 3.5, pt: 3, borderTop: `1px dashed ${glaze.dashed}` }}>
       <Stack spacing={2.5}>
         {fields.map((field) => (
           <TextField
@@ -46,7 +47,7 @@ const ChangePasswordTab = ({ form, onChangeField, onSubmit, errors, saving }: Pr
           />
         ))}
         <Stack direction="row" justifyContent="flex-end" sx={{ pt: 1 }}>
-          <Button type="submit" variant="contained" disabled={saving} sx={{ minHeight: 44, width: { xs: 1, sm: "auto" } }}>
+          <Button type="submit" variant="contained" disabled={saving} sx={{ width: { xs: 1, sm: "auto" } }}>
             {saving ? t("profile.actions.updating") : t("profile.actions.changePassword")}
           </Button>
         </Stack>

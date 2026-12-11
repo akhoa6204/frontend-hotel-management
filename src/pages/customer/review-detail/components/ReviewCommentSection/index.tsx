@@ -1,5 +1,6 @@
 import { Box, Button, CircularProgress, Stack, TextField, Typography } from "@mui/material";
 import { useTranslation } from "react-i18next";
+import { glaze, serif } from "../../../../../clientTheme";
 
 interface Props {
   comment: string;
@@ -24,8 +25,8 @@ const ReviewCommentSection = ({
   const displayDate = (value: string) =>
     new Intl.DateTimeFormat(i18n.resolvedLanguage === "en" ? "en-US" : "vi-VN", { day: "2-digit", month: "long", year: "numeric" }).format(new Date(value));
   return (
-  <Box component="section" aria-labelledby="review-comment-title" sx={{ pt: { xs: 4, md: 5 } }}>
-    <Typography id="review-comment-title" component="h2" sx={{ color: "text.primary", fontFamily: 'Georgia, "Times New Roman", serif', fontSize: { xs: 24, md: 28 } }}>
+  <Box component="section" aria-labelledby="review-comment-title" sx={{ mt: 2.5, p: { xs: 2.5, md: 3.5 }, border: `1px solid ${glaze.line}`, borderRadius: "22px", bgcolor: glaze.card }}>
+    <Typography id="review-comment-title" component="h2" variant="h5">
       {t(canEdit ? "reviews.comment.createTitle" : "reviews.comment.viewTitle")}
     </Typography>
     {canEdit ? (
@@ -41,7 +42,7 @@ const ReviewCommentSection = ({
           value={comment}
           onChange={(event) => onChange?.(event.target.value)}
           inputProps={{ "aria-label": t("reviews.comment.aria") }}
-          sx={{ "& .MuiOutlinedInput-root": { bgcolor: "rgba(255,255,255,.55)", borderRadius: 1.5, alignItems: "flex-start" } }}
+         
         />
 
         <Stack
@@ -52,7 +53,8 @@ const ReviewCommentSection = ({
           sx={{
             width: 1,
             mt: 2.5,
-            "& .MuiButton-root": { minHeight: 44, px: 2.75 },
+            display: { xs: "none", md: "flex" },
+            "& .MuiButton-root": { px: 2.75 },
             "& .MuiButton-contained": { width: { xs: 1, sm: "auto" } },
             "& .MuiButton-text": { width: "auto" },
           }}
@@ -65,7 +67,7 @@ const ReviewCommentSection = ({
       </>
     ) : (
       <Box sx={{ mt: 2 }}>
-        <Typography sx={{ color: "#465960", fontSize: { xs: 16, md: 17 }, lineHeight: 1.8, whiteSpace: "pre-wrap", overflowWrap: "anywhere" }}>
+        <Typography sx={{ color: glaze.ink, fontFamily: serif, fontStyle: "italic", fontSize: { xs: 18, md: 20 }, lineHeight: 1.7, whiteSpace: "pre-wrap", overflowWrap: "anywhere" }}>
           {comment || t("reviews.comment.noComment")}
         </Typography>
         {reviewDate && <Typography variant="body2" color="text.secondary" sx={{ mt: 2.25 }}>{t("reviews.comment.reviewDate", { date: displayDate(reviewDate) })}</Typography>}
