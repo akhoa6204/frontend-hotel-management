@@ -21,7 +21,7 @@ const AccountSidebar = () => {
           ariaLabel={t("accountNavigation.aria")}
           value={activePath}
           onChange={goTo}
-          options={accountLinks.map((l) => ({ value: l.to, label: t(l.labelKey) }))}
+          options={accountLinks.map((l) => ({ value: l.to, label: t(l.shortKey) }))}
         />
       </Box>
     </Box>

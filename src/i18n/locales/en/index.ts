@@ -928,6 +928,11 @@ const en = {
       bookings: "Booking History",
       reviews: "Reviews",
       logout: "Log out",
+      short: {
+        profile: "Profile",
+        bookings: "Bookings",
+        reviews: "Reviews",
+      },
     },
     shared: {
       roomCard: {

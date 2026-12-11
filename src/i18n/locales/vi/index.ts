@@ -932,6 +932,11 @@ const vi = {
       bookings: "Lịch sử đặt phòng",
       reviews: "Đánh giá",
       logout: "Đăng xuất",
+      short: {
+        profile: "Hồ sơ",
+        bookings: "Đặt phòng",
+        reviews: "Đánh giá",
+      },
     },
     shared: {
       roomCard: {
