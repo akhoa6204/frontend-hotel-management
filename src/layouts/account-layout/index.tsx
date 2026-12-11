@@ -1,3 +1,4 @@
+import { ClientThemeProvider } from "@components/client-ui";
 import { Footer, Header } from "@components";
 import AccountSidebar from "@components/account-sidebar";
 import { Box, Container } from "@mui/material";
@@ -5,7 +6,7 @@ import { Outlet } from "react-router-dom";
 
 const AccountLayout = () => {
   return (
-    <>
+    <ClientThemeProvider>
       <Header />
       <Box sx={{ bgcolor: "background.default", minHeight: "92vh" }}>
         <Container
@@ -35,7 +36,7 @@ const AccountLayout = () => {
         </Container>
       </Box>
       <Footer />
-    </>
+    </ClientThemeProvider>
   );
 };
 
