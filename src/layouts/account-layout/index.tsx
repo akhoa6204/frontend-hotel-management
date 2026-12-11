@@ -22,10 +22,10 @@ const AccountLayout = () => {
               display: "grid",
               gridTemplateColumns: {
                 xs: "minmax(0, 1fr)",
-                lg: "216px minmax(0, 1fr)",
+                md: "240px minmax(0, 1fr)",
               },
               alignItems: "start",
-              gap: { xs: 3, lg: 4 },
+              gap: { xs: 3, md: 4, lg: 5 },
             }}
           >
             <AccountSidebar />
