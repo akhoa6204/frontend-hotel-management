@@ -1,14 +1,11 @@
 import { useState } from "react";
 import { BgRoom } from "@assets/images";
 import type { BookingResponse } from "@constant/response/BookingResponse";
-import ArrowForwardRoundedIcon from "@mui/icons-material/ArrowForwardRounded";
-import EmailOutlinedIcon from "@mui/icons-material/EmailOutlined";
-import PeopleAltOutlinedIcon from "@mui/icons-material/PeopleAltOutlined";
-import PhoneOutlinedIcon from "@mui/icons-material/PhoneOutlined";
-import PersonOutlineRoundedIcon from "@mui/icons-material/PersonOutlineRounded";
-import { Box, Divider, Stack, Typography } from "@mui/material";
+import { ArchFrame, Eyebrow } from "@components/client-ui";
+import { Box, Stack, Typography } from "@mui/material";
 import { diffNights, fmtVND, formatDate } from "@utils/format";
 import { useTranslation } from "react-i18next";
+import { glaze, serif } from "../../../../../clientTheme";
 
 interface Props {
   booking: BookingResponse;
@@ -16,87 +13,45 @@ interface Props {
 }
 
 const inappropriateImagePattern = /(meme|joke|giphy|tenor|\.gif(?:\?|$))/i;
+const label = { fontSize: 11.5, letterSpacing: ".14em", fontWeight: 600, color: glaze.muted, textTransform: "uppercase" } as const;
 
 const PaymentReservationSummary = ({ booking, finalTotal }: Props) => {
   const { t } = useTranslation("client");
   const [imageFailed, setImageFailed] = useState(false);
-  const suitableImage = booking.room.roomType.roomTypeImages?.find(
+  const roomType = booking.room.roomType;
+  const suitableImage = roomType.roomTypeImages?.find(
     (image) => image.url && !inappropriateImagePattern.test(`${image.url} ${image.alt ?? ""}`),
   );
-  const image = imageFailed || !suitableImage ? BgRoom : suitableImage.url;
   const nights = diffNights(booking.checkInDate, booking.checkOutDate);
 
   return (
-    <Box
-      component="aside"
-      aria-labelledby="payment-reservation-title"
-      sx={{
-        position: { md: "sticky" },
-        top: { md: 96 },
-        overflow: "hidden",
-        bgcolor: "background.paper",
-        border: "1px solid",
-        borderColor: "divider",
-        borderRadius: 2,
-        boxShadow: "0 18px 50px rgba(13,52,66,.09)",
-      }}
-    >
-      <Box sx={{ position: "relative", width: 1, aspectRatio: { xs: "16 / 7", sm: "16 / 6", md: "16 / 9" }, overflow: "hidden", bgcolor: "#e3e0d9" }}>
-        <Box
-          component="img"
-          src={image}
-          alt={suitableImage?.alt || t("payment.summary.roomImageAlt", { room: booking.room.roomType.name })}
-          onError={() => setImageFailed(true)}
-          sx={{ position: "absolute", inset: 0, display: "block", width: 1, height: 1, objectFit: "cover", objectPosition: "center" }}
-        />
-      </Box>
-
-      <Box sx={{ p: { xs: 2.5, sm: 3, md: 3.25 } }}>
-        <Typography id="payment-reservation-title" sx={{ color: "primary.main", letterSpacing: 1.8, fontSize: 11, fontWeight: 750 }}>
-          {t("payment.summary.eyebrow")}
-        </Typography>
-        <Typography component="h2" sx={{ mt: 1, fontFamily: "Georgia, serif", fontSize: { xs: 25, md: 28 }, lineHeight: 1.2, color: "text.primary" }}>
-          {booking.room.roomType.name}
-        </Typography>
-        <Stack direction="row" spacing={1} alignItems="center" sx={{ mt: 1.25, color: "text.secondary" }}>
-          <PeopleAltOutlinedIcon sx={{ fontSize: 19 }} />
-          <Typography variant="body2">
-            {t("payment.summary.capacity")}: {t("payment.summary.guests", { count: booking.room.roomType.capacity })}
-          </Typography>
-        </Stack>
-
-        <Divider sx={{ my: 3 }} />
-
-        <Box sx={{ display: "grid", gridTemplateColumns: "1fr auto 1fr", alignItems: "center", columnGap: 1.5 }}>
-          <Box>
-            <Typography variant="caption" color="text.secondary">{t("payment.summary.checkIn")}</Typography>
-            <Typography fontWeight={700} color="text.primary" sx={{ mt: 0.5, whiteSpace: "nowrap" }}>{formatDate(booking.checkInDate)}</Typography>
-          </Box>
-          <Stack alignItems="center" spacing={0.5} sx={{ minWidth: 64, color: "text.secondary" }}>
-            <ArrowForwardRoundedIcon sx={{ color: "primary.main", fontSize: 21 }} />
-            <Typography variant="caption" sx={{ whiteSpace: "nowrap" }}>{t("payment.summary.nights", { count: nights })}</Typography>
-          </Stack>
-          <Box sx={{ textAlign: "right" }}>
-            <Typography variant="caption" color="text.secondary">{t("payment.summary.checkOut")}</Typography>
-            <Typography fontWeight={700} color="text.primary" sx={{ mt: 0.5, whiteSpace: "nowrap" }}>{formatDate(booking.checkOutDate)}</Typography>
-          </Box>
+    <Box component="aside" aria-labelledby="payment-reservation-title" sx={{ position: { md: "sticky" }, top: { md: 96 }, p: { xs: 2.5, sm: 3 }, bgcolor: glaze.card, border: `1px solid ${glaze.line}`, borderRadius: "22px" }}>
+      <Box sx={{ display: "grid", gridTemplateColumns: "88px minmax(0,1fr)", gap: 2, alignItems: "end" }}>
+        <ArchFrame src={imageFailed || !suitableImage ? BgRoom : suitableImage.url} alt={suitableImage?.alt || t("payment.summary.roomImageAlt", { room: roomType.name })} onImageError={() => setImageFailed(true)} ratio="4 / 5" sx={{ p: "5px" }} />
+        <Box sx={{ minWidth: 0, pb: 0.5 }}>
+          <Box id="payment-reservation-title"><Eyebrow>{t("payment.summary.eyebrow")}</Eyebrow></Box>
+          <Typography variant="h4" component="h2" sx={{ mt: 0.5 }}>{roomType.name}</Typography>
+          <Typography variant="body2" color="text.secondary">{t("payment.summary.capacity")}: {t("payment.summary.guests", { count: roomType.capacity })}</Typography>
         </Box>
-
-        <Divider sx={{ my: 3 }} />
-
-        <Typography component="h3" sx={{ fontSize: 17, fontWeight: 700, color: "text.primary" }}>{t("payment.summary.guestInfo")}</Typography>
-        <Stack spacing={1.1} sx={{ mt: 1.75, color: "text.secondary" }}>
-          <Stack direction="row" spacing={1.1} alignItems="center"><PersonOutlineRoundedIcon sx={{ fontSize: 19 }} /><Typography variant="body2">{booking.guestName}</Typography></Stack>
-          {booking.guestPhone && <Stack direction="row" spacing={1.1} alignItems="center"><PhoneOutlinedIcon sx={{ fontSize: 19 }} /><Typography variant="body2">{booking.guestPhone}</Typography></Stack>}
-          {booking.guestEmail && <Stack direction="row" spacing={1.1} alignItems="center"><EmailOutlinedIcon sx={{ fontSize: 19 }} /><Typography variant="body2" sx={{ overflowWrap: "anywhere" }}>{booking.guestEmail}</Typography></Stack>}
-        </Stack>
-
-        <Divider sx={{ my: 3 }} />
-        <Stack direction="row" justifyContent="space-between" alignItems="baseline" spacing={2}>
-          <Typography color="text.secondary">{t("payment.summary.totalStay")}</Typography>
-          <Typography sx={{ fontSize: 21, fontWeight: 750, color: "text.primary", whiteSpace: "nowrap" }}>{fmtVND(finalTotal)} VND</Typography>
-        </Stack>
       </Box>
+
+      <Box sx={{ my: 2.5, py: 2, borderTop: `1px solid ${glaze.line}`, borderBottom: `1px solid ${glaze.line}`, display: "grid", gridTemplateColumns: "1fr auto 1fr", alignItems: "center", columnGap: 1.5 }}>
+        <Box><Typography sx={label}>{t("payment.summary.checkIn")}</Typography><Typography sx={{ fontFamily: serif, fontSize: 18, whiteSpace: "nowrap" }}>{formatDate(booking.checkInDate)}</Typography></Box>
+        <Box sx={{ px: 1.25, py: 0.5, border: `1px solid ${glaze.lineCool}`, borderRadius: 999, fontSize: 12.5, color: glaze.cobalt, fontWeight: 600, whiteSpace: "nowrap" }}>{t("payment.summary.nights", { count: nights })}</Box>
+        <Box sx={{ textAlign: "right" }}><Typography sx={label}>{t("payment.summary.checkOut")}</Typography><Typography sx={{ fontFamily: serif, fontSize: 18, whiteSpace: "nowrap" }}>{formatDate(booking.checkOutDate)}</Typography></Box>
+      </Box>
+
+      <Typography sx={label}>{t("payment.summary.guestInfo")}</Typography>
+      <Stack spacing={0.5} sx={{ mt: 1, color: "text.secondary" }}>
+        <Typography variant="body2" sx={{ color: glaze.ink, fontWeight: 600 }}>{booking.guestName}</Typography>
+        {booking.guestPhone && <Typography variant="body2">{booking.guestPhone}</Typography>}
+        {booking.guestEmail && <Typography variant="body2" sx={{ overflowWrap: "anywhere" }}>{booking.guestEmail}</Typography>}
+      </Stack>
+
+      <Stack direction="row" justifyContent="space-between" alignItems="baseline" spacing={2} sx={{ mt: 2.5, pt: 2, borderTop: `1px dashed ${glaze.dashed}` }}>
+        <Typography color="text.secondary">{t("payment.summary.totalStay")}</Typography>
+        <Typography sx={{ fontFamily: serif, fontSize: 24, whiteSpace: "nowrap" }}>{fmtVND(finalTotal)} VND</Typography>
+      </Stack>
     </Box>
   );
 };

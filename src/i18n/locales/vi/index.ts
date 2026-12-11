@@ -553,6 +553,8 @@ const vi = {
         eyebrow: "THANH TOÁN ĐẶT PHÒNG",
         title: "Hoàn tất khoản cọc cho kỳ nghỉ của bạn.",
         description: "Kiểm tra lại thông tin kỳ nghỉ và thanh toán khoản cọc để giữ phòng. Trạng thái sẽ được cập nhật sau khi hệ thống xác nhận giao dịch.",
+        titleLead: "Giữ phòng bằng",
+        titleEmphasis: "khoản cọc nhỏ.",
       },
       loading: {
         paymentInfo: "Đang tải thông tin thanh toán...",
@@ -596,6 +598,9 @@ const vi = {
         alt: "Mã QR thanh toán tiền cọc",
         transferContent: "Nội dung chuyển khoản: {{content}}",
         noReload: "Không tải lại trang sau khi thanh toán. Trạng thái được cập nhật tự động khi hệ thống ghi nhận giao dịch.",
+        waiting: "Đang chờ ngân hàng xác nhận. Trang sẽ tự cập nhật.",
+        amountLabel: "Số tiền",
+        contentLabel: "Nội dung chuyển khoản",
       },
       summary: {
         roomImageAlt: "Phòng {{room}}",

@@ -549,6 +549,8 @@ const en = {
         eyebrow: "BOOKING PAYMENT",
         title: "Complete the deposit for your stay.",
         description: "Review your stay details and pay the deposit to hold your room. The status will update after the system confirms the transaction.",
+        titleLead: "Hold your room",
+        titleEmphasis: "with a small deposit.",
       },
       loading: {
         paymentInfo: "Loading payment information...",
@@ -592,6 +594,9 @@ const en = {
         alt: "Deposit payment QR code",
         transferContent: "Transfer description: {{content}}",
         noReload: "Do not reload the page after payment. The status updates automatically when the transaction is recorded.",
+        waiting: "Waiting for the bank to confirm. This page updates by itself.",
+        amountLabel: "Amount",
+        contentLabel: "Transfer reference",
       },
       summary: {
         roomImageAlt: "{{room}} room",
