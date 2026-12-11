@@ -1,12 +1,11 @@
 import { useState } from "react";
 import { BgRoom } from "@assets/images";
 import type { RoomTypeResponse } from "@constant/response/RoomTypeResponse";
-import ArrowForwardRoundedIcon from "@mui/icons-material/ArrowForwardRounded";
-import CheckCircleOutlineRoundedIcon from "@mui/icons-material/CheckCircleOutlineRounded";
-import PeopleAltOutlinedIcon from "@mui/icons-material/PeopleAltOutlined";
-import { Box, Button, Stack, Typography } from "@mui/material";
+import { ArchFrame, StatusPill } from "@components/client-ui";
+import { Box, Button, ButtonBase, Stack, Typography } from "@mui/material";
 import { fmtVND } from "@utils/format";
 import { useTranslation } from "react-i18next";
+import { glaze, serif } from "../../../../../clientTheme";
 
 interface Props {
   room: RoomTypeResponse;
@@ -23,114 +22,95 @@ const SearchRoomResult = ({ room, onViewRoom, onBooking }: Props) => {
     (image) => image.url && !inappropriateImagePattern.test(`${image.url} ${image.alt ?? ""}`),
   );
   const displayPrice = Number(room.basePrice) - Number(room.discountAmount || 0);
-  const canBook = room.isAvailable !== false && Boolean(room.roomId);
+  const soldOut = room.isAvailable === false;
+  const canBook = !soldOut && Boolean(room.roomId);
 
   return (
     <Box
       component="article"
       sx={{
         display: "grid",
-        gridTemplateColumns: { xs: "1fr", md: "minmax(300px, 42%) minmax(0, 1fr)" },
-        minHeight: { md: 330 },
-        bgcolor: "#fff",
-        borderBottom: "1px solid",
-        borderColor: "divider",
-        overflow: "hidden",
+        gridTemplateColumns: { xs: "112px minmax(0,1fr)", sm: "200px minmax(0,1fr)", md: "240px minmax(0,1fr) 220px" },
+        gap: { xs: 2, sm: 3.5 },
+        alignItems: "stretch",
+        p: { xs: 2, sm: 3 },
+        border: `1px solid ${soldOut ? glaze.line : glaze.lineCool}`,
+        borderRadius: "22px",
+        bgcolor: glaze.card,
+        opacity: soldOut ? 0.82 : 1,
+        transition: "border-color .2s",
+        "&:hover": { borderColor: glaze.cobalt },
       }}
     >
-      <Box
-        component="button"
-        type="button"
+      <ButtonBase
         onClick={() => onViewRoom(room.id)}
         aria-label={t("search.roomCard.viewDetailsFor", { room: room.name })}
+        sx={{ display: "block", width: "100%", alignSelf: "start", borderRadius: "999px 999px 0 0" }}
+      >
+        <ArchFrame src={imageFailed || !suitableImage ? BgRoom : suitableImage.url} alt={suitableImage?.alt || room.name} ratio="4 / 5" onImageError={() => setImageFailed(true)} sx={{ p: { xs: "5px", sm: "8px" } }} />
+      </ButtonBase>
+
+      <Stack sx={{ minWidth: 0, justifyContent: "center" }}>
+        <Stack direction="row" spacing={1} alignItems="center" flexWrap="wrap" useFlexGap>
+          <Typography variant="overline" sx={{ color: glaze.cobalt }}>{t("search.roomCard.eyebrow")}</Typography>
+          {soldOut && <StatusPill tone="neutral">{t("search.roomCard.soldOut")}</StatusPill>}
+        </Stack>
+        <Typography component="h3" sx={{ mt: 0.5, fontFamily: serif, fontSize: { xs: 23, sm: 28, md: 32 }, lineHeight: 1.15 }}>
+          {room.name}
+        </Typography>
+        <Typography sx={{ mt: 0.75, fontSize: 14, color: "text.secondary" }}>
+          {t("search.roomCard.capacity", { count: room.capacity })}
+        </Typography>
+        {room.description && (
+          <Typography color="text.secondary" sx={{ mt: 1.5, lineHeight: 1.7, fontSize: { xs: 14, sm: 16 }, display: "-webkit-box", WebkitLineClamp: 2, WebkitBoxOrient: "vertical", overflow: "hidden" }}>
+            {room.description}
+          </Typography>
+        )}
+        {!!room.amenities?.length && (
+          <Stack direction="row" flexWrap="wrap" gap={1} sx={{ mt: 2 }}>
+            {room.amenities.slice(0, 4).map((amenity) => (
+              <StatusPill key={amenity.id} tone="info">{amenity.label}</StatusPill>
+            ))}
+          </Stack>
+        )}
+      </Stack>
+
+      <Stack
+        justifyContent="space-between"
         sx={{
-          position: "relative",
-          alignSelf: { md: "start" },
-          width: 1,
-          height: { md: 330 },
-          aspectRatio: { xs: "4 / 3", md: "auto" },
-          p: 0,
-          border: 0,
-          bgcolor: "#e3e0d9",
-          overflow: "hidden",
-          cursor: "pointer",
-          "&:hover img": { transform: "scale(1.025)" },
-          "&:focus-visible": { outline: "3px solid #2E90FA", outlineOffset: -3 },
+          gridColumn: { xs: "1 / -1", md: "auto" },
+          pt: { xs: 2, md: 0 },
+          pl: { md: 3 },
+          borderTop: { xs: `1px dashed ${glaze.dashed}`, md: "none" },
+          borderLeft: { md: `1px dashed ${glaze.dashed}` },
+          flexDirection: { xs: "column", sm: "row", md: "column" },
+          alignItems: { sm: "center", md: "stretch" },
+          gap: 2,
         }}
       >
-        <Box
-          component="img"
-          src={imageFailed || !suitableImage ? BgRoom : suitableImage.url}
-          alt={suitableImage?.alt || room.name}
-          loading="lazy"
-          onError={() => setImageFailed(true)}
-          sx={{
-            position: "absolute",
-            inset: 0,
-            display: "block",
-            width: 1,
-            height: 1,
-            objectFit: "cover",
-            objectPosition: "center",
-            transition: "transform .45s ease",
-          }}
-        />
-      </Box>
-
-      <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", lg: "minmax(0, 1fr) 190px" }, gap: { xs: 3, lg: 4 }, p: { xs: 3, sm: 4, md: 4.5 } }}>
-        <Stack sx={{ minWidth: 0 }}>
-          <Typography sx={{ color: "primary.main", letterSpacing: 1.8, fontSize: 11, fontWeight: 700 }}>
-            {t("search.roomCard.eyebrow")}
-          </Typography>
-          <Typography component="h2" sx={{ mt: 1, fontFamily: "Georgia, serif", fontSize: { xs: 27, md: 31 }, lineHeight: 1.2, color: "text.primary" }}>
-            {room.name}
-          </Typography>
-          <Stack direction="row" spacing={1} alignItems="center" sx={{ mt: 1.5, color: "text.secondary" }}>
-            <PeopleAltOutlinedIcon fontSize="small" />
-            <Typography variant="body2">{t("search.roomCard.capacity", { count: room.capacity })}</Typography>
-          </Stack>
-
-          {room.description && (
-            <Typography color="text.secondary" sx={{ mt: 2.25, lineHeight: 1.75, display: "-webkit-box", WebkitLineClamp: 2, WebkitBoxOrient: "vertical", overflow: "hidden" }}>
-              {room.description}
+        <Box sx={{ textAlign: { md: "right" } }}>
+          <Typography variant="caption" color="text.secondary">{t("search.roomCard.pricePerNight")}</Typography>
+          {!!room.discountAmount && (
+            <Typography variant="body2" sx={{ color: glaze.dashed, textDecoration: "line-through" }}>
+              {fmtVND(room.basePrice)} ₫
             </Typography>
           )}
-
-          {!!room.amenities?.length && (
-            <Stack direction="row" flexWrap="wrap" columnGap={2.5} rowGap={1.25} sx={{ mt: 2.5 }}>
-              {room.amenities.slice(0, 4).map((amenity) => (
-                <Stack key={amenity.id} direction="row" spacing={.75} alignItems="center" sx={{ color: "text.secondary" }}>
-                  <CheckCircleOutlineRoundedIcon sx={{ fontSize: 18, color: "primary.main" }} />
-                  <Typography variant="body2">{amenity.label}</Typography>
-                </Stack>
-              ))}
-            </Stack>
+          <Typography sx={{ fontFamily: serif, fontSize: { xs: 28, md: 30 }, color: glaze.ink, whiteSpace: "nowrap", lineHeight: 1.2 }}>
+            {fmtVND(displayPrice)} ₫
+          </Typography>
+          {!!room.discountAmount && (
+            <StatusPill tone="success" sx={{ mt: 0.5 }}>{t("search.roomCard.discount", { amount: `${fmtVND(room.discountAmount)} ₫` })}</StatusPill>
           )}
+        </Box>
+        <Stack direction={{ xs: "column", sm: "row", md: "column" }} spacing={1} sx={{ width: { xs: "100%", sm: "auto", md: "100%" } }}>
+          <Button variant="contained" disabled={!canBook} onClick={() => room.roomId && onBooking(room.roomId)}>
+            {soldOut ? t("search.roomCard.soldOut") : t("search.roomCard.selectRoom")}
+          </Button>
+          <Button variant="outlined" onClick={() => onViewRoom(room.id)}>
+            {t("search.roomCard.viewDetails")}
+          </Button>
         </Stack>
-
-        <Stack justifyContent="space-between" alignItems={{ lg: "flex-end" }} sx={{ pt: { lg: 2 }, borderLeft: { lg: "1px solid #e2dfd8" }, pl: { lg: 4 } }}>
-          <Box sx={{ textAlign: { lg: "right" } }}>
-            <Typography variant="caption" color="text.secondary">{t("search.roomCard.pricePerNight")}</Typography>
-            {!!room.discountAmount && (
-              <Typography variant="body2" sx={{ mt: .5, color: "text.disabled", textDecoration: "line-through" }}>
-                {fmtVND(room.basePrice)} ₫
-              </Typography>
-            )}
-            <Typography sx={{ mt: .25, fontSize: { xs: 25, md: 28 }, fontWeight: 700, color: "text.primary", whiteSpace: "nowrap" }}>
-              {fmtVND(displayPrice)} ₫
-            </Typography>
-          </Box>
-
-          <Stack spacing={1.25} sx={{ width: 1, mt: { xs: 3, lg: 5 } }}>
-            <Button variant="contained" disabled={!canBook} onClick={() => room.roomId && onBooking(room.roomId)} sx={{ minHeight: 46, borderRadius: 1 }}>
-              {room.isAvailable === false ? t("search.roomCard.soldOut") : t("search.roomCard.selectRoom")}
-            </Button>
-            <Button variant="text" endIcon={<ArrowForwardRoundedIcon />} onClick={() => onViewRoom(room.id)} sx={{ minHeight: 44 }}>
-              {t("search.roomCard.viewDetails")}
-            </Button>
-          </Stack>
-        </Stack>
-      </Box>
+      </Stack>
     </Box>
   );
 };

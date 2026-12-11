@@ -8,6 +8,7 @@ import CloseRoundedIcon from "@mui/icons-material/CloseRounded";
 import CollectionsOutlinedIcon from "@mui/icons-material/CollectionsOutlined";
 import { Box, Button, Dialog, IconButton, Stack, Typography } from "@mui/material";
 import { useTranslation } from "react-i18next";
+import { glaze } from "../../../../../clientTheme";
 
 interface Props {
   images: RoomTypeImageResponse[];
@@ -109,9 +110,10 @@ const ImageGallery = ({ images, roomName }: Props) => {
         border: 0,
         overflow: "hidden",
         cursor: "zoom-in",
-        bgcolor: "#d8d5ce",
+        bgcolor: glaze.info,
+        borderRadius: main ? "999px 999px 0 0" : "18px",
         "&:hover img": { transform: "scale(1.025)" },
-        "&:focus-visible": { outline: "3px solid #2E90FA", outlineOffset: 2 },
+        "&:focus-visible": { outline: `3px solid ${glaze.cobaltLight}`, outlineOffset: 2 },
       }}
     >
       {failedImages.has(image.url) ? (
@@ -132,9 +134,8 @@ const ImageGallery = ({ images, roomName }: Props) => {
         <Button
           component="span"
           variant="contained"
-          color="inherit"
           startIcon={<CollectionsOutlinedIcon />}
-          sx={{ position: "absolute", right: 18, bottom: 18, bgcolor: "rgba(255,255,255,.94)", color: "#183746", borderRadius: 1 }}
+          sx={{ position: "absolute", right: 18, bottom: 18, bgcolor: glaze.card, color: glaze.cobalt, border: `1px solid ${glaze.cobalt}`, "&:hover": { bgcolor: glaze.bg } }}
         >
           {t("roomDetail.gallery.viewAll")}
         </Button>
@@ -144,10 +145,10 @@ const ImageGallery = ({ images, roomName }: Props) => {
 
   return (
     <>
-      <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", md: supportingImages.length ? "1.65fr 1fr" : "1fr" }, gap: { xs: 1, md: 1.25 }, height: { xs: 360, sm: 440, md: 520 } }}>
+      <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", md: supportingImages.length ? "minmax(0,1.3fr) minmax(0,1fr)" : "minmax(0,560px)" }, justifyContent: "center", gap: { xs: 1, md: 2 }, height: { xs: 420, sm: 520, md: 560 }, maxWidth: { xs: 440, sm: 520, md: "none" }, mx: "auto", p: { xs: "8px 8px 0", md: 0 }, border: { xs: `1px solid ${glaze.cobalt}`, md: "none" }, borderBottom: "none !important", borderRadius: "999px 999px 0 0" }}>
         {imageButton(mainImage, 0, true)}
         {!!supportingImages.length && (
-          <Box sx={{ display: { xs: "none", md: "grid" }, gridTemplateRows: supportingImages.length === 2 ? "1fr 1fr" : "1fr", gap: 1.25, minHeight: 0 }}>
+          <Box sx={{ display: { xs: "none", md: "grid" }, gridTemplateRows: supportingImages.length === 2 ? "1fr 1fr" : "1fr", gap: 2, minHeight: 0 }}>
             {supportingImages.map((image, index) => (
               <Box key={image.url} sx={{ minHeight: 0 }}>
                 {imageButton(image, index + 1)}
@@ -169,8 +170,9 @@ const ImageGallery = ({ images, roomName }: Props) => {
             height: { xs: "100dvh", md: "min(90dvh, 860px)" },
             maxHeight: "none",
             m: { xs: 0, md: 4 },
-            borderRadius: { xs: 0, md: 1.5 },
-            bgcolor: "#091a22",
+            borderRadius: { xs: 0, md: "22px" },
+            border: "none",
+            bgcolor: glaze.ink,
             overflow: "hidden",
           },
         }}
@@ -217,7 +219,7 @@ const ImageGallery = ({ images, roomName }: Props) => {
               </Typography>
             </Box>
 
-            <Box sx={{ flex: "0 0 auto", borderTop: "1px solid rgba(255,255,255,.14)", bgcolor: "#10252e", px: { xs: 2, md: 3 }, py: { xs: 1.5, md: 2 } }}>
+            <Box sx={{ flex: "0 0 auto", borderTop: "1px solid rgba(255,255,255,.14)", bgcolor: "#0E1430", px: { xs: 2, md: 3 }, py: { xs: 1.5, md: 2 } }}>
               <Stack direction="row" spacing={1.25} sx={{ overflowX: "auto", overflowY: "hidden", pb: .5, scrollbarWidth: "thin", overscrollBehaviorInline: "contain" }}>
                 {galleryImages.map((image, index) => {
                   const active = index === activeImageIndex;
@@ -232,7 +234,7 @@ const ImageGallery = ({ images, roomName }: Props) => {
                       onClick={() => setActiveImageIndex(index)}
                       aria-label={t("roomDetail.gallery.viewImage", { index: index + 1 })}
                       aria-current={active ? "true" : undefined}
-                      sx={{ flex: "0 0 auto", width: { xs: 72, sm: 92 }, height: { xs: 52, sm: 66 }, p: 0, border: active ? "2px solid #fff" : "2px solid transparent", borderRadius: .75, overflow: "hidden", bgcolor: "#20343d", opacity: active ? 1 : .62, cursor: "pointer", transition: "opacity .2s ease, border-color .2s ease", "&:hover": { opacity: 1 }, "&:focus-visible": { outline: "3px solid #61aee8", outlineOffset: 2 } }}
+                      sx={{ flex: "0 0 auto", width: { xs: 72, sm: 92 }, height: { xs: 52, sm: 66 }, p: 0, border: active ? "2px solid #fff" : "2px solid transparent", borderRadius: .75, overflow: "hidden", bgcolor: "#1E2750", opacity: active ? 1 : .62, cursor: "pointer", transition: "opacity .2s ease, border-color .2s ease", "&:hover": { opacity: 1 }, "&:focus-visible": { outline: "3px solid #AFC0F0", outlineOffset: 2 } }}
                     >
                       {failedImages.has(image.url) ? (
                         <BrokenImageOutlinedIcon sx={{ color: "rgba(255,255,255,.65)", mt: 1.5 }} />

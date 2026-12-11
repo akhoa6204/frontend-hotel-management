@@ -1,5 +1,5 @@
-import SwapVertRoundedIcon from "@mui/icons-material/SwapVertRounded";
-import { FormControl, MenuItem, Select, Stack, Typography } from "@mui/material";
+import { SegmentedControl } from "@components/client-ui";
+import { Box, Typography } from "@mui/material";
 import { useTranslation } from "react-i18next";
 
 interface Props {
@@ -12,38 +12,26 @@ const SearchResultsHeader = ({ total, sort = "asc", onSortChange }: Props) => {
   const { t } = useTranslation("client");
 
   return (
-  <Stack direction={{ xs: "column", sm: "row" }} justifyContent="space-between" alignItems={{ xs: "flex-start", sm: "center" }} spacing={2.5} sx={{ mb: { xs: 3, md: 4 } }}>
-    <BoxCopy total={total} />
-    <Stack direction="row" spacing={1} alignItems="center">
-      <SwapVertRoundedIcon sx={{ color: "text.secondary", fontSize: 20 }} />
-      <FormControl size="small">
-        <Select
-          aria-label={t("search.sort.label")}
-          value={sort}
-          onChange={(event) => onSortChange(event.target.value as "asc" | "desc")}
-          sx={{ minWidth: 178, bgcolor: "background.paper", borderRadius: 1 }}
-        >
-          <MenuItem value="asc">{t("search.sort.priceAscending")}</MenuItem>
-          <MenuItem value="desc">{t("search.sort.priceDescending")}</MenuItem>
-        </Select>
-      </FormControl>
-    </Stack>
-  </Stack>
-  );
-};
-
-const BoxCopy = ({ total }: { total: number }) => {
-  const { t } = useTranslation("client");
-
-  return (
-  <div>
-    <Typography id="search-results-heading" component="h2" sx={{ fontFamily: "Georgia, serif", fontSize: { xs: 28, md: 34 }, color: "text.primary" }}>
-      {t("search.results.title")}
-    </Typography>
-    <Typography color="text.secondary" sx={{ mt: .75 }}>
-      {t("search.results.count", { count: total })}
-    </Typography>
-  </div>
+    <Box sx={{ display: "flex", flexDirection: { xs: "column", sm: "row" }, justifyContent: "space-between", alignItems: { xs: "stretch", sm: "flex-end" }, gap: 2, mb: { xs: 3, md: 4 } }}>
+      <Box>
+        <Typography id="search-results-heading" variant="h4" component="h2">
+          {t("search.results.title")}
+        </Typography>
+        <Typography color="text.secondary" sx={{ mt: 0.5 }}>
+          {t("search.results.count", { count: total })}
+        </Typography>
+      </Box>
+      <SegmentedControl
+        ariaLabel={t("search.sort.label")}
+        value={sort}
+        onChange={onSortChange}
+        options={[
+          { value: "asc", label: t("search.sort.priceAscending") },
+          { value: "desc", label: t("search.sort.priceDescending") },
+        ]}
+        sx={{ width: { xs: "100%", sm: "auto" } }}
+      />
+    </Box>
   );
 };
 

@@ -137,6 +137,9 @@ const useBooking = () => {
     quoteBooking();
   }, [quoteBooking, room]);
 
+  const [summaryOpen, setSummaryOpen] = useState(false);
+  const toggleSummary = () => setSummaryOpen((v) => !v);
+
   const loadingRoomDetail = loadingRoom || fetchingRoom;
   const loadingCreateBooking = mCreateBooking.isPending;
   return {
@@ -158,7 +161,12 @@ const useBooking = () => {
     loadingQuote,
 
     onSubmit,
+
+    summaryOpen,
+    toggleSummary,
   };
 };
+
+export type BookingState = ReturnType<typeof useBooking>;
 
 export default useBooking;

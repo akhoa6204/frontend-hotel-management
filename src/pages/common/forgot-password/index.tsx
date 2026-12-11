@@ -1,5 +1,6 @@
 import type { AxiosError } from "axios";
 import AuthLayout from "@components/auth/AuthLayout";
+import { glaze } from "../../../clientTheme";
 import GlobalSnackbar from "@components/GlobalSnackbar";
 import useForm from "@hooks/useForm";
 import useSnackbar from "@hooks/useSnackbar";
@@ -53,13 +54,13 @@ const ForgotPasswordPage = () => {
       >
         {requestedEmail ? (
           <Stack spacing={3} alignItems="flex-start">
-            <Box sx={{ display: "grid", placeItems: "center", alignSelf: "center", width: 52, height: 52, borderRadius: "50%", bgcolor: "#edf8f1", color: "#2f7d4a" }}>
+            <Box sx={{ display: "grid", placeItems: "center", alignSelf: "center", width: 52, height: 52, borderRadius: "50%", bgcolor: glaze.successBg, color: glaze.success }}>
               <CheckCircleOutlineRoundedIcon sx={{ fontSize: 30 }} />
             </Box>
             <Typography color="text.secondary" sx={{ lineHeight: 1.7 }}>
               {t("forgotPassword.success.received", { email: requestedEmail })}
             </Typography>
-            <Button component={Link} to="/login" variant="contained" fullWidth sx={{ minHeight: 48, borderRadius: 1.25 }}>
+            <Button component={Link} to="/login" variant="contained" fullWidth>
               {t("forgotPassword.actions.backToLogin")}
             </Button>
           </Stack>
@@ -81,7 +82,7 @@ const ForgotPasswordPage = () => {
                   disabled={mRequestReset.isPending}
                   fullWidth
                 />
-                <Button type="submit" variant="contained" fullWidth disabled={mRequestReset.isPending} sx={{ minHeight: 48, borderRadius: 1.25 }}>
+                <Button type="submit" variant="contained" fullWidth disabled={mRequestReset.isPending}>
                   {mRequestReset.isPending ? t("forgotPassword.actions.sending") : t("forgotPassword.actions.sendInstructions")}
                 </Button>
               </Stack>

@@ -215,6 +215,8 @@ const vi = {
         description: "Một kỳ nghỉ hiện đại, thư thái giữa làn gió biển và năng lượng của thành phố Đà Nẵng.",
         bookStay: "Đặt kỳ nghỉ",
         exploreRooms: "Khám phá phòng",
+        titleLead: "Chạm vào nhịp sống",
+        titleEmphasis: "bên biển.",
       },
       search: {
         formLabel: "Tìm phòng",
@@ -234,6 +236,22 @@ const vi = {
         eyebrow: "KHÔNG GIAN NGHỈ DƯỠNG",
         title: "Phòng dành cho những ngày thật chậm.",
         viewAll: "Xem tất cả hạng phòng",
+        titleLead: "Mỗi khung cửa,",
+        titleEmphasis: "một nhịp nghỉ.",
+        filterLabel: "Lọc theo số khách",
+        filters: {
+          all: "Tất cả",
+          small: "1–2 khách",
+          medium: "3–4 khách",
+          large: "5+ khách",
+        },
+        countAll: "Tất cả {{count}} hạng phòng",
+        countMatch: "Phù hợp · {{count}} hạng phòng",
+        roomMeta: "Tối đa {{count}} khách · từ {{price}}",
+        fromPrice: "từ",
+        viewRoom: "Xem phòng",
+        bookThis: "Tìm ngày cho phòng này",
+        empty: "Chưa có hạng phòng phù hợp với số khách này.",
       },
       roomCard: {
         capacity: "Tối đa {{count}} khách",
@@ -247,6 +265,8 @@ const vi = {
         firstParagraph: "Diamond Sea mang đến một điểm dừng chân thanh lịch bên bờ biển Đà Nẵng — nơi phòng nghỉ tiện nghi, vị trí thuận tiện và sự chăm sóc chân thành cùng tạo nên một hành trình nhẹ nhàng.",
         secondParagraph: "Từ buổi sáng đón nắng trên biển đến một ngày khám phá thành phố, mọi trải nghiệm đều được thiết kế để bạn tận hưởng Đà Nẵng theo nhịp riêng.",
         exploreAmenities: "Khám phá tiện nghi",
+        titleLead: "Một khoảng nghỉ giữa",
+        titleEmphasis: "biển và thành phố.",
       },
       amenities: {
         eyebrow: "TIỆN NGHI ĐẶC TRƯNG",
@@ -272,12 +292,16 @@ const vi = {
         },
         directions: "Xem đường đi",
         imageAlt: "Không gian nghỉ dưỡng và hồ bơi",
+        titleLead: "Đà Nẵng",
+        titleEmphasis: "ngay ngoài ô cửa.",
       },
       cta: {
         eyebrow: "KỲ NGHỈ ĐANG CHỜ BẠN",
         title: "Hành trình Đà Nẵng bắt đầu từ đây.",
         description: "Chọn ngày lưu trú và để Diamond Sea chuẩn bị một không gian thật thoải mái cho bạn.",
         bookStay: "Đặt kỳ nghỉ",
+        titleLead: "Hành trình Đà Nẵng",
+        titleEmphasis: "bắt đầu từ đây.",
       },
     },
     footer: {
@@ -311,12 +335,17 @@ const vi = {
         eyebrow: "KỲ NGHỈ TẠI DIAMOND SEA",
         title: "Chọn không gian nghỉ dành cho bạn.",
         description: "Khám phá các hạng phòng phù hợp với ngày lưu trú và số lượng khách bạn đã chọn.",
+        titleLead: "Chọn không gian",
+        titleEmphasis: "nghỉ dành cho bạn.",
       },
       summary: {
         guests_one: "{{count}} khách",
         guests_other: "{{count}} khách",
         nights_one: "{{count}} đêm",
         nights_other: "{{count}} đêm",
+        edit: "Sửa",
+        done: "Xong",
+        stayLabel: "Kỳ lưu trú của bạn",
       },
       searchForm: {
         formLabel: "Tìm phòng",
@@ -346,6 +375,7 @@ const vi = {
         selectRoom: "Chọn phòng",
         viewDetails: "Xem chi tiết",
         viewDetailsFor: "Xem chi tiết {{room}}",
+        discount: "Giảm {{amount}}",
       },
       legacyRoomCard: {
         imageAlt: "Hình ảnh {{room}}",
@@ -441,6 +471,8 @@ const vi = {
         eyebrow: "HOÀN TẤT ĐẶT PHÒNG",
         title: "Xác nhận kỳ nghỉ của bạn.",
         description: "Kiểm tra thông tin phòng và điền thông tin liên hệ để tiếp tục đến bước thanh toán.",
+        titleLead: "Xác nhận",
+        titleEmphasis: "kỳ nghỉ của bạn.",
       },
       guestInformation: {
         title: "Thông tin khách lưu trú",
@@ -478,6 +510,8 @@ const vi = {
         discount: "Ưu đãi",
         total: "Tổng cộng",
         paymentReviewNote: "Bạn sẽ kiểm tra bước thanh toán trước khi hoàn tất.",
+        showDetails: "Chi tiết",
+        hideDetails: "Thu gọn",
       },
       policies: {
         title: "Quy tắc lưu trú",
@@ -519,6 +553,8 @@ const vi = {
         eyebrow: "THANH TOÁN ĐẶT PHÒNG",
         title: "Hoàn tất khoản cọc cho kỳ nghỉ của bạn.",
         description: "Kiểm tra lại thông tin kỳ nghỉ và thanh toán khoản cọc để giữ phòng. Trạng thái sẽ được cập nhật sau khi hệ thống xác nhận giao dịch.",
+        titleLead: "Giữ phòng bằng",
+        titleEmphasis: "khoản cọc nhỏ.",
       },
       loading: {
         paymentInfo: "Đang tải thông tin thanh toán...",
@@ -562,6 +598,9 @@ const vi = {
         alt: "Mã QR thanh toán tiền cọc",
         transferContent: "Nội dung chuyển khoản: {{content}}",
         noReload: "Không tải lại trang sau khi thanh toán. Trạng thái được cập nhật tự động khi hệ thống ghi nhận giao dịch.",
+        waiting: "Đang chờ ngân hàng xác nhận. Trang sẽ tự cập nhật.",
+        amountLabel: "Số tiền",
+        contentLabel: "Nội dung chuyển khoản",
       },
       summary: {
         roomImageAlt: "Phòng {{room}}",
@@ -893,6 +932,11 @@ const vi = {
       bookings: "Lịch sử đặt phòng",
       reviews: "Đánh giá",
       logout: "Đăng xuất",
+      short: {
+        profile: "Hồ sơ",
+        bookings: "Đặt phòng",
+        reviews: "Đánh giá",
+      },
     },
     shared: {
       roomCard: {
@@ -927,6 +971,13 @@ const vi = {
           CANCELLED: "Đã hủy",
         },
       },
+    },
+    bookingSteps: {
+      label: "Các bước đặt phòng",
+      room: "Chọn phòng",
+      details: "Thông tin",
+      payment: "Thanh toán",
+      current: "Bước hiện tại",
     },
   },
   admin: {

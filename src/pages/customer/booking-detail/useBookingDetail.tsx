@@ -7,6 +7,7 @@ import MyBookingService from "@services/me/booking.service";
 import MyReviewService from "@services/me/review.service";
 import type { BookingCancelRequest } from "@constant/request/BookingCancelRequest";
 import { useTranslation } from "react-i18next";
+import { getBookingReviewAction } from "@utils/bookingReview";
 
 const useBookingDetail = () => {
   const { t } = useTranslation("client");
@@ -94,8 +95,18 @@ const useBookingDetail = () => {
     });
   };
 
+  const canRebook = booking?.status === "CHECKED_OUT" || booking?.status === "CANCELLED";
+  const canCancel = booking?.status === "CONFIRMED";
+  const reviewAction =
+    !booking || loadingReviews ? { type: "none" as const } : getBookingReviewAction(booking, booking.id, existingReview);
+  const hasActions = canCancel || canRebook;
+
   return {
     booking,
+    canRebook,
+    canCancel,
+    reviewAction,
+    hasActions,
     existingReview,
     loadingReviews,
     loadingBooking: isLoading,
@@ -118,4 +129,5 @@ const useBookingDetail = () => {
   };
 };
 
+export type BookingDetailState = ReturnType<typeof useBookingDetail>;
 export default useBookingDetail;

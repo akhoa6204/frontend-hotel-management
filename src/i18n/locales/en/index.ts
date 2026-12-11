@@ -211,6 +211,8 @@ const en = {
         description: "A modern, relaxing stay between the ocean breeze and the energy of Da Nang.",
         bookStay: "Book Your Stay",
         exploreRooms: "Explore Rooms",
+        titleLead: "Find your rhythm",
+        titleEmphasis: "by the sea.",
       },
       search: {
         formLabel: "Search rooms",
@@ -230,6 +232,22 @@ const en = {
         eyebrow: "RESTFUL SPACES",
         title: "Rooms made for unhurried days.",
         viewAll: "View All Room Types",
+        titleLead: "Every window,",
+        titleEmphasis: "a slower pace.",
+        filterLabel: "Filter by guests",
+        filters: {
+          all: "All",
+          small: "1–2 guests",
+          medium: "3–4 guests",
+          large: "5+ guests",
+        },
+        countAll: "All {{count}} room types",
+        countMatch: "Matching · {{count}} room types",
+        roomMeta: "Up to {{count}} guests · from {{price}}",
+        fromPrice: "from",
+        viewRoom: "View room",
+        bookThis: "Find dates for this room",
+        empty: "No room type fits this number of guests yet.",
       },
       roomCard: {
         capacity: "Up to {{count}} guests",
@@ -243,6 +261,8 @@ const en = {
         firstParagraph: "Diamond Sea offers an elegant retreat by the Da Nang coast, where comfortable rooms, a convenient location and thoughtful hospitality come together for an effortless journey.",
         secondParagraph: "From mornings beside the sea to days exploring the city, every experience is designed so you can enjoy Da Nang at your own pace.",
         exploreAmenities: "Explore Amenities",
+        titleLead: "A pause between",
+        titleEmphasis: "the sea and the city.",
       },
       amenities: {
         eyebrow: "SIGNATURE AMENITIES",
@@ -268,12 +288,16 @@ const en = {
         },
         directions: "Get Directions",
         imageAlt: "Hotel retreat and swimming pool",
+        titleLead: "Da Nang,",
+        titleEmphasis: "right outside your window.",
       },
       cta: {
         eyebrow: "YOUR STAY AWAITS",
         title: "Your Da Nang journey starts here.",
         description: "Choose your stay dates and let Diamond Sea prepare a truly comfortable space for you.",
         bookStay: "Book Your Stay",
+        titleLead: "Your Da Nang journey",
+        titleEmphasis: "starts here.",
       },
     },
     footer: {
@@ -307,12 +331,17 @@ const en = {
         eyebrow: "YOUR STAY AT DIAMOND SEA",
         title: "Choose the space for your stay.",
         description: "Explore room types suited to your selected dates and number of guests.",
+        titleLead: "Choose the room",
+        titleEmphasis: "that suits your stay.",
       },
       summary: {
         guests_one: "{{count}} guest",
         guests_other: "{{count}} guests",
         nights_one: "{{count}} night",
         nights_other: "{{count}} nights",
+        edit: "Edit",
+        done: "Done",
+        stayLabel: "Your stay",
       },
       searchForm: {
         formLabel: "Search rooms",
@@ -342,6 +371,7 @@ const en = {
         selectRoom: "Select Room",
         viewDetails: "View Details",
         viewDetailsFor: "View details for {{room}}",
+        discount: "Save {{amount}}",
       },
       legacyRoomCard: {
         imageAlt: "Image of {{room}}",
@@ -437,6 +467,8 @@ const en = {
         eyebrow: "COMPLETE YOUR BOOKING",
         title: "Confirm your stay.",
         description: "Review your room details and enter your contact information to continue to payment.",
+        titleLead: "Confirm",
+        titleEmphasis: "your stay.",
       },
       guestInformation: {
         title: "Guest Information",
@@ -474,6 +506,8 @@ const en = {
         discount: "Discount",
         total: "Total",
         paymentReviewNote: "You'll review the payment step before completing your booking.",
+        showDetails: "Details",
+        hideDetails: "Hide",
       },
       policies: {
         title: "Stay Rules",
@@ -515,6 +549,8 @@ const en = {
         eyebrow: "BOOKING PAYMENT",
         title: "Complete the deposit for your stay.",
         description: "Review your stay details and pay the deposit to hold your room. The status will update after the system confirms the transaction.",
+        titleLead: "Hold your room",
+        titleEmphasis: "with a small deposit.",
       },
       loading: {
         paymentInfo: "Loading payment information...",
@@ -558,6 +594,9 @@ const en = {
         alt: "Deposit payment QR code",
         transferContent: "Transfer description: {{content}}",
         noReload: "Do not reload the page after payment. The status updates automatically when the transaction is recorded.",
+        waiting: "Waiting for the bank to confirm. This page updates by itself.",
+        amountLabel: "Amount",
+        contentLabel: "Transfer reference",
       },
       summary: {
         roomImageAlt: "{{room}} room",
@@ -889,6 +928,11 @@ const en = {
       bookings: "Booking History",
       reviews: "Reviews",
       logout: "Log out",
+      short: {
+        profile: "Profile",
+        bookings: "Bookings",
+        reviews: "Reviews",
+      },
     },
     shared: {
       roomCard: {
@@ -923,6 +967,13 @@ const en = {
           CANCELLED: "Cancelled",
         },
       },
+    },
+    bookingSteps: {
+      label: "Booking steps",
+      room: "Choose room",
+      details: "Details",
+      payment: "Payment",
+      current: "Current step",
     },
   },
   admin: {

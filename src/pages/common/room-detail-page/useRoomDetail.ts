@@ -4,6 +4,7 @@ import { useQuery } from "@tanstack/react-query";
 import { buildDefaultSearchParams } from "@utils/dateRange";
 import type { SearchBookingFilter } from "@constant/internal/SearchBookingFilter";
 import { useEffect, useState } from "react";
+import dayjs, { type Dayjs } from "dayjs";
 import { useNavigate, useParams } from "react-router-dom";
 
 const useRoomDetail = () => {
@@ -78,12 +79,35 @@ const useRoomDetail = () => {
     .filter((relatedRoom) => relatedRoom.id !== Number(id))
     .slice(0, 3);
 
+  const today = dayjs().startOf("day");
+  const [stayStart, setStayStart] = useState<Dayjs>(today);
+  const [stayEnd, setStayEnd] = useState<Dayjs>(today.add(1, "day"));
+  const [guests, setGuests] = useState(2);
+  const maxGuests = room?.capacity ?? 1;
+  const selectedGuests = Math.min(guests, maxGuests);
+  const nightlyPrice = room ? Number(room.basePrice) - Number(room.discountAmount || 0) : 0;
+
+  const onChangeStayStart = (date: Dayjs | null) => {
+    if (!date) return;
+    const nextStart = date.startOf("day");
+    setStayStart(nextStart);
+    if (!stayEnd.isAfter(nextStart)) setStayEnd(nextStart.add(1, "day"));
+  };
+  const onChangeStayEnd = (date: Dayjs | null) => date && setStayEnd(date.startOf("day"));
+
   const handleBookingRoom = (selection?: SearchBookingFilter) => {
     const dateRange = selection ?? buildDefaultSearchParams(room?.capacity);
     navigate("/search", {
       state: { ...dateRange, roomTypeId: Number(id) },
     });
   };
+
+  const checkAvailability = () =>
+    handleBookingRoom({
+      startDate: stayStart.format("YYYY-MM-DD"),
+      endDate: stayEnd.format("YYYY-MM-DD"),
+      capacity: selectedGuests,
+    });
 
   const handleRelatedRoomBooking = (roomTypeId: number, capacity: number) => {
     navigate("/search", {
@@ -112,7 +136,19 @@ const useRoomDetail = () => {
     handleChangePage,
     handleBookingRoom,
     handleRelatedRoomBooking,
+
+    today,
+    stayStart,
+    stayEnd,
+    selectedGuests,
+    maxGuests,
+    nightlyPrice,
+    onChangeStayStart,
+    onChangeStayEnd,
+    onChangeGuests: setGuests,
+    checkAvailability,
   };
 };
 
+export type RoomDetailState = ReturnType<typeof useRoomDetail>;
 export default useRoomDetail;

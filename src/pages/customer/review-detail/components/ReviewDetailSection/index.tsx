@@ -2,6 +2,7 @@ import { Box, Rating, Typography } from "@mui/material";
 import type { SyntheticEvent } from "react";
 import type { RatingField, ReviewForm, ReviewFormErrors } from "../../useReviewDetail";
 import { useTranslation } from "react-i18next";
+import { glaze } from "../../../../../clientTheme";
 
 const DETAIL_FIELDS: { key: Exclude<RatingField, "overall">; labelKey: string }[] = [
   { key: "amenities", labelKey: "reviews.criteria.amenities" },
@@ -27,8 +28,8 @@ const ReviewDetailSection = ({ values, canEdit = true, errors = {}, onChangeFiel
     };
 
   return (
-    <Box component="section" aria-labelledby="detail-rating-title" sx={{ py: { xs: 4, md: 5 }, borderBottom: "1px solid", borderColor: "divider" }}>
-      <Typography id="detail-rating-title" component="h2" sx={{ color: "text.primary", fontFamily: 'Georgia, "Times New Roman", serif', fontSize: { xs: 24, md: 28 } }}>
+    <Box component="section" aria-labelledby="detail-rating-title" sx={{ mt: 2.5, p: { xs: 2.5, md: 3.5 }, border: `1px solid ${glaze.line}`, borderRadius: "22px", bgcolor: glaze.card }}>
+      <Typography id="detail-rating-title" component="h2" variant="h5">
         {t("reviews.criteria.title")}
       </Typography>
       <Typography color="text.secondary" sx={{ mt: 0.75, mb: 3, lineHeight: 1.65 }}>
@@ -39,16 +40,16 @@ const ReviewDetailSection = ({ values, canEdit = true, errors = {}, onChangeFiel
         {DETAIL_FIELDS.map(({ key, labelKey }) => {
           const label = t(labelKey);
           return (
-          <Box key={key}>
+          <Box key={key} sx={{ pb: 1.5, borderBottom: `1px solid ${glaze.lineSoft}` }}>
             <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", sm: "minmax(112px, 1fr) auto" }, alignItems: { sm: "center" }, gap: { xs: 0.75, sm: 1.5 } }}>
-              <Typography color="#263F49" fontWeight={600}>{label}</Typography>
+              <Typography fontWeight={600}>{label}</Typography>
               <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
                 <Rating
                   value={values[key]}
                   readOnly={!canEdit}
                   aria-label={t("reviews.rating.criterionAria", { label, value: values[key] })}
                   onChange={handleRatingChange(key)}
-                  sx={{ color: "#B78945", fontSize: { xs: 29, sm: 27 }, "& .MuiRating-iconEmpty": { color: "rgba(183, 137, 69, .25)" } }}
+                  sx={{ color: glaze.cobalt, fontSize: { xs: 32, sm: 28 }, "& .MuiRating-iconEmpty": { color: glaze.line } }}
                 />
                 {!canEdit && <Typography variant="body2" fontWeight={700} color="text.primary">{values[key]}/5</Typography>}
               </Box>

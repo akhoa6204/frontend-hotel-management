@@ -1,7 +1,7 @@
 import { GlobalSnackbar } from "@components";
 import ArrowBackRounded from "@mui/icons-material/ArrowBackRounded";
-import ErrorOutlineRounded from "@mui/icons-material/ErrorOutlineRounded";
-import { Box, Button, Skeleton, Stack, Typography } from "@mui/material";
+import { Box, Button, CircularProgress, Skeleton } from "@mui/material";
+import { PageTitle, StateNotice, StickyActionBar } from "@components/client-ui";
 import ReviewCommentSection from "./components/ReviewCommentSection";
 import ReviewDetailSection from "./components/ReviewDetailSection";
 import ReviewOverallSection from "./components/ReviewOverallSection";
@@ -46,18 +46,12 @@ const ReviewDetailPage = () => {
 
   if (isError || !form || !booking) {
     return (
-      <Stack minHeight={420} alignItems="center" justifyContent="center" textAlign="center" spacing={2}>
-        <ErrorOutlineRounded sx={{ color: "text.secondary", fontSize: 38 }} />
-        <Box>
-          <Typography component="h1" sx={{ color: "text.primary", fontFamily: 'Georgia, "Times New Roman", serif', fontSize: 28 }}>
-            {t(mode === "create" ? "reviews.states.stayLoadError" : "reviews.states.reviewNotFound")}
-          </Typography>
-          <Typography color="text.secondary" sx={{ mt: 0.75 }}>
-            {t("reviews.states.unavailableDescription")}
-          </Typography>
-        </Box>
-        <Button onClick={onBack} startIcon={<ArrowBackRounded />}>{t("reviews.actions.myReviews")}</Button>
-      </Stack>
+      <StateNotice
+        tone="error"
+        title={t(mode === "create" ? "reviews.states.stayLoadError" : "reviews.states.reviewNotFound")}
+        description={t("reviews.states.unavailableDescription")}
+        action={<Button variant="outlined" onClick={onBack} startIcon={<ArrowBackRounded />}>{t("reviews.actions.myReviews")}</Button>}
+      />
     );
   }
 
@@ -65,23 +59,16 @@ const ReviewDetailPage = () => {
 
   return (
     <Box sx={{ width: 1, pb: { xs: 5, md: 7 } }}>
-      <Button onClick={onBack} startIcon={<ArrowBackRounded />} sx={{ color: "text.secondary", px: 0, mb: { xs: 2.5, md: 3.25 } }}>
+      <Button onClick={onBack} startIcon={<ArrowBackRounded />} variant="text" sx={{ px: 0, mb: { xs: 1.5, md: 2.5 } }}>
         {t("reviews.actions.myReviews")}
       </Button>
 
-      <Box component="header" sx={{ mb: { xs: 3, md: 4 }, textAlign: { xs: "center", sm: "left" } }}>
-        <Typography sx={{ color: "primary.main", fontSize: 12, fontWeight: 700, letterSpacing: ".16em", mb: 1 }}>
-          {t("reviews.detail.eyebrow")}
-        </Typography>
-        <Typography component="h1" sx={{ color: "text.primary", fontFamily: 'Georgia, "Times New Roman", serif', fontSize: { xs: 32, md: 44 }, lineHeight: 1.14 }}>
-          {t(canEdit ? "reviews.detail.createTitle" : "reviews.detail.viewTitle")}
-        </Typography>
-        <Typography color="text.secondary" sx={{ mt: 1.1, maxWidth: 720, mx: { xs: "auto", sm: 0 }, lineHeight: 1.7 }}>
-          {canEdit
-            ? t("reviews.detail.createDescription")
-            : t("reviews.detail.viewDescription")}
-        </Typography>
-      </Box>
+      <PageTitle
+        eyebrow={t("reviews.detail.eyebrow")}
+        title={t(canEdit ? "reviews.detail.createTitle" : "reviews.detail.viewTitle")}
+        description={canEdit ? t("reviews.detail.createDescription") : t("reviews.detail.viewDescription")}
+        sx={{ mb: { xs: 3, md: 4 } }}
+      />
 
       <ReviewStayOverview booking={booking} />
 
@@ -108,6 +95,15 @@ const ReviewDetailPage = () => {
           submitting={isSubmitting}
         />
       </Box>
+
+      {canEdit && (
+        <StickyActionBar>
+          <Button variant="text" onClick={onCancel} disabled={isSubmitting}>{t("reviews.actions.cancel")}</Button>
+          <Button variant="contained" onClick={handleSubmit} disabled={isSubmitting} startIcon={isSubmitting ? <CircularProgress size={17} color="inherit" /> : undefined} sx={{ flex: 1 }}>
+            {isSubmitting ? t("reviews.actions.submitting") : t("reviews.actions.submit")}
+          </Button>
+        </StickyActionBar>
+      )}
 
       <GlobalSnackbar alert={alert} closeSnackbar={closeSnackbar} />
     </Box>

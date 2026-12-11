@@ -1,5 +1,6 @@
 import { Box, Rating, Typography } from "@mui/material";
 import { useTranslation } from "react-i18next";
+import { glaze } from "../../../../../clientTheme";
 
 interface Props {
   overall: number;
@@ -11,11 +12,11 @@ interface Props {
 const ReviewOverallSection = ({ overall, canEdit = false, error, onChange }: Props) => {
   const { t } = useTranslation("client");
   return (
-  <Box component="section" aria-labelledby="overall-rating-title" sx={{ py: { xs: 4, md: 5 }, borderBottom: "1px solid", borderColor: "divider", textAlign: "center" }}>
+  <Box component="section" aria-labelledby="overall-rating-title" sx={{ mt: 2.5, p: { xs: 3, md: 4 }, border: `1px solid ${glaze.cobalt}`, borderRadius: "22px", bgcolor: glaze.card, textAlign: "center" }}>
     <Typography
       id="overall-rating-title"
       component="h2"
-      sx={{ color: "text.primary", fontFamily: 'Georgia, "Times New Roman", serif', fontSize: { xs: 26, md: 32 }, lineHeight: 1.25 }}
+      variant="h4"
     >
       {t(canEdit ? "reviews.overall.createTitle" : "reviews.overall.viewTitle")}
     </Typography>
@@ -31,7 +32,7 @@ const ReviewOverallSection = ({ overall, canEdit = false, error, onChange }: Pro
         onChange={(_, value) => {
           if (canEdit && value !== null) onChange?.(value);
         }}
-        sx={{ color: "#B78945", fontSize: { xs: 38, sm: 42 }, "& .MuiRating-iconEmpty": { color: "rgba(183, 137, 69, .28)" } }}
+        sx={{ color: glaze.cobalt, fontSize: { xs: 44, sm: 46 }, "& .MuiRating-iconEmpty": { color: glaze.line } }}
       />
       <Typography aria-live="polite" sx={{ color: "text.primary", fontWeight: 700 }}>
         {overall}/5

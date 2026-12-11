@@ -1,3 +1,4 @@
+import { ClientThemeProvider } from "@components/client-ui";
 import { Footer, Header } from "@components";
 import AccountSidebar from "@components/account-sidebar";
 import { Box, Container } from "@mui/material";
@@ -5,7 +6,7 @@ import { Outlet } from "react-router-dom";
 
 const AccountLayout = () => {
   return (
-    <>
+    <ClientThemeProvider>
       <Header />
       <Box sx={{ bgcolor: "background.default", minHeight: "92vh" }}>
         <Container
@@ -21,10 +22,10 @@ const AccountLayout = () => {
               display: "grid",
               gridTemplateColumns: {
                 xs: "minmax(0, 1fr)",
-                lg: "216px minmax(0, 1fr)",
+                md: "240px minmax(0, 1fr)",
               },
               alignItems: "start",
-              gap: { xs: 3, lg: 4 },
+              gap: { xs: 3, md: 4, lg: 5 },
             }}
           >
             <AccountSidebar />
@@ -35,7 +36,7 @@ const AccountLayout = () => {
         </Container>
       </Box>
       <Footer />
-    </>
+    </ClientThemeProvider>
   );
 };
 

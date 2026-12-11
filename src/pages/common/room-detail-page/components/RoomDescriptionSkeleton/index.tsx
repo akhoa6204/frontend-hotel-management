@@ -18,7 +18,7 @@ export default function RoomDescriptionSkeleton() {
           <Box
             sx={{
               borderRadius: 2,
-              border: "1px solid #eee",
+              border: "1px solid #E3E1D8",
               p: 2.5,
               mb: 2.5,
             }}
@@ -38,7 +38,7 @@ export default function RoomDescriptionSkeleton() {
           </Box>
 
           {/* Mô tả */}
-          <Box sx={{ borderRadius: 2, border: "1px solid #eee", p: 2.5 }}>
+          <Box sx={{ borderRadius: 2, border: "1px solid #E3E1D8", p: 2.5 }}>
             <Skeleton variant="text" width={180} height={28} sx={{ mb: 1 }} />
             <Skeleton variant="text" height={20} width="95%" />
             <Skeleton variant="text" height={20} width="90%" />

@@ -7,14 +7,15 @@ import { Box, Stack, Typography } from "@mui/material";
 import { formatTime } from "@utils/format";
 import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
+import { glaze } from "../../../../../clientTheme";
 
 interface Props { booking: BookingResponse }
 
 const Detail = ({ icon, label, value }: { icon: ReactNode; label: string; value: string }) => (
   <Stack direction="row" spacing={1.5} alignItems="flex-start">
-    <Box sx={{ color: "primary.main", mt: .1 }}>{icon}</Box>
+    <Box sx={{ color: glaze.cobalt, mt: .1 }}>{icon}</Box>
     <Box>
-      <Typography fontSize={12} color="text.secondary" sx={{ textTransform: "uppercase", letterSpacing: ".08em" }}>{label}</Typography>
+      <Typography sx={{ fontSize: 11.5, fontWeight: 600, color: glaze.muted, textTransform: "uppercase", letterSpacing: ".14em" }}>{label}</Typography>
       <Typography mt={.4} sx={{ overflowWrap: "anywhere" }}>{value}</Typography>
     </Box>
   </Stack>
@@ -24,10 +25,10 @@ const BookingInformation = ({ booking }: Props) => {
   const { t } = useTranslation("client");
   const arrivalTime = formatTime(booking.estimatedArrivalTime);
   return (
-    <Box component="section" sx={{ minWidth: 0, height: 1 }}>
-      <Typography component="h2" sx={{ fontFamily: 'Georgia, "Times New Roman", serif', color: "text.primary", fontSize: 27, mb: 1 }}>{t("bookingDetail.information.title")}</Typography>
-      <Typography color="text.secondary" sx={{ mb: 3 }}>{t("bookingDetail.information.description")}</Typography>
-      <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", sm: "1fr 1fr" }, gap: { xs: 2.5, sm: 3.5 }, py: 3, borderTop: "1px solid", borderBottom: "1px solid", borderColor: "divider" }}>
+    <Box component="section" sx={{ minWidth: 0, height: 1, p: { xs: 2.5, sm: 3 }, border: `1px solid ${glaze.line}`, borderRadius: "22px", bgcolor: glaze.card }}>
+      <Typography variant="h5" component="h2" sx={{ mb: 0.75 }}>{t("bookingDetail.information.title")}</Typography>
+      <Typography color="text.secondary" sx={{ mb: 2.5, fontSize: 15 }}>{t("bookingDetail.information.description")}</Typography>
+      <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", sm: "1fr 1fr" }, gap: { xs: 2.5, sm: 3.5 }, pt: 2.5, borderTop: `1px dashed ${glaze.dashed}` }}>
         <Detail icon={<PersonOutlineRounded fontSize="small" />} label={t("bookingDetail.information.guest")} value={booking.guestName} />
         <Detail icon={<PhoneOutlined fontSize="small" />} label={t("bookingDetail.information.phone")} value={booking.guestPhone} />
         <Detail icon={<EmailOutlined fontSize="small" />} label={t("bookingDetail.information.email")} value={booking.guestEmail} />

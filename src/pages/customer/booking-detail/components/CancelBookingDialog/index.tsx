@@ -1,19 +1,8 @@
-import CloseRounded from "@mui/icons-material/CloseRounded";
-import {
-  Box,
-  Button,
-  CircularProgress,
-  Dialog,
-  DialogActions,
-  DialogContent,
-  DialogTitle,
-  IconButton,
-  Stack,
-  TextField,
-  Typography,
-} from "@mui/material";
+import { ResponsiveSheet } from "@components/client-ui";
+import { Box, Button, CircularProgress, Stack, TextField, Typography } from "@mui/material";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { glaze } from "../../../../../clientTheme";
 
 interface Props {
   open: boolean;
@@ -24,14 +13,8 @@ interface Props {
   loading: boolean;
 }
 
-const CancelBookingDialog = ({
-  open,
-  onClose,
-  onConfirm,
-  reason,
-  onChangeReason,
-  loading,
-}: Props) => {
+/** Asks for a reason before cancelling. Dialog on desktop, bottom sheet on tablet and phone. */
+const CancelBookingDialog = ({ open, onClose, onConfirm, reason, onChangeReason, loading }: Props) => {
   const { t } = useTranslation("client");
   const [reasonError, setReasonError] = useState(false);
 
@@ -53,74 +36,17 @@ const CancelBookingDialog = ({
   };
 
   return (
-    <Dialog
-      open={open}
-      onClose={loading ? undefined : onClose}
-      aria-labelledby="cancel-booking-dialog-title"
-      maxWidth={false}
-      fullWidth
-      slotProps={{
-        backdrop: { sx: { bgcolor: "rgba(15, 28, 33, 0.42)" } },
-        paper: {
-          sx: {
-            width: { xs: "calc(100% - 32px)", sm: 560 },
-            maxWidth: 560,
-            m: { xs: 2, sm: 3 },
-            borderRadius: 2,
-            bgcolor: "#FCFBF8",
-            boxShadow: "0 20px 55px rgba(18, 42, 51, 0.18)",
-            overflow: "hidden",
-          },
-        },
-      }}
-    >
-      <DialogTitle
-        id="cancel-booking-dialog-title"
-        sx={{
-          px: { xs: 2.5, sm: 3.5 },
-          pt: { xs: 2.5, sm: 3 },
-          pb: 0,
-          pr: { xs: 7, sm: 8 },
-          color: "text.primary",
-          fontFamily: 'Georgia, "Times New Roman", serif',
-          fontSize: { xs: 22, sm: 24 },
-          lineHeight: 1.25,
-        }}
-      >
-        {t("bookingDetail.cancelDialog.title")}
-      </DialogTitle>
+    <ResponsiveSheet open={open} onClose={loading ? () => undefined : onClose} aria-labelledby="cancel-booking-dialog-title">
+      <Box sx={{ px: { xs: 2.5, sm: 3.5 }, pt: { xs: 1.5, md: 3.5 }, pb: 3 }}>
+        <Typography id="cancel-booking-dialog-title" variant="h4" component="h2">{t("bookingDetail.cancelDialog.title")}</Typography>
+        <Box sx={{ mt: 2, p: 1.75, borderRadius: "14px", bgcolor: glaze.errorBg, border: `1px solid #EDCFCA` }}>
+          <Typography sx={{ fontWeight: 600, color: glaze.error }}>{t("bookingDetail.cancelDialog.confirmation")}</Typography>
+          <Typography variant="body2" color="text.secondary" sx={{ mt: 0.5, lineHeight: 1.65 }}>{t("bookingDetail.cancelDialog.description")}</Typography>
+        </Box>
 
-      <IconButton
-        onClick={onClose}
-        disabled={loading}
-        aria-label={t("bookingDetail.cancelDialog.closeAria")}
-        sx={{
-          position: "absolute",
-          right: { xs: 12, sm: 18 },
-          top: { xs: 12, sm: 18 },
-          width: 40,
-          height: 40,
-          color: "text.secondary",
-          "&:hover": { bgcolor: "rgba(23, 60, 75, 0.06)", color: "text.primary" },
-        }}
-      >
-        <CloseRounded fontSize="small" />
-      </IconButton>
-
-      <DialogContent sx={{ px: { xs: 2.5, sm: 3.5 }, pt: 1.25, pb: 0 }}>
-        <Typography sx={{ color: "#263F49", fontWeight: 600, mb: 0.5 }}>
-          {t("bookingDetail.cancelDialog.confirmation")}
-        </Typography>
-        <Typography variant="body2" color="text.secondary" sx={{ lineHeight: 1.65, mb: 2.5 }}>
-          {t("bookingDetail.cancelDialog.description")}
-        </Typography>
-
-        <Stack spacing={0.85}>
+        <Stack spacing={0.75} sx={{ mt: 2.5 }}>
           <Typography component="label" htmlFor="cancel-booking-reason" variant="body2" fontWeight={600}>
-            {t("bookingDetail.cancelDialog.reasonLabel")}{" "}
-            <Box component="span" sx={{ color: "error.main" }} aria-hidden>
-              *
-            </Box>
+            {t("bookingDetail.cancelDialog.reasonLabel")} <Box component="span" sx={{ color: glaze.error }} aria-hidden>*</Box>
           </Typography>
           <TextField
             id="cancel-booking-reason"
@@ -134,49 +60,17 @@ const CancelBookingDialog = ({
             value={reason}
             onChange={(event) => handleReasonChange(event.target.value)}
             disabled={loading}
-            inputProps={{ "aria-describedby": reasonError ? "cancel-booking-reason-helper-text" : undefined }}
-            sx={{
-              "& .MuiOutlinedInput-root": {
-                borderRadius: 1.5,
-                bgcolor: "rgba(255,255,255,.72)",
-                fontSize: 14,
-                alignItems: "flex-start",
-                "& fieldset": { borderColor: "rgba(23, 60, 75, 0.16)" },
-                "&:hover fieldset": { borderColor: "rgba(23, 60, 75, 0.30)" },
-                "&.Mui-focused fieldset": { borderWidth: 1.5 },
-              },
-              "& .MuiFormHelperText-root": { mx: 0, mt: 0.65, minHeight: 18, fontSize: 12 },
-            }}
           />
         </Stack>
-      </DialogContent>
 
-      <DialogActions
-        sx={{
-          px: { xs: 2.5, sm: 3.5 },
-          pt: 1.25,
-          pb: { xs: 2.5, sm: 3 },
-          gap: 1.25,
-          flexDirection: { xs: "column", sm: "row" },
-          justifyContent: "flex-end",
-          "& > :not(style) ~ :not(style)": { ml: 0 },
-          "& .MuiButton-root": { minHeight: 42, px: 2.25, width: { xs: 1, sm: "auto" } },
-        }}
-      >
-        <Button variant="contained" onClick={onClose} disabled={loading}>
-          {t("bookingDetail.cancelDialog.keepBooking")}
-        </Button>
-        <Button
-          color="error"
-          variant="outlined"
-          onClick={handleConfirm}
-          disabled={loading}
-          startIcon={loading ? <CircularProgress size={16} color="inherit" /> : undefined}
-        >
-          {loading ? t("bookingDetail.cancelDialog.cancelling") : t("bookingDetail.cancelDialog.confirmCancel")}
-        </Button>
-      </DialogActions>
-    </Dialog>
+        <Stack direction={{ xs: "column-reverse", sm: "row" }} spacing={1.25} justifyContent="flex-end" sx={{ mt: 1, "& .MuiButton-root": { width: { xs: 1, sm: "auto" } } }}>
+          <Button color="error" variant="outlined" onClick={handleConfirm} disabled={loading} startIcon={loading ? <CircularProgress size={16} color="inherit" /> : undefined}>
+            {loading ? t("bookingDetail.cancelDialog.cancelling") : t("bookingDetail.cancelDialog.confirmCancel")}
+          </Button>
+          <Button variant="contained" onClick={onClose} disabled={loading}>{t("bookingDetail.cancelDialog.keepBooking")}</Button>
+        </Stack>
+      </Box>
+    </ResponsiveSheet>
   );
 };
 

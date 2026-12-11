@@ -18,12 +18,12 @@ const LoginPage = () => {
         description={t("login.description")}
       >
         {registrationCompleted && (
-          <Alert severity="success" sx={{ mb: 3, borderRadius: 1.25 }}>
+          <Alert severity="success" sx={{ mb: 3 }}>
             {t("login.messages.registrationCompleted")}
           </Alert>
         )}
         {passwordReset && (
-          <Alert severity="success" sx={{ mb: 3, borderRadius: 1.25 }}>
+          <Alert severity="success" sx={{ mb: 3 }}>
             {t("login.messages.passwordReset")}
           </Alert>
         )}
@@ -58,7 +58,7 @@ const LoginPage = () => {
               {t("login.actions.forgotPassword")}
             </MuiLink>
 
-            <Button type="submit" variant="contained" fullWidth disabled={isPending} sx={{ minHeight: 48, borderRadius: 1.25 }}>
+            <Button type="submit" variant="contained" fullWidth disabled={isPending}>
               {isPending ? t("login.actions.signingIn") : t("login.actions.signIn")}
             </Button>
           </Stack>
