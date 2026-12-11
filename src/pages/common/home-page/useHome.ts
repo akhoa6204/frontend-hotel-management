@@ -1,3 +1,4 @@
+import { useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import useForm from "@hooks/useForm";
 import { useQuery } from "@tanstack/react-query";
@@ -9,6 +10,15 @@ import { formatDateInput } from "@utils/format";
 import type { SearchBookingFilter } from "@constant/internal/SearchBookingFilter";
 import GuestRoomTypeService from "@services/guest/roomType.service";
 import { useTranslation } from "react-i18next";
+
+export type GuestFilter = "all" | "small" | "medium" | "large";
+export const guestFilters: GuestFilter[] = ["all", "small", "medium", "large"];
+const guestFilterMatch: Record<GuestFilter, (capacity: number) => boolean> = {
+  all: () => true,
+  small: (c) => c <= 2,
+  medium: (c) => c >= 3 && c <= 4,
+  large: (c) => c >= 5,
+};
 
 const useHome = () => {
   const { t } = useTranslation("client");
@@ -56,13 +66,26 @@ const useHome = () => {
       await sleep(500);
       return GuestRoomTypeService.getList({
         page: 1,
-        limit: 3,
+        limit: 20,
         ...form,
       });
     },
   });
 
-  const roomTypes = data?.data ?? [];
+  const roomTypes = useMemo(() => data?.data ?? [], [data]);
+
+  const [guestFilter, setGuestFilter] = useState<GuestFilter>("all");
+  const [selectedRoomId, setSelectedRoomId] = useState<number | null>(null);
+  const filteredRooms = useMemo(
+    () => roomTypes.filter((r) => guestFilterMatch[guestFilter](Number(r.capacity))),
+    [roomTypes, guestFilter],
+  );
+  const selectedRoom = filteredRooms.find((r) => r.id === selectedRoomId) ?? filteredRooms[0] ?? null;
+  const onChangeGuestFilter = (value: GuestFilter) => {
+    setGuestFilter(value);
+    setSelectedRoomId(null);
+  };
+  const onViewRoom = (roomTypeId: number) => navigate(`/room-detail/${roomTypeId}`);
 
   const onClickSeeAll = () => {
     const dateRange = buildDefaultSearchParams();
@@ -84,6 +107,12 @@ const useHome = () => {
   return {
     loading,
     rooms: roomTypes,
+    filteredRooms,
+    selectedRoom,
+    guestFilter,
+    onChangeGuestFilter,
+    onSelectRoom: setSelectedRoomId,
+    onViewRoom,
     form,
     onChange: onChangeField,
     onSubmit,
@@ -96,4 +125,5 @@ const useHome = () => {
   };
 };
 
+export type HomeState = ReturnType<typeof useHome>;
 export default useHome;
