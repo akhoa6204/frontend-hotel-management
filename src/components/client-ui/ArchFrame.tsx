@@ -8,10 +8,11 @@ type ArchFrameProps = BoxProps & {
   /** Double rim: an outer cobalt line, a gap, then the picture. */
   rim?: boolean;
   ratio?: string;
+  onImageError?: () => void;
 };
 
 /** Arch-shaped picture frame, the recurring motif of the guest UI. */
-const ArchFrame = ({ src, alt = "", rim = true, ratio = "3 / 4", sx, children, ...rest }: ArchFrameProps) => (
+const ArchFrame = ({ src, alt = "", rim = true, ratio = "3 / 4", onImageError, sx, children, ...rest }: ArchFrameProps) => (
   <Box
     sx={{
       position: "relative",
@@ -37,7 +38,7 @@ const ArchFrame = ({ src, alt = "", rim = true, ratio = "3 / 4", sx, children, .
       }}
     >
       {src && (
-        <Box component="img" src={src} alt={alt} loading="lazy" sx={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }} />
+        <Box component="img" src={src} alt={alt} loading="lazy" onError={onImageError} sx={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }} />
       )}
     </Box>
     {children}

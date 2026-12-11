@@ -331,12 +331,17 @@ const en = {
         eyebrow: "YOUR STAY AT DIAMOND SEA",
         title: "Choose the space for your stay.",
         description: "Explore room types suited to your selected dates and number of guests.",
+        titleLead: "Choose the room",
+        titleEmphasis: "that suits your stay.",
       },
       summary: {
         guests_one: "{{count}} guest",
         guests_other: "{{count}} guests",
         nights_one: "{{count}} night",
         nights_other: "{{count}} nights",
+        edit: "Edit",
+        done: "Done",
+        stayLabel: "Your stay",
       },
       searchForm: {
         formLabel: "Search rooms",
@@ -366,6 +371,7 @@ const en = {
         selectRoom: "Select Room",
         viewDetails: "View Details",
         viewDetailsFor: "View details for {{room}}",
+        discount: "Save {{amount}}",
       },
       legacyRoomCard: {
         imageAlt: "Image of {{room}}",

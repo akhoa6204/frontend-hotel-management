@@ -3,7 +3,8 @@ import { useQuery } from "@tanstack/react-query";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import useForm from "@hooks/useForm";
-import { formatDateInput } from "@utils/format";
+import { diffNights, formatDateInput } from "@utils/format";
+import dayjs from "dayjs";
 import type { SearchBookingFilter } from "@constant/internal/SearchBookingFilter";
 import type { SearchFilter } from "@constant/internal/SearchFilter";
 import GuestRoomTypeService from "@services/guest/roomType.service";
@@ -18,10 +19,10 @@ const useSearch = () => {
   };
 
   const { alert, showError, closeSnackbar } = useSnackbar();
-  const nights = state?.nights || 1;
+  const initialNights = state?.nights || 1;
   const today = new Date();
   const tomorrow = new Date();
-  tomorrow.setDate(today.getDate() + Number(nights));
+  tomorrow.setDate(today.getDate() + Number(initialNights));
 
   const initForm: SearchBookingFilter = {
     startDate: state?.startDate || formatDateInput(today.toISOString()),
@@ -99,6 +100,23 @@ const useSearch = () => {
     });
   }, [data, formSearch.endDate, formSearch.startDate, loadingRooms, navigate, rooms, showError, state?.roomTypeId, t]);
 
+  const [editingSearch, setEditingSearch] = useState(false);
+  const toggleEditSearch = () => setEditingSearch((v) => !v);
+  const nights = diffNights(formSearch.startDate, formSearch.endDate);
+  const stay = {
+    start: dayjs(formSearch.startDate).format("DD/MM/YYYY"),
+    end: dayjs(formSearch.endDate).format("DD/MM/YYYY"),
+    nights,
+    guests: formSearch.capacity || 1,
+  };
+  const resultTotal = data?.pagination?.total ?? rooms.length;
+  const focusSearch = () => {
+    setEditingSearch(true);
+    requestAnimationFrame(() =>
+      document.getElementById("modify-search")?.scrollIntoView({ behavior: "smooth", block: "center" }),
+    );
+  };
+
   const handleSort = (s: typeof filters.sortOrder) =>
     setFilters((p) => ({ ...p, sortOrder: s, page: 1 }));
 
@@ -152,6 +170,12 @@ const useSearch = () => {
 
     onBooking,
     onViewRoom,
+
+    stay,
+    resultTotal,
+    editingSearch,
+    toggleEditSearch,
+    focusSearch,
   };
 };
 

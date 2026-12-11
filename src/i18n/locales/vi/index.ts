@@ -335,12 +335,17 @@ const vi = {
         eyebrow: "KỲ NGHỈ TẠI DIAMOND SEA",
         title: "Chọn không gian nghỉ dành cho bạn.",
         description: "Khám phá các hạng phòng phù hợp với ngày lưu trú và số lượng khách bạn đã chọn.",
+        titleLead: "Chọn không gian",
+        titleEmphasis: "nghỉ dành cho bạn.",
       },
       summary: {
         guests_one: "{{count}} khách",
         guests_other: "{{count}} khách",
         nights_one: "{{count}} đêm",
         nights_other: "{{count}} đêm",
+        edit: "Sửa",
+        done: "Xong",
+        stayLabel: "Kỳ lưu trú của bạn",
       },
       searchForm: {
         formLabel: "Tìm phòng",
@@ -370,6 +375,7 @@ const vi = {
         selectRoom: "Chọn phòng",
         viewDetails: "Xem chi tiết",
         viewDetailsFor: "Xem chi tiết {{room}}",
+        discount: "Giảm {{amount}}",
       },
       legacyRoomCard: {
         imageAlt: "Hình ảnh {{room}}",
