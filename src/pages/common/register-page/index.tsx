@@ -126,7 +126,7 @@ const RegisterPage = () => {
               disabled={mRegister.isPending}
             />
             <Typography variant="caption" color="text.secondary">{t("register.passwordRequirement")}</Typography>
-            <Button type="submit" variant="contained" fullWidth disabled={mRegister.isPending} sx={{ minHeight: 48, borderRadius: 1.25 }}>
+            <Button type="submit" variant="contained" fullWidth disabled={mRegister.isPending}>
               {mRegister.isPending ? t("register.actions.creating") : t("register.actions.signUp")}
             </Button>
           </Stack>

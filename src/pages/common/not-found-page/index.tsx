@@ -1,80 +1,30 @@
-import ArrowForwardRoundedIcon from "@mui/icons-material/ArrowForwardRounded";
-import HomeOutlinedIcon from "@mui/icons-material/HomeOutlined";
 import { Box, Button, Container, Stack, Typography } from "@mui/material";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
+import { Eyebrow, tileBackground } from "@components/client-ui";
+import { glaze, serif } from "../../../clientTheme";
 
 const NotFoundPage = () => {
   const { t } = useTranslation("client");
 
   return (
-    <Box
-      component="main"
-      sx={{
-        bgcolor: "background.default",
-        color: "text.primary",
-        minHeight: { xs: 520, md: 620 },
-        display: "flex",
-        alignItems: "center",
-        py: { xs: 7, sm: 9, md: 11 },
-        overflow: "hidden",
-      }}
-    >
+    <Box component="main" sx={{ bgcolor: "background.default", minHeight: { xs: 560, md: 640 }, display: "flex", alignItems: "center", py: { xs: 6, md: 10 } }}>
       <Container maxWidth="lg">
-        <Box
-          sx={{
-            display: "grid",
-            gridTemplateColumns: { xs: "1fr", md: "minmax(220px, .72fr) minmax(0, 1.28fr)" },
-            alignItems: "center",
-            gap: { xs: 3.5, sm: 5, md: 9 },
-            maxWidth: 1000,
-            mx: "auto",
-          }}
-        >
-          <Box aria-hidden sx={{ position: "relative", width: "fit-content" }}>
-            <Typography
-              sx={{
-                fontFamily: 'Georgia, "Times New Roman", serif',
-                fontSize: { xs: 96, sm: 128, md: 164 },
-                fontWeight: 400,
-                lineHeight: .82,
-                letterSpacing: "-.06em",
-                color: "primary.main",
-              }}
-            >
-              404
-            </Typography>
-            <Box sx={{ width: { xs: 72, md: 96 }, height: 2, bgcolor: "primary.main", mt: { xs: 2.5, md: 3.5 } }} />
+        <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", md: "320px minmax(0,1fr)" }, alignItems: "center", gap: { xs: 4, md: 9 }, maxWidth: 960, mx: "auto" }}>
+          <Box aria-hidden sx={{ width: { xs: 220, md: 1 }, mx: { xs: "auto", md: 0 }, p: "10px", pb: 0, border: `1px solid ${glaze.cobalt}`, borderBottom: "none", borderRadius: "999px 999px 0 0" }}>
+            <Box sx={{ position: "relative", aspectRatio: "4 / 5", borderRadius: "999px 999px 0 0", overflow: "hidden", bgcolor: glaze.info, display: "flex", alignItems: "center", justifyContent: "center" }}>
+              <Box sx={{ position: "absolute", left: 0, right: 0, bottom: 0, height: "38%", ...tileBackground(glaze.cobalt, 0.35) }} />
+              <Typography sx={{ position: "relative", fontFamily: serif, fontStyle: "italic", fontWeight: 300, fontSize: { xs: 72, md: 104 }, color: glaze.cobalt, letterSpacing: "-.04em" }}>404</Typography>
+            </Box>
           </Box>
 
-          <Box sx={{ maxWidth: 620 }}>
-            <Typography sx={{ color: "primary.main", fontSize: 12, fontWeight: 700, letterSpacing: ".16em" }}>
-              {t("notFound.eyebrow")}
-            </Typography>
-            <Typography
-              component="h1"
-              sx={{
-                mt: 1.25,
-                fontFamily: 'Georgia, "Times New Roman", serif',
-                fontSize: { xs: 34, sm: 42, md: 50 },
-                fontWeight: 400,
-                lineHeight: 1.12,
-                letterSpacing: "-.025em",
-              }}
-            >
-              {t("notFound.title")}
-            </Typography>
-            <Typography color="text.secondary" sx={{ mt: 2, maxWidth: 540, fontSize: { xs: 15, sm: 16.5 }, lineHeight: 1.75 }}>
-              {t("notFound.description")}
-            </Typography>
-
-            <Stack direction={{ xs: "column", sm: "row" }} spacing={1.25} sx={{ mt: { xs: 3.5, md: 4.5 }, alignItems: { sm: "center" } }}>
-              <Button component={Link} to="/" variant="contained" startIcon={<HomeOutlinedIcon />} sx={{ minHeight: 48, px: 2.75 }}>
-                {t("notFound.actions.home")}
-              </Button>
-              <Button component={Link} to="/search" variant="outlined" endIcon={<ArrowForwardRoundedIcon />} sx={{ minHeight: 48, px: 2.75, borderColor: "divider", color: "text.primary" }}>
-                {t("notFound.actions.rooms")}
-              </Button>
+          <Box sx={{ maxWidth: 560, textAlign: { xs: "center", md: "left" } }}>
+            <Box sx={{ display: "flex", justifyContent: { xs: "center", md: "flex-start" } }}><Eyebrow>{t("notFound.eyebrow")}</Eyebrow></Box>
+            <Typography variant="h2" component="h1" sx={{ mt: 1.5 }}>{t("notFound.title")}</Typography>
+            <Typography color="text.secondary" sx={{ mt: 2, lineHeight: 1.75 }}>{t("notFound.description")}</Typography>
+            <Stack direction={{ xs: "column", sm: "row" }} spacing={1.25} sx={{ mt: 4, justifyContent: { xs: "center", md: "flex-start" } }}>
+              <Button component={Link} to="/" variant="contained" size="large">{t("notFound.actions.home")}</Button>
+              <Button component={Link} to="/search" variant="outlined" size="large">{t("notFound.actions.rooms")} →</Button>
             </Stack>
           </Box>
         </Box>

@@ -69,7 +69,7 @@ const ResetPasswordPage = () => {
         title={t("resetPassword.title")}
         description={t("resetPassword.description")}
       >
-        <Alert severity="info" sx={{ mb: 3, borderRadius: 1.25 }}>
+        <Alert severity="info" sx={{ mb: 3 }}>
           {t("resetPassword.passwordRequirement")}
         </Alert>
         <Box component="form" onSubmit={onSubmit} noValidate>
@@ -92,7 +92,7 @@ const ResetPasswordPage = () => {
               autoComplete="new-password"
               disabled={mResetPassword.isPending || !token}
             />
-            <Button type="submit" variant="contained" fullWidth disabled={mResetPassword.isPending || !token} sx={{ minHeight: 48, borderRadius: 1.25 }}>
+            <Button type="submit" variant="contained" fullWidth disabled={mResetPassword.isPending || !token}>
               {mResetPassword.isPending ? t("resetPassword.actions.updating") : t("resetPassword.actions.reset")}
             </Button>
           </Stack>
