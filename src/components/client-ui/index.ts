@@ -7,3 +7,4 @@ export { default as SegmentedControl, type SegmentOption } from "./SegmentedCont
 export { default as StatusPill, type PillTone } from "./StatusPill";
 export { default as StateNotice } from "./StateNotice";
 export { default as ClientThemeProvider } from "./ClientThemeProvider";
+export { default as ArchStepper } from "./ArchStepper";

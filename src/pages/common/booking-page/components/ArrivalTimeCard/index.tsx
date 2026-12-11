@@ -1,5 +1,7 @@
 import CheckCircleOutlineRoundedIcon from "@mui/icons-material/CheckCircleOutlineRounded";
 import { Box, FormControl, MenuItem, Select, Stack, Typography } from "@mui/material";
+import FormSection from "../FormSection";
+import { glaze } from "../../../../../clientTheme";
 import dayjs from "dayjs";
 import { useMemo } from "react";
 import { formatDate } from "@utils/format";
@@ -47,12 +49,9 @@ const ArrivalTimeCard = ({ value = "14:00", onChange, checkInDate }: Props) => {
   const options = useMemo(() => buildArrivalOptions(checkInDate), [checkInDate]);
 
   return (
-    <Box component="section" aria-labelledby="arrival-time-title">
-      <Typography id="arrival-time-title" component="h2" sx={{ fontSize: { xs: 24, md: 27 }, fontWeight: 650, color: "text.primary" }}>
-        {t("booking.arrival.title")}
-      </Typography>
-      <Stack direction="row" spacing={1.25} alignItems="flex-start" sx={{ mt: 1.5, color: "text.secondary" }}>
-        <CheckCircleOutlineRoundedIcon sx={{ mt: 0.15, color: "primary.main", fontSize: 21 }} />
+    <FormSection id="arrival-time-title" index={2} title={t("booking.arrival.title")}>
+      <Stack direction="row" spacing={1.25} alignItems="flex-start" sx={{ color: "text.secondary", p: 1.5, borderRadius: "14px", bgcolor: glaze.info }}>
+        <CheckCircleOutlineRoundedIcon sx={{ mt: 0.15, color: glaze.cobalt, fontSize: 21 }} />
         <Typography variant="body2" sx={{ lineHeight: 1.7 }}>
           {checkInDate
             ? t("booking.arrival.checkInWindowWithDate", { date: formatDate(checkInDate) })
@@ -70,7 +69,7 @@ const ArrivalTimeCard = ({ value = "14:00", onChange, checkInDate }: Props) => {
             value={value}
             displayEmpty
             onChange={(event) => onChange("estimatedArrivalTime", event.target.value)}
-            sx={{ minHeight: 50, borderRadius: 1.25, bgcolor: "#fff", "& fieldset": { borderColor: "#d8d6cf" } }}
+            sx={{ minHeight: 52 }}
           >
             <MenuItem value=""><em>{t("booking.arrival.unspecified")}</em></MenuItem>
             {options.map((option) => <MenuItem key={option.value} value={option.value}>{option.label}</MenuItem>)}
@@ -80,7 +79,7 @@ const ArrivalTimeCard = ({ value = "14:00", onChange, checkInDate }: Props) => {
           {t("booking.arrival.localTime")}
         </Typography>
       </Box>
-    </Box>
+    </FormSection>
   );
 };
 

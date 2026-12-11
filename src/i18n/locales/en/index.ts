@@ -467,6 +467,8 @@ const en = {
         eyebrow: "COMPLETE YOUR BOOKING",
         title: "Confirm your stay.",
         description: "Review your room details and enter your contact information to continue to payment.",
+        titleLead: "Confirm",
+        titleEmphasis: "your stay.",
       },
       guestInformation: {
         title: "Guest Information",
@@ -504,6 +506,8 @@ const en = {
         discount: "Discount",
         total: "Total",
         paymentReviewNote: "You'll review the payment step before completing your booking.",
+        showDetails: "Details",
+        hideDetails: "Hide",
       },
       policies: {
         title: "Stay Rules",
@@ -953,6 +957,13 @@ const en = {
           CANCELLED: "Cancelled",
         },
       },
+    },
+    bookingSteps: {
+      label: "Booking steps",
+      room: "Choose room",
+      details: "Details",
+      payment: "Payment",
+      current: "Current step",
     },
   },
   admin: {

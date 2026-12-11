@@ -471,6 +471,8 @@ const vi = {
         eyebrow: "HOÀN TẤT ĐẶT PHÒNG",
         title: "Xác nhận kỳ nghỉ của bạn.",
         description: "Kiểm tra thông tin phòng và điền thông tin liên hệ để tiếp tục đến bước thanh toán.",
+        titleLead: "Xác nhận",
+        titleEmphasis: "kỳ nghỉ của bạn.",
       },
       guestInformation: {
         title: "Thông tin khách lưu trú",
@@ -508,6 +510,8 @@ const vi = {
         discount: "Ưu đãi",
         total: "Tổng cộng",
         paymentReviewNote: "Bạn sẽ kiểm tra bước thanh toán trước khi hoàn tất.",
+        showDetails: "Chi tiết",
+        hideDetails: "Thu gọn",
       },
       policies: {
         title: "Quy tắc lưu trú",
@@ -957,6 +961,13 @@ const vi = {
           CANCELLED: "Đã hủy",
         },
       },
+    },
+    bookingSteps: {
+      label: "Các bước đặt phòng",
+      room: "Chọn phòng",
+      details: "Thông tin",
+      payment: "Thanh toán",
+      current: "Bước hiện tại",
     },
   },
   admin: {
