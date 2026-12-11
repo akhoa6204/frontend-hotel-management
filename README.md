@@ -15,6 +15,7 @@ The interface is split into two focused design systems: a calm, editorial hospit
 ## Contents
 
 - [Highlights](#highlights)
+- [Client UI](#client-ui)
 - [Product Areas](#product-areas)
 - [Tech Stack](#tech-stack)
 - [Application Flow](#application-flow)
@@ -48,6 +49,38 @@ The interface is split into two focused design systems: a calm, editorial hospit
 - Weekly staff scheduling with reusable shift definitions.
 - Promotion, hotel service, review visibility, and employee account management.
 - Separate staff profile and security settings.
+
+## Client UI
+
+The guest side follows the **Gốm lam** design: white glaze, cobalt blue and arched frames, inspired by Vietnamese blue-and-white ceramics. Every screen was designed for desktop, tablet and mobile.
+
+The images below are exported from the design file and stored in [`images/client`](images/client): `desktop/` (1440px), `tablet/` (834px) and `mobile/` (390px). Content in the designs is sample data.
+
+### Desktop
+
+<table>
+  <tr><td align="center" valign="top"><strong>Home</strong><br><img src="images/client/desktop/home.jpg" alt="desktop home" width="280"></td><td align="center" valign="top"><strong>Rooms</strong><br><img src="images/client/desktop/rooms.jpg" alt="desktop rooms" width="280"></td><td align="center" valign="top"><strong>Room detail</strong><br><img src="images/client/desktop/room-detail.jpg" alt="desktop room-detail" width="280"></td></tr>
+  <tr><td align="center" valign="top"><strong>Booking</strong><br><img src="images/client/desktop/booking.jpg" alt="desktop booking" width="280"></td><td align="center" valign="top"><strong>Deposit payment</strong><br><img src="images/client/desktop/payment.jpg" alt="desktop payment" width="280"></td><td align="center" valign="top"><strong>My bookings</strong><br><img src="images/client/desktop/my-bookings.jpg" alt="desktop my-bookings" width="280"></td></tr>
+  <tr><td align="center" valign="top"><strong>Booking detail</strong><br><img src="images/client/desktop/booking-detail.jpg" alt="desktop booking-detail" width="280"></td><td align="center" valign="top"><strong>Profile</strong><br><img src="images/client/desktop/profile.jpg" alt="desktop profile" width="280"></td><td align="center" valign="top"><strong>My reviews</strong><br><img src="images/client/desktop/my-reviews.jpg" alt="desktop my-reviews" width="280"></td></tr>
+  <tr><td align="center" valign="top"><strong>Write / view review</strong><br><img src="images/client/desktop/review-detail.jpg" alt="desktop review-detail" width="280"></td><td align="center" valign="top"><strong>Sign in</strong><br><img src="images/client/desktop/login.jpg" alt="desktop login" width="280"></td><td align="center" valign="top"><strong>Register</strong><br><img src="images/client/desktop/register.jpg" alt="desktop register" width="280"></td></tr>
+  <tr><td align="center" valign="top"><strong>Forgot password</strong><br><img src="images/client/desktop/forgot-password.jpg" alt="desktop forgot-password" width="280"></td><td align="center" valign="top"><strong>Reset password</strong><br><img src="images/client/desktop/reset-password.jpg" alt="desktop reset-password" width="280"></td><td align="center" valign="top"><strong>404</strong><br><img src="images/client/desktop/not-found.jpg" alt="desktop not-found" width="280"></td></tr>
+</table>
+
+### Tablet
+
+<table>
+  <tr><td align="center" valign="top"><strong>Home</strong><br><img src="images/client/tablet/home.jpg" alt="tablet home" width="160"></td><td align="center" valign="top"><strong>Rooms</strong><br><img src="images/client/tablet/rooms.jpg" alt="tablet rooms" width="160"></td><td align="center" valign="top"><strong>Room detail</strong><br><img src="images/client/tablet/room-detail.jpg" alt="tablet room-detail" width="160"></td><td align="center" valign="top"><strong>Booking</strong><br><img src="images/client/tablet/booking.jpg" alt="tablet booking" width="160"></td><td align="center" valign="top"><strong>Deposit payment</strong><br><img src="images/client/tablet/payment.jpg" alt="tablet payment" width="160"></td></tr>
+  <tr><td align="center" valign="top"><strong>My bookings</strong><br><img src="images/client/tablet/my-bookings.jpg" alt="tablet my-bookings" width="160"></td><td align="center" valign="top"><strong>Booking detail</strong><br><img src="images/client/tablet/booking-detail.jpg" alt="tablet booking-detail" width="160"></td><td align="center" valign="top"><strong>Profile</strong><br><img src="images/client/tablet/profile.jpg" alt="tablet profile" width="160"></td><td align="center" valign="top"><strong>My reviews</strong><br><img src="images/client/tablet/my-reviews.jpg" alt="tablet my-reviews" width="160"></td><td align="center" valign="top"><strong>Write / view review</strong><br><img src="images/client/tablet/review-detail.jpg" alt="tablet review-detail" width="160"></td></tr>
+  <tr><td align="center" valign="top"><strong>Sign in</strong><br><img src="images/client/tablet/login.jpg" alt="tablet login" width="160"></td><td align="center" valign="top"><strong>Register</strong><br><img src="images/client/tablet/register.jpg" alt="tablet register" width="160"></td><td align="center" valign="top"><strong>Forgot password</strong><br><img src="images/client/tablet/forgot-password.jpg" alt="tablet forgot-password" width="160"></td><td align="center" valign="top"><strong>Reset password</strong><br><img src="images/client/tablet/reset-password.jpg" alt="tablet reset-password" width="160"></td><td align="center" valign="top"><strong>404</strong><br><img src="images/client/tablet/not-found.jpg" alt="tablet not-found" width="160"></td></tr>
+</table>
+
+### Mobile
+
+<table>
+  <tr><td align="center" valign="top"><strong>Home</strong><br><img src="images/client/mobile/home.jpg" alt="mobile home" width="140"></td><td align="center" valign="top"><strong>Rooms</strong><br><img src="images/client/mobile/rooms.jpg" alt="mobile rooms" width="140"></td><td align="center" valign="top"><strong>Room detail</strong><br><img src="images/client/mobile/room-detail.jpg" alt="mobile room-detail" width="140"></td><td align="center" valign="top"><strong>Booking</strong><br><img src="images/client/mobile/booking.jpg" alt="mobile booking" width="140"></td><td align="center" valign="top"><strong>Deposit payment</strong><br><img src="images/client/mobile/payment.jpg" alt="mobile payment" width="140"></td></tr>
+  <tr><td align="center" valign="top"><strong>My bookings</strong><br><img src="images/client/mobile/my-bookings.jpg" alt="mobile my-bookings" width="140"></td><td align="center" valign="top"><strong>Booking detail</strong><br><img src="images/client/mobile/booking-detail.jpg" alt="mobile booking-detail" width="140"></td><td align="center" valign="top"><strong>Profile</strong><br><img src="images/client/mobile/profile.jpg" alt="mobile profile" width="140"></td><td align="center" valign="top"><strong>My reviews</strong><br><img src="images/client/mobile/my-reviews.jpg" alt="mobile my-reviews" width="140"></td><td align="center" valign="top"><strong>Write / view review</strong><br><img src="images/client/mobile/review-detail.jpg" alt="mobile review-detail" width="140"></td></tr>
+  <tr><td align="center" valign="top"><strong>Sign in</strong><br><img src="images/client/mobile/login.jpg" alt="mobile login" width="140"></td><td align="center" valign="top"><strong>Register</strong><br><img src="images/client/mobile/register.jpg" alt="mobile register" width="140"></td><td align="center" valign="top"><strong>Forgot password</strong><br><img src="images/client/mobile/forgot-password.jpg" alt="mobile forgot-password" width="140"></td><td align="center" valign="top"><strong>Reset password</strong><br><img src="images/client/mobile/reset-password.jpg" alt="mobile reset-password" width="140"></td><td align="center" valign="top"><strong>404</strong><br><img src="images/client/mobile/not-found.jpg" alt="mobile not-found" width="140"></td></tr>
+</table>
 
 ## Product Areas
 
