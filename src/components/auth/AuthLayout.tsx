@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { Eyebrow, tileBackground } from "@components/client-ui";
+import BrandMark from "../brand-mark";
 import { glaze } from "../../clientTheme";
 
 const CUSTOMER_HEADER_HEIGHT = 76;
@@ -61,9 +62,7 @@ const AuthLayout = ({ eyebrow, title, description, children }: Props) => {
             }}
           >
             <Box sx={{ textAlign: "center", mb: 4 }}>
-              <Box aria-hidden sx={{ mx: "auto", mb: 2.5, width: 30, height: 40, borderRadius: "999px 999px 0 0", border: `1.5px solid ${glaze.cobalt}`, p: "4px", pb: 0, borderBottom: "none" }}>
-                <Box sx={{ width: 1, height: 1, borderRadius: "999px 999px 0 0", bgcolor: glaze.cobalt }} />
-              </Box>
+              <BrandMark size={44} color={glaze.cobalt} sx={{ mx: "auto", mb: 2.5 }} />
               <Box sx={{ display: "flex", justifyContent: "center" }}><Eyebrow>{eyebrow}</Eyebrow></Box>
               <Typography variant="h3" component="h1" sx={{ mt: 1.25 }}>{title}</Typography>
               <Typography color="text.secondary" sx={{ mt: 1.25, lineHeight: 1.7, fontSize: 15 }}>{description}</Typography>

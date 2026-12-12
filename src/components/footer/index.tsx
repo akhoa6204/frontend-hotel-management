@@ -4,6 +4,7 @@ import InstagramIcon from "@mui/icons-material/Instagram";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { TileBand } from "@components/client-ui";
+import BrandMark from "../brand-mark";
 import { glaze, serif } from "../../clientTheme";
 
 const soft = "rgba(244,241,232,.72)";
@@ -19,9 +20,12 @@ const Footer = () => {
       <Container maxWidth="lg" sx={{ pt: { xs: 6, md: 8 } }}>
         <Grid container spacing={{ xs: 5, md: 8 }}>
           <Grid size={{ xs: 12, md: 4 }}>
-            <Typography sx={{ fontFamily: serif, fontSize: 32, fontWeight: 300 }}>
-              Diamond <Box component="em" sx={{ color: "#AFC0F0" }}>Sea</Box>
-            </Typography>
+            <Stack direction="row" spacing={1.5} sx={{ alignItems: "center" }}>
+              <BrandMark size={42} color="#AFC0F0" />
+              <Typography sx={{ fontFamily: serif, fontSize: 32, fontWeight: 300 }}>
+                Diamond <Box component="em" sx={{ color: "#AFC0F0" }}>Sea</Box>
+              </Typography>
+            </Stack>
             <Typography sx={{ mt: 2, maxWidth: 330, lineHeight: 1.8, color: soft }}>{t("footer.description")}</Typography>
             <Stack direction="row" spacing={1} sx={{ mt: 3 }}>
               <IconButton aria-label="Facebook" sx={{ color: glaze.bg, border: "1px solid rgba(244,241,232,.28)" }}><FacebookRoundedIcon /></IconButton>

@@ -28,6 +28,7 @@ import PersonOutlineIcon from "@mui/icons-material/PersonOutline";
 import { NavLink, useLocation, useNavigate } from "react-router-dom";
 import { useDispatch } from "react-redux";
 import { logout } from "@store/slice/account.slice";
+import BrandMark from "../brand-mark";
 import useAuth from "@hooks/useAuth";
 import type { UserRole } from "@enums/UserRole";
 import { useTranslation } from "react-i18next";
@@ -203,18 +204,21 @@ const AdminSideBar = ({ onNavigate }: Props) => {
           justifyContent: "center",
         }}
       >
-        <Typography
-          sx={{
-            color: "primary.main",
-            fontSize: 19,
-            lineHeight: 1.15,
-            fontWeight: 700,
-            letterSpacing: "-0.02em",
-            userSelect: "none",
-          }}
-        >
-          Diamond Sea
-        </Typography>
+        <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
+          <BrandMark size={22} color="#1A2F7A" />
+          <Typography
+            sx={{
+              color: "primary.main",
+              fontSize: 19,
+              lineHeight: 1.15,
+              fontWeight: 700,
+              letterSpacing: "-0.02em",
+              userSelect: "none",
+            }}
+          >
+            Diamond Sea
+          </Typography>
+        </Box>
         <Typography
           sx={{
             mt: 0.45,
