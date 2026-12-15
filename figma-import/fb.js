@@ -105,8 +105,7 @@ window.__FB = (() => {
     for (const [fid, tgt] of pairs) {
       const dest = nameToId[tgt]; if (!dest) { miss.push(tgt); continue; }
       const f = await figma.getNodeByIdAsync(fid); if (!f) continue;
-      await f.setReactionsAsync([{ trigger: { type: 'ON_CLICK' }, actions: [{ type: 'NODE', destinationId: dest, navigation: 'NAVIGATE', transition: null, preserveScrollPosition: false, resetVideoPosition: false }] }]);
-      ok++;
+      try { await f.setReactionsAsync([{ trigger: { type: 'ON_CLICK' }, actions: [{ type: 'NODE', destinationId: dest, navigation: 'NAVIGATE', transition: null, preserveScrollPosition: false, resetVideoPosition: false }] }]); ok++; } catch (e) { /* self-link */ }
     }
     return { ok, miss: [...new Set(miss)] };
   }
