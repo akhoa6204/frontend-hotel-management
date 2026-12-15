@@ -46,8 +46,14 @@ window.__FB = (() => {
       t.fills = [{ type: 'SOLID', color: C(n.c), opacity: n.c[3] }];
       if (n.u) t.textDecoration = 'UNDERLINE'; if (n.st) t.textDecoration = 'STRIKETHROUGH';
       if (n.ml) { t.textAutoResize = 'HEIGHT'; t.resize(Math.max(1, n.w + 1), n.h); t.textAutoResize = 'HEIGHT'; if (n.al) t.textAlignHorizontal = { L: 'LEFT', C: 'CENTER', R: 'RIGHT' }[n.al]; }
-      else t.textAutoResize = 'WIDTH_AND_HEIGHT';
+      else { t.textAutoResize = 'WIDTH_AND_HEIGHT'; const L = [...n.s].length; if (L > 1 && t.width > n.w * 1.02 + 1) { t.letterSpacing = { unit: 'PIXELS', value: (n.ls || 0) + (n.w - t.width) / (L - 1) }; } }
       t.x = n.x; t.y = n.y; t.name = n.s.slice(0, 40);
+      return;
+    }
+    if (n.t === 'S' && n.png) {
+      const bin = atob(n.png); const u8 = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
+      const r = figma.createRectangle(); parent.appendChild(r); r.resize(Math.max(0.01, n.w), Math.max(0.01, n.h)); r.x = n.x; r.y = n.y; r.name = 'graphic';
+      r.fills = [{ type: 'IMAGE', imageHash: figma.createImage(u8).hash, scaleMode: 'FILL' }];
       return;
     }
     if (n.t === 'S') {
