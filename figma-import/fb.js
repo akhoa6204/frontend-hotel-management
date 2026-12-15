@@ -142,7 +142,40 @@ window.__FB = (() => {
   function fixf(n) { if (n.t === 'T') { if (n.f === 'Noto Serif Display') n.f = 'Noto Serif'; } (n.ch || []).forEach(fixf); }
   function loadData() { window.__DATA = JSON.parse(window.__BUF.chunk.join('')); delete window.__BUF.chunk; for (const k in window.__DATA) fixf(window.__DATA[k].root); return Object.keys(window.__DATA).length; }
   async function loadImages() { window.__IMG = await images(JSON.parse(window.__BUF.img.join(''))); delete window.__BUF.img; return Object.keys(window.__IMG).length; }
-  return { fontFor, images, buildScreen, link, makeSections, runJob, loadData, loadImages };
+
+  async function finishDS(pageId, styles) {
+    const page = await figma.getNodeByIdAsync(pageId); await figma.setCurrentPageAsync(page);
+    for (const st of await figma.getLocalPaintStylesAsync()) st.remove();
+    for (const st of await figma.getLocalTextStylesAsync()) st.remove();
+    let sets = 0, comps = 0;
+    const setFrames = page.findAllWithCriteria({ types: ['FRAME'] }).filter(f => f.name.startsWith('SET:'));
+    for (const sf of setFrames) {
+      const name = sf.name.slice(4);
+      const items = sf.findAll(n => n.type === 'FRAME' && n.name.includes('/') && n.name.startsWith(name + '/'));
+      const cs = [];
+      for (const it of items) { const c = figma.createComponentFromNode(it); c.name = it.name.split('/').slice(1).join('/'); cs.push(c); comps++; }
+      if (!cs.length) continue;
+      const parent = sf.parent; const idx = parent.children.indexOf(sf);
+      const set = figma.combineAsVariants(cs, parent, idx);
+      set.name = name;
+      set.x = sf.x; set.y = sf.y;
+      set.resizeWithoutConstraints(Math.max(sf.width, set.width), Math.max(sf.height, set.height));
+      set.fills = [{ type: 'SOLID', color: { r: 1, g: 1, b: 1 } }];
+      set.strokes = [{ type: 'SOLID', color: { r: 0.61, g: 0.42, b: 0.94 } }]; set.strokeWeight = 1.5; set.dashPattern = [5, 4]; set.cornerRadius = 6;
+      sf.remove(); sets++;
+    }
+    let ps = 0;
+    for (const [n, c, u] of styles.paint) {
+      const st = figma.createPaintStyle(); st.name = n; if (u) st.description = u;
+      const v = parseInt(c.slice(1), 16); st.paints = [{ type: 'SOLID', color: { r: (v >> 16 & 255) / 255, g: (v >> 8 & 255) / 255, b: (v & 255) / 255 } }]; ps++;
+    }
+    const T = [['Admin/Display 28', 28, 600, 34, 'Be Vietnam Pro'], ['Admin/H1 22', 22, 600, 28, 'Be Vietnam Pro'], ['Admin/H2 15', 15, 600, 20, 'Be Vietnam Pro'], ['Admin/Body 14', 14, 400, 20, 'Be Vietnam Pro'], ['Admin/Body sm 13.5', 13.5, 500, 18, 'Be Vietnam Pro'], ['Admin/Caption 12', 12, 400, 16, 'Be Vietnam Pro'], ['Admin/Label 11', 11, 500, 14, 'Be Vietnam Pro'], ['Admin/Number 12', 12, 400, 16, 'Roboto Mono'],
+      ['Client/Hero 96', 96, 300, 94, 'Noto Serif'], ['Client/H2 52', 52, 300, 55, 'Noto Serif'], ['Client/H3 32', 32, 400, 38, 'Noto Serif'], ['Client/Body 16', 16, 400, 26, 'Be Vietnam Pro'], ['Client/Label 13', 13, 600, 18, 'Be Vietnam Pro']];
+    let ts = 0;
+    for (const [n, sz, w, lh, f] of T) { const fn = await fontFor(f, w, 0); const t = figma.createTextStyle(); t.name = n; t.fontName = fn; t.fontSize = sz; t.lineHeight = { unit: 'PIXELS', value: lh }; ts++; }
+    return { sets, comps, ps, ts };
+  }
+  return { fontFor, images, buildScreen, link, makeSections, runJob, loadData, loadImages, finishDS };
 })();
 
 return 'builder ok';
