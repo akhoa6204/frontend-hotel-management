@@ -15,6 +15,7 @@ The interface is split into two focused design systems: a calm, editorial hospit
 ## Contents
 
 - [Highlights](#highlights)
+- [Design & Prototype](#design--prototype)
 - [Client UI](#client-ui)
 - [Product Areas](#product-areas)
 - [Tech Stack](#tech-stack)
@@ -49,6 +50,22 @@ The interface is split into two focused design systems: a calm, editorial hospit
 - Weekly staff scheduling with reusable shift definitions.
 - Promotion, hotel service, review visibility, and employee account management.
 - Separate staff profile and security settings.
+
+## Design & Prototype
+
+The complete UI is available as one Figma file with a clickable prototype:
+
+**[Diamond Sea - Design System & Prototype](https://www.figma.com/design/99Zlu1G6JNfoxxfNn8VsJC)**
+
+| Page | What it contains |
+| --- | --- |
+| Design System | Foundations sheet (colour ramps, semantic tokens, typography, logo) and a `❖ Components` board with 25 component sets and 51 variants: buttons, chips, inputs, selects, tabs, segmented controls, pagination, KPI strip, table rows, sidebar, top bars, mobile bottom nav, client header and footer. Also 105 colour styles and 13 text styles. |
+| Client | 46 guest screens in the **Gốm lam** style at desktop (1440px), tablet (834px) and mobile (390px), with prototype flows starting at the Home screen for each size. |
+| Quản trị | 428 operations screens grouped by role: Manager (desktop, tablet, mobile), Front desk, Housekeeping and the staff phone app. Covers booking, check-in, in-stay services, inspection, checkout, billing, housekeeping, maintenance, rates, promotions, reports, staff shifts and settings, plus their dialogs and feedback states. |
+
+To try the prototype, open a page and press **Present** (▶). Each role or screen size has its own flow in the flow list. On the Quản trị page these are Manager desktop, Front desk, Housekeeping, Staff phone, Manager tablet and Manager mobile.
+
+The design follows the roles used by the app: Manager, Front desk and Housekeeping. Extra charges are recorded during the checkout room inspection, and checkout runs in the order inspect → pay → clean.
 
 ## Client UI
 
