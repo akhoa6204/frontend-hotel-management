@@ -39,7 +39,7 @@ class StaffHousekeepingService {
     request: HousekeepingUpdateRequest,
   ): Promise<HouseKeepingTaskResponse> {
     const { id, ...body } = request;
-    const { data } = await httpClient.put(`${BASE_URL}/${id}`, body);
+    const { data } = await httpClient.patch(`${BASE_URL}/${id}`, body);
 
     return data;
   }

@@ -262,6 +262,13 @@ The service layer is separated by access level:
 - `services/me` — authenticated customer profile, booking, and review endpoints.
 - `services/staff` — bookings, rooms, room types, employees, housekeeping, shifts, promotions, services, invoices, payments, reviews, and reporting.
 
+The API is [`backend-nodejs`](https://github.com/akhoa6204/backend-nodejs) (Express). Configure it with:
+
+| Variable | Default | Purpose |
+|---|---|---|
+| `VITE_API_URL` | `http://localhost:3001/api` | REST base URL |
+| `VITE_SOCKET_URL` | origin of `VITE_API_URL` | Socket.IO server (booking realtime, e.g. `room_inspected`) |
+
 Authentication uses a persisted account state, bearer tokens, Axios interceptors, and a refresh flow. The backend remains the source of truth for permissions, booking status, availability, quotations, and payment verification.
 
 ## Personal Project

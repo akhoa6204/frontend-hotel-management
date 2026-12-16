@@ -1,47 +1,41 @@
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { socket } from "../socket";
-import type { IMessage, StompSubscription } from "@stomp/stompjs";
 
-type UseSocketOptions<T = any> = {
-  topic?: string;
+type UseBookingSocketOptions<T> = {
+  /** Booking to subscribe to; nothing happens while undefined. */
+  bookingId?: number | string;
+  /** Server event name, e.g. "room_inspected". */
+  event: string;
   handler: (data: T) => void;
 };
 
-export default function useSocket<T = any>({
-  topic,
+/**
+ * Join a booking's realtime room on the backend (Socket.IO) and listen for
+ * one event. Leaves the room on unmount or when bookingId changes.
+ */
+export default function useSocket<T = unknown>({
+  bookingId,
+  event,
   handler,
-}: UseSocketOptions<T>) {
+}: UseBookingSocketOptions<T>) {
+  const handlerRef = useRef(handler);
+  handlerRef.current = handler;
+
   useEffect(() => {
-    if (!topic) return;
+    if (bookingId === undefined || bookingId === null || bookingId === "") return;
 
-    let subscription: StompSubscription | undefined;
+    const join = () => socket.emit("join_booking", Number(bookingId));
+    const listener = (data: T) => handlerRef.current(data);
 
-    const subscribe = () => {
-      if (!socket.connected) return;
-
-      subscription = socket.subscribe(topic, (message: IMessage) => {
-        try {
-          const data = JSON.parse(message.body) as T;
-          handler(data);
-        } catch (error) {
-          console.error("Socket parse error:", error);
-          console.error("Message body:", message.body);
-        }
-      });
-    };
-
-    if (!socket.active) {
-      socket.onConnect = () => {
-        subscribe();
-      };
-
-      socket.activate();
-    } else if (socket.connected) {
-      subscribe();
-    }
+    socket.on(event, listener);
+    socket.on("connect", join);
+    if (socket.connected) join();
+    else socket.connect();
 
     return () => {
-      subscription?.unsubscribe();
+      socket.off(event, listener);
+      socket.off("connect", join);
+      if (socket.connected) socket.emit("leave_booking", Number(bookingId));
     };
-  }, [topic]);
+  }, [bookingId, event]);
 }

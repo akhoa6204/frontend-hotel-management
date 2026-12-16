@@ -1,7 +1,7 @@
 import type { RoomResponse } from "@constant/response/RoomResponse";
 import httpPublic from "..";
 
-const BASE_URL = "/public/rooms";
+const BASE_URL = "/rooms";
 
 class GuestRoomService {
   static async getById(id: number): Promise<RoomResponse> {

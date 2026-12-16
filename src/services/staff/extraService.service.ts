@@ -31,7 +31,7 @@ export const StaffExtraServiceService = {
 
   async update(payload: ServiceUpdateRequest): Promise<ServiceResponse> {
     const { id, ...body } = payload;
-    const { data } = await httpClient.put(`${BASE_URL}/${id}`, body);
+    const { data } = await httpClient.patch(`${BASE_URL}/${id}`, body);
 
     return data;
   },
