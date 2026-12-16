@@ -23,6 +23,7 @@ import RateReviewOutlinedIcon from "@mui/icons-material/RateReviewOutlined";
 import CalendarMonthOutlinedIcon from "@mui/icons-material/CalendarMonthOutlined";
 import PeopleOutlineIcon from "@mui/icons-material/PeopleOutline";
 import CalendarViewWeekOutlinedIcon from "@mui/icons-material/CalendarViewWeekOutlined";
+import BuildOutlinedIcon from "@mui/icons-material/BuildOutlined";
 import SettingsOutlinedIcon from "@mui/icons-material/SettingsOutlined";
 import LogoutOutlinedIcon from "@mui/icons-material/LogoutOutlined";
 import MoreVertIcon from "@mui/icons-material/MoreVert";
@@ -101,6 +102,12 @@ const menuGroups: MenuGroup[] = [
         labelKey: "items.housekeeping",
         icon: <CleaningServicesOutlinedIcon />,
         path: "/manager/housekeeping-tasks",
+        allowedRoles: ["ADMIN", "MANAGER", "RECEPTIONIST", "HOUSEKEEPING"],
+      },
+      {
+        labelKey: "items.maintenance",
+        icon: <BuildOutlinedIcon />,
+        path: "/manager/maintenance",
         allowedRoles: ["ADMIN", "MANAGER", "RECEPTIONIST", "HOUSEKEEPING"],
       },
       {
