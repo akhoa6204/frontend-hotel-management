@@ -1004,6 +1004,7 @@ const vi = {
     items: {
       dashboard: "Tổng quan",
       bookings: "Quản lý đặt phòng",
+      roomCalendar: "Lịch phòng",
       frontDesk: "Lễ tân",
       rooms: "Quản lý phòng",
       roomTypes: "Quản lý loại phòng",
@@ -1101,6 +1102,8 @@ const vi = {
       CANCELLED: "Đã hủy",
       CHECKED_IN: "Đang ở",
       CHECKED_OUT: "Đã trả phòng",
+      OVERDUE: "Quá hạn nhận phòng",
+      NO_SHOW: "Không đến",
     },
 
     actions: {
@@ -2345,6 +2348,23 @@ const vi = {
         varianceHint: "Lệch quá mức này thì báo quản lý",
       },
     },
+  },
+  roomCalendar: {
+    title: "Lịch phòng",
+    subtitle: "Từ {{from}} đến {{to}} · Bấm ô trống để tạo đặt phòng, bấm thanh để xem chi tiết.",
+    prev: "‹ Tuần trước",
+    today: "Hôm nay",
+    next: "Tuần sau ›",
+    create: "Tạo đặt phòng",
+    allRooms: "Tất cả phòng",
+    room: "Phòng",
+    freeRooms: "Phòng trống",
+    loadFailed: "Không tải được lịch phòng.",
+    retry: "Thử lại",
+    empty: "Không có phòng nào.",
+    hint: "Cột tô xanh là hôm nay. Thanh bắt đầu và kết thúc ở giữa ô: khách nhận phòng chiều, trả phòng trưa.",
+    outOfService: "Ngừng bán",
+    weekdays: ["CN", "T2", "T3", "T4", "T5", "T6", "T7"],
   },
 } as const;
 

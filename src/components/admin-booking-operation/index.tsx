@@ -18,6 +18,8 @@ const statusPresentation: Record<BookingStatus, { color: string; background: str
   CHECKED_IN: { color: "#246548", background: "#EAF6F0" },
   CHECKED_OUT: { color: "#246548", background: "#EAF6F0" },
   CANCELLED: { color: "#A43B3B", background: "#FDECEC" },
+  OVERDUE: { color: "#B54708", background: "#FFF4E5" },
+  NO_SHOW: { color: "#475467", background: "#F2F4F7" },
 };
 
 const getEligibleActionKey = (booking: BookingResponse, context: BookingOperationContext) => {

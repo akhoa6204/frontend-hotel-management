@@ -6,6 +6,7 @@ import type { BookingCreationRequest } from "@constant/request/BookingCreationRe
 import type { BookingUpdateRequest } from "@constant/request/BookingUpdateRequest";
 import type { QuoteRequest } from "@constant/request/QuoteRequest";
 import type { QuoteResponse } from "@constant/response/QuoteResponse";
+import type { RoomCalendarResponse } from "@constant/response/RoomCalendarResponse";
 import type { BookingCancelRequest } from "@constant/request/BookingCancelRequest";
 import type {
   StayExtensionPreview,
@@ -67,6 +68,16 @@ class StaffBookingService {
     const { data } = await httpClient.patch(`${BASE_URL}/${id}/cancel`, {
       reason,
     });
+
+    return data;
+  }
+
+  static async calendar(params: {
+    from: string;
+    to: string;
+    roomTypeId?: number;
+  }): Promise<RoomCalendarResponse> {
+    const { data } = await httpClient.get(`${BASE_URL}/calendar`, { params });
 
     return data;
   }

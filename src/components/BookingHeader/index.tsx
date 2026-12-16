@@ -9,6 +9,8 @@ const statusColorMap: Record<BookingStatus, string> = {
   CHECKED_IN: "warning.main",
   CHECKED_OUT: "primary.main",
   CANCELLED: "error.main",
+  OVERDUE: "error.main",
+  NO_SHOW: "text.disabled",
 };
 
 type Props = {

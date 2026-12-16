@@ -8,4 +8,6 @@ export const bookingStatusTone: Record<BookingStatus, PillTone> = {
   CHECKED_IN: "solid",
   CHECKED_OUT: "info",
   CANCELLED: "error",
+  OVERDUE: "error",
+  NO_SHOW: "neutral",
 };
