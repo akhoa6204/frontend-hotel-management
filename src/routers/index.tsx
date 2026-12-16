@@ -42,6 +42,7 @@ import {
   PricingPage,
   AuditLogPage,
   AttendancePage,
+  ReportsPage,
 } from "@pages";
 import { Navigate, createBrowserRouter } from "react-router-dom";
 import { CustomerRoute, AdminRoute, StaffRoute } from "./ProtectedRoute";
@@ -247,6 +248,10 @@ const paths = [
                   {
                     path: "audit-logs",
                     element: <AuditLogPage />,
+                  },
+                  {
+                    path: "reports",
+                    element: <ReportsPage />,
                   },
                 ],
               },
