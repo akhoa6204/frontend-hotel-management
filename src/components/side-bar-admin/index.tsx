@@ -28,6 +28,7 @@ import PointOfSaleOutlinedIcon from "@mui/icons-material/PointOfSaleOutlined";
 import PriceChangeOutlinedIcon from "@mui/icons-material/PriceChangeOutlined";
 import HistoryOutlinedIcon from "@mui/icons-material/HistoryOutlined";
 import AlarmOnOutlinedIcon from "@mui/icons-material/AlarmOnOutlined";
+import AssessmentOutlinedIcon from "@mui/icons-material/AssessmentOutlined";
 import BuildOutlinedIcon from "@mui/icons-material/BuildOutlined";
 import SettingsOutlinedIcon from "@mui/icons-material/SettingsOutlined";
 import LogoutOutlinedIcon from "@mui/icons-material/LogoutOutlined";
@@ -66,6 +67,12 @@ const menuGroups: MenuGroup[] = [
         labelKey: "items.dashboard",
         icon: <DashboardOutlinedIcon />,
         path: "/manager/dashboard",
+        allowedRoles: ["ADMIN", "MANAGER"],
+      },
+      {
+        labelKey: "items.reports",
+        icon: <AssessmentOutlinedIcon />,
+        path: "/manager/reports",
         allowedRoles: ["ADMIN", "MANAGER"],
       },
     ],

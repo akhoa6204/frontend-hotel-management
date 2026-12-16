@@ -35,3 +35,4 @@ export { default as CashierPage } from "./admin/cashier";
 export { default as PricingPage } from "./admin/pricing";
 export { default as AuditLogPage } from "./admin/audit-log";
 export { default as AttendancePage } from "./admin/attendance";
+export { default as ReportsPage } from "./admin/reports";
