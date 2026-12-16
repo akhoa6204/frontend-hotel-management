@@ -38,6 +38,7 @@ import {
   MaintenancePage,
   GuestsPage,
   GuestDetailPage,
+  CashierPage,
 } from "@pages";
 import { Navigate, createBrowserRouter } from "react-router-dom";
 import { CustomerRoute, AdminRoute, StaffRoute } from "./ProtectedRoute";
@@ -198,6 +199,7 @@ const paths = [
                 children: [
                   { path: "guests", element: <GuestsPage /> },
                   { path: "guests/:id", element: <GuestDetailPage /> },
+                  { path: "cashier", element: <CashierPage /> },
                 ],
               },
 

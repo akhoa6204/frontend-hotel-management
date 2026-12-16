@@ -24,6 +24,7 @@ import CalendarMonthOutlinedIcon from "@mui/icons-material/CalendarMonthOutlined
 import PeopleOutlineIcon from "@mui/icons-material/PeopleOutline";
 import CalendarViewWeekOutlinedIcon from "@mui/icons-material/CalendarViewWeekOutlined";
 import PeopleAltOutlinedIcon from "@mui/icons-material/PeopleAltOutlined";
+import PointOfSaleOutlinedIcon from "@mui/icons-material/PointOfSaleOutlined";
 import BuildOutlinedIcon from "@mui/icons-material/BuildOutlined";
 import SettingsOutlinedIcon from "@mui/icons-material/SettingsOutlined";
 import LogoutOutlinedIcon from "@mui/icons-material/LogoutOutlined";
@@ -128,6 +129,12 @@ const menuGroups: MenuGroup[] = [
   {
     labelKey: "groups.business",
     items: [
+      {
+        labelKey: "items.cashier",
+        icon: <PointOfSaleOutlinedIcon />,
+        path: "/manager/cashier",
+        allowedRoles: ["ADMIN", "MANAGER", "RECEPTIONIST"],
+      },
       {
         labelKey: "items.promotions",
         icon: <LocalOfferOutlinedIcon />,
