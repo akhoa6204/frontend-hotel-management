@@ -26,3 +26,4 @@ export { default as ShiftManagementPage } from "./admin/shift-management";
 export { default as ServiceManagementPage } from "./admin/service-management";
 export { default as SearchPage } from "./common/search-page";
 export { default as PaymentPage } from "./common/payment-page";
+export { default as SettingsPage } from "./admin/settings";

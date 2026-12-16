@@ -33,6 +33,7 @@ import {
   SearchPage,
   PaymentPage,
   AdminNotFoundPage,
+  SettingsPage,
 } from "@pages";
 import { Navigate, createBrowserRouter } from "react-router-dom";
 import { CustomerRoute, AdminRoute, StaffRoute } from "./ProtectedRoute";
@@ -205,6 +206,10 @@ const paths = [
                   {
                     path: "services",
                     element: <ServiceManagementPage />,
+                  },
+                  {
+                    path: "settings",
+                    element: <SettingsPage />,
                   },
                 ],
               },

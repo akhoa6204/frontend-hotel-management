@@ -22,6 +22,7 @@ import RoomServiceOutlinedIcon from "@mui/icons-material/RoomServiceOutlined";
 import RateReviewOutlinedIcon from "@mui/icons-material/RateReviewOutlined";
 import CalendarMonthOutlinedIcon from "@mui/icons-material/CalendarMonthOutlined";
 import PeopleOutlineIcon from "@mui/icons-material/PeopleOutline";
+import SettingsOutlinedIcon from "@mui/icons-material/SettingsOutlined";
 import LogoutOutlinedIcon from "@mui/icons-material/LogoutOutlined";
 import MoreVertIcon from "@mui/icons-material/MoreVert";
 import PersonOutlineIcon from "@mui/icons-material/PersonOutline";
@@ -138,6 +139,12 @@ const menuGroups: MenuGroup[] = [
         labelKey: "items.staff",
         icon: <PeopleOutlineIcon />,
         path: "/manager/employees",
+        allowedRoles: ["ADMIN", "MANAGER"],
+      },
+      {
+        labelKey: "items.settings",
+        icon: <SettingsOutlinedIcon />,
+        path: "/manager/settings",
         allowedRoles: ["ADMIN", "MANAGER"],
       },
     ],
