@@ -9,6 +9,7 @@ import { useLocation, useNavigate } from "react-router-dom";
 import type { LoginRequest } from "@constant/request/LoginRequest";
 import type { AuthenticationResponse } from "@constant/response/AuthenticationResponse";
 import { useTranslation } from "react-i18next";
+import { staffHomePath } from "@utils/roleUtils";
 
 const initialForm: LoginRequest = { email: "", password: "" };
 
@@ -31,22 +32,7 @@ const useLogin = () => {
 
       dispatch(loginSuccess(user));
 
-      if (user.roleName === "ADMIN") {
-        navigate("/manager/dashboard", { replace: true });
-        return;
-      }
-
-      if (user.roleName === "RECEPTIONIST") {
-        navigate("/manager/front-desk", { replace: true });
-        return;
-      }
-
-      if (user.roleName === "HOUSEKEEPING") {
-        navigate("/manager/housekeeping-tasks", { replace: true });
-        return;
-      }
-
-      navigate("/", { replace: true });
+      navigate(staffHomePath(user), { replace: true });
     },
     onError: () => showError(t("login.errors.loginFailed")),
   });

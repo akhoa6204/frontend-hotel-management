@@ -21,5 +21,13 @@ export const hasAnyRole = (
 export const canAccessManager = (user?: UserShortResponse): boolean =>
   isManager(user);
 
+/** Where a staff member lands after login or when a page is not for them. */
+export const staffHomePath = (user?: UserShortResponse): string => {
+  if (isManager(user)) return "/manager/dashboard";
+  if (user?.roleName === "RECEPTIONIST") return "/manager/front-desk";
+  if (user?.roleName === "HOUSEKEEPING") return "/manager/housekeeping-tasks";
+  return "/";
+};
+
 export const canAccessCustomer = (user?: UserShortResponse): boolean =>
   isCustomer(user) || isManager(user);

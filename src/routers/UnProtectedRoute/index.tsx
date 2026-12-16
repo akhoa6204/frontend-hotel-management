@@ -1,6 +1,7 @@
 import useAuth from "@hooks/useAuth";
 import { useMemo } from "react";
 import { Navigate, Outlet } from "react-router-dom";
+import { staffHomePath } from "@utils/roleUtils";
 
 export const UnProtectedRoute = () => {
   const { user } = useAuth();
@@ -10,18 +11,7 @@ export const UnProtectedRoute = () => {
 export default function PublicGate() {
   const { user, hasRole } = useAuth();
 
-  const managerPath = useMemo(() => {
-    if (!user) return "/";
-
-    if (user.roleName === "ADMIN")
-      return "/manager/dashboard";
-
-    if (user.roleName === "RECEPTIONIST") return "/manager/front-desk";
-
-    if (user.roleName === "HOUSEKEEPING") return "/manager/housekeeping-tasks";
-
-    return "/";
-  }, [user?.roleName]);
+  const managerPath = useMemo(() => staffHomePath(user), [user]);
 
   if (user && !hasRole("USER")) {
     return <Navigate to={managerPath} replace />;

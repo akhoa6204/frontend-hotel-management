@@ -1,20 +1,17 @@
 import ArrowBackRoundedIcon from "@mui/icons-material/ArrowBackRounded";
 import SearchOffRoundedIcon from "@mui/icons-material/SearchOffRounded";
 import { Box, Button, Stack, Typography } from "@mui/material";
+import { staffHomePath } from "@utils/roleUtils";
 import useAuth from "@hooks/useAuth";
 import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 
 const AdminNotFoundPage = () => {
   const { t } = useTranslation("admin");
-  const { hasRole } = useAuth();
+  const { user } = useAuth();
   const navigate = useNavigate();
 
-  const workspacePath = hasRole("ADMIN")
-    ? "/manager/dashboard"
-    : hasRole("RECEPTIONIST")
-      ? "/manager/front-desk"
-      : "/manager/housekeeping-tasks";
+  const workspacePath = staffHomePath(user);
 
   return (
     <Box
