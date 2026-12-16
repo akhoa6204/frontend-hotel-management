@@ -20,22 +20,28 @@ import BookingPolicySection from "./components/BookingPolicySection";
 import HotelSection from "./components/HotelSection";
 import PaymentSection from "./components/PaymentSection";
 import TaxFeeSection from "./components/TaxFeeSection";
+import AccountsSection from "./components/AccountsSection";
 import useSettings from "./useSettings";
 
 const GROUPS: SettingGroup[] = ["hotel", "bookingPolicy", "taxFee", "payment"];
+/** Tabs: the settings groups plus read-only screens that have no save bar. */
+type SettingsTab = SettingGroup | "accounts";
+const TABS: SettingsTab[] = [...GROUPS, "accounts"];
 
-const isGroup = (value: string | null): value is SettingGroup =>
-  GROUPS.includes(value as SettingGroup);
+const isTab = (value: string | null): value is SettingsTab =>
+  TABS.includes(value as SettingsTab);
 
 const SettingsPage = () => {
   const { t } = useTranslation("settings");
   const [searchParams, setSearchParams] = useSearchParams();
   const tabParam = searchParams.get("tab");
-  const group: SettingGroup = isGroup(tabParam) ? tabParam : "hotel";
+  const tab: SettingsTab = isTab(tabParam) ? tabParam : "hotel";
+  const isGroupTab = tab !== "accounts";
+  const group: SettingGroup = isGroupTab ? tab : "hotel";
   const { draft, loading, error, refetch, dirty, saving, save, reset, change, alert, closeSnackbar } =
     useSettings(group);
 
-  const selectGroup = (next: SettingGroup) => setSearchParams({ tab: next }, { replace: true });
+  const selectGroup = (next: SettingsTab) => setSearchParams({ tab: next }, { replace: true });
 
   const renderSection = () => {
     if (!draft) return null;
@@ -55,19 +61,19 @@ const SettingsPage = () => {
     <>
       <Box sx={{ mb: 2.5 }}>
         <Typography component="h1" sx={{ color: "#163B47", fontSize: { xs: 26, md: 29 }, lineHeight: 1.25, fontWeight: 700 }}>
-          {t("title")} · {t(`groups.${group}`)}
+          {t("title")} · {t(`groups.${tab}`)}
         </Typography>
         <Typography sx={{ mt: 0.5, color: "#667085", fontSize: 13.5 }}>{t("subtitle")}</Typography>
       </Box>
 
       <Tabs
-        value={group}
-        onChange={(_, next: SettingGroup) => selectGroup(next)}
+        value={tab}
+        onChange={(_, next: SettingsTab) => selectGroup(next)}
         variant="scrollable"
         allowScrollButtonsMobile
         sx={{ display: { xs: "flex", md: "none" }, mb: 2 }}
       >
-        {GROUPS.map((item) => (
+        {TABS.map((item) => (
           <Tab key={item} value={item} label={t(`groups.${item}`)} />
         ))}
       </Tabs>
@@ -80,31 +86,32 @@ const SettingsPage = () => {
           sx={{ display: { xs: "none", md: "block" }, width: 240, flexShrink: 0, borderRadius: "12px", borderColor: "#E4E7EC", py: 1 }}
         >
           <List disablePadding>
-            {GROUPS.map((item) => (
+            {TABS.map((item) => (
               <ListItemButton
                 key={item}
-                selected={item === group}
+                selected={item === tab}
                 onClick={() => selectGroup(item)}
                 sx={{ mx: 1, borderRadius: "8px", "&.Mui-selected": { bgcolor: "#E8F1F3", color: "#163B47" } }}
               >
-                <ListItemText primary={t(`groups.${item}`)} primaryTypographyProps={{ fontSize: 14, fontWeight: item === group ? 700 : 500 }} />
+                <ListItemText primary={t(`groups.${item}`)} primaryTypographyProps={{ fontSize: 14, fontWeight: item === tab ? 700 : 500 }} />
               </ListItemButton>
             ))}
           </List>
         </Paper>
 
         <Box sx={{ flex: 1, minWidth: 0, width: "100%" }}>
-          {loading && (
+          {!isGroupTab && <AccountsSection />}
+          {isGroupTab && loading && (
             <Stack alignItems="center" sx={{ py: 8 }}>
               <CircularProgress size={28} />
             </Stack>
           )}
-          {error && (
+          {isGroupTab && error && (
             <Alert severity="error" action={<Button color="inherit" size="small" onClick={() => refetch()}>{t("retry")}</Button>}>
               {t("loadFailed")}
             </Alert>
           )}
-          {draft && (
+          {isGroupTab && draft && (
             <Stack spacing={2}>
               {renderSection()}
               <Paper

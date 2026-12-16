@@ -9,7 +9,18 @@ import httpClient from "..";
 const STAFF_URL = "/staff/settings";
 const ADMIN_URL = "/admin/settings";
 
+export type RoleAccess = "FULL" | "READ" | "NONE";
+export interface RoleCapabilities {
+  roles: ("MANAGER" | "RECEPTIONIST" | "HOUSEKEEPING")[];
+  capabilities: { key: string; access: Record<string, RoleAccess> }[];
+}
+
 export const StaffSettingService = {
+  async roles(): Promise<RoleCapabilities> {
+    const { data } = await httpClient.get(`${STAFF_URL}/roles`);
+    return data;
+  },
+
   async getAll(): Promise<SettingsResponse> {
     const { data } = await httpClient.get<ApiResponse<SettingsResponse>>(STAFF_URL);
     return data;
