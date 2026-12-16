@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Link as RouterLink } from "react-router-dom";
 import {
   Alert,
   Box,
@@ -7,6 +8,7 @@ import {
   CircularProgress,
   Divider,
   InputAdornment,
+  Link,
   Paper,
   Stack,
   Tab,
@@ -184,7 +186,9 @@ const CashierPage = () => {
                     {rows.map((row) => (
                       <TableRow key={row.id} hover>
                         <TableCell sx={{ whiteSpace: "nowrap" }}>{dayjs(row.at).format("HH:mm")}</TableCell>
-                        <TableCell sx={{ whiteSpace: "nowrap", fontWeight: 600 }}>{row.invoiceCode ?? "—"}</TableCell>
+                        <TableCell sx={{ whiteSpace: "nowrap", fontWeight: 600 }}>
+                          {row.invoiceId && row.invoiceCode ? <Link component={RouterLink} to={`/manager/invoices/${row.invoiceId}/print`} underline="hover" title={t("printInvoice")}>{row.invoiceCode}</Link> : row.invoiceCode ?? "—"}
+                        </TableCell>
                         <TableCell sx={{ whiteSpace: "nowrap" }}>{row.bookingCode ?? "—"}</TableCell>
                         <TableCell>{row.guestName ?? "—"}</TableCell>
                         <TableCell sx={{ whiteSpace: "nowrap" }}>{t(`methods.${row.method}`, { defaultValue: row.method })}</TableCell>

@@ -1,4 +1,5 @@
 import type { InvoiceResponse } from "@constant/response/InvoiceResponse";
+import type { InvoicePrint } from "@constant/response/InvoicePrintResponse";
 import httpClient from "..";
 import type { InvoiceItemCreationRequest } from "@constant/request/InvoiceItemCreationRequest";
 import type { InvoiceItemUpdateRequest } from "@constant/request/InvoiceItemUpdateRequest";
@@ -6,6 +7,11 @@ import type { InvoiceItemUpdateRequest } from "@constant/request/InvoiceItemUpda
 const BASE_URL = "/staff/invoices";
 
 class StaffInvoiceService {
+  static async getPrint(id: string | number): Promise<InvoicePrint> {
+    const { data } = await httpClient.get(`${BASE_URL}/${id}/print`);
+    return data;
+  }
+
   static async getById(id: string): Promise<InvoiceResponse> {
     const { data } = await httpClient.get(`/admin/invoices/${id}`);
 

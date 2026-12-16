@@ -43,6 +43,7 @@ import {
   AuditLogPage,
   AttendancePage,
   ReportsPage,
+  InvoicePrintPage,
 } from "@pages";
 import { Navigate, createBrowserRouter } from "react-router-dom";
 import { CustomerRoute, AdminRoute, StaffRoute } from "./ProtectedRoute";
@@ -205,6 +206,7 @@ const paths = [
                   { path: "guests", element: <GuestsPage /> },
                   { path: "guests/:id", element: <GuestDetailPage /> },
                   { path: "cashier", element: <CashierPage /> },
+                  { path: "invoices/:id/print", element: <InvoicePrintPage /> },
                   { path: "pricing", element: <PricingPage /> },
                 ],
               },

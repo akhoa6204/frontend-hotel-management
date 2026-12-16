@@ -36,3 +36,4 @@ export { default as PricingPage } from "./admin/pricing";
 export { default as AuditLogPage } from "./admin/audit-log";
 export { default as AttendancePage } from "./admin/attendance";
 export { default as ReportsPage } from "./admin/reports";
+export { default as InvoicePrintPage } from "./admin/invoice-print";
