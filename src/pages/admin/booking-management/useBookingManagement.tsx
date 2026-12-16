@@ -760,11 +760,10 @@ export default function useBookingManagement() {
   };
 
   useSocket<BookingInspectionSocketResponse>({
-    topic: selectedBookingId
-      ? `/topic/bookings/${selectedBookingId}/inspection`
-      : undefined,
+    bookingId: selectedBookingId || undefined,
+    event: "room_inspected",
     handler: (data) => {
-      if (data.bookingId === selectedBookingId) {
+      if (String(data.bookingId) === String(selectedBookingId)) {
         qc.setQueryData<BookingResponse>(
           ["booking-detail", selectedBookingId],
           (current) =>

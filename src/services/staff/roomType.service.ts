@@ -6,6 +6,8 @@ import type { RoomTypeCreationRequest } from "@constant/request/RoomTypeCreation
 import type { RoomTypeUpdateRequest } from "@constant/request/RoomTypeUpdateRequest";
 
 const BASE_URL = "/staff/room-types";
+// Writes are admin-only on the backend.
+const ADMIN_URL = "/admin/room-types";
 
 class StaffRoomTypeService {
   static async getList(
@@ -23,7 +25,7 @@ class StaffRoomTypeService {
   static async create(
     request: RoomTypeCreationRequest,
   ): Promise<RoomTypeResponse> {
-    const { data } = await httpClient.post(BASE_URL, request);
+    const { data } = await httpClient.post(ADMIN_URL, request);
 
     return data;
   }
@@ -32,13 +34,13 @@ class StaffRoomTypeService {
     id: number,
     request: RoomTypeUpdateRequest,
   ): Promise<RoomTypeResponse> {
-    const { data } = await httpClient.put(`${BASE_URL}/${id}`, request);
+    const { data } = await httpClient.patch(`${ADMIN_URL}/${id}`, request);
 
     return data;
   }
 
   static async delete(id: number): Promise<void> {
-    await httpClient.delete(`${BASE_URL}/${id}`);
+    await httpClient.delete(`${ADMIN_URL}/${id}`);
   }
 }
 

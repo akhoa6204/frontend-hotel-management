@@ -6,6 +6,8 @@ import type { PromotionCreationRequest } from "@constant/request/PromotionCreati
 import type { PromotionUpdateRequest } from "@constant/request/PromotionUpdateRequest";
 
 const BASE_URL = "/staff/promotions";
+// Writes are admin-only on the backend.
+const ADMIN_URL = "/admin/promotions";
 
 class StaffPromotionService {
   static async getList(
@@ -23,7 +25,7 @@ class StaffPromotionService {
   static async create(
     request: PromotionCreationRequest,
   ): Promise<PromotionResponse> {
-    const { data } = await httpClient.post(BASE_URL, request);
+    const { data } = await httpClient.post(ADMIN_URL, request);
 
     return data;
   }
@@ -32,13 +34,13 @@ class StaffPromotionService {
     id: number,
     request: PromotionUpdateRequest,
   ): Promise<PromotionResponse> {
-    const { data } = await httpClient.put(`${BASE_URL}/${id}`, request);
+    const { data } = await httpClient.patch(`${ADMIN_URL}/${id}`, request);
 
     return data;
   }
 
   static async delete(id: number): Promise<void> {
-    await httpClient.delete(`${BASE_URL}/${id}`);
+    await httpClient.delete(`${ADMIN_URL}/${id}`);
   }
 }
 

@@ -4,13 +4,13 @@ import type { ApiResponse } from "@constant/response/ApiResponse";
 import type { ReviewResponse } from "@constant/response/ReviewResponse";
 import type { ReviewCreationRequest } from "@constant/request/ReviewCreationRequest";
 
-const BASE_URL = "/me/reviews";
+const BASE_URL = "/reviews";
 
 export default class MyReviewService {
   static async create(data: ReviewCreationRequest): Promise<ReviewResponse> {
     const { bookingId, ...body } = data;
     const response = await httpClient.post(
-      `${BASE_URL}/bookings/${bookingId}`,
+      `/bookings/${bookingId}/review`,
       body,
     );
 

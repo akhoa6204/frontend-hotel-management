@@ -5,12 +5,15 @@ import type { CheckoutLinkResponse } from "@constant/response/CheckoutLinkRespon
 import type { PaymentResponse } from "@constant/response/PaymentResponse";
 
 const BASE_URL = "/staff/payments";
+// Creating and updating payments is served under /admin; checkout links are shared with customers.
+const ADMIN_URL = "/admin/payments";
+const CHECKOUT_URL = "/payments";
 
 class StaffPaymentService {
   static async create(
     request: PaymentCreationRequest,
   ): Promise<PaymentResponse> {
-    const { data } = await httpClient.post(BASE_URL, request);
+    const { data } = await httpClient.post(ADMIN_URL, request);
 
     return data;
   }
@@ -23,7 +26,7 @@ class StaffPaymentService {
 
   static async update(request: PaymentUpdateRequest): Promise<PaymentResponse> {
     const { paymentId, ...body } = request;
-    const { data } = await httpClient.patch(`${BASE_URL}/${paymentId}`, body);
+    const { data } = await httpClient.patch(`${ADMIN_URL}/${paymentId}`, body);
 
     return data;
   }
@@ -32,7 +35,7 @@ class StaffPaymentService {
     paymentId: number,
   ): Promise<CheckoutLinkResponse> {
     const { data } = await httpClient.post(
-      `${BASE_URL}/${paymentId}/checkout-link`,
+      `${CHECKOUT_URL}/${paymentId}/checkout-link`,
     );
 
     return data;
