@@ -141,7 +141,7 @@ export default function useBookingManagement() {
     resetEntityPicker,
   } = useEntityPicker<RoomResponse>();
 
-  const onChangeBookingViewTab = (v: "info" | "service" | "payment") =>
+  const onChangeBookingViewTab = (v: "info" | "service" | "housekeeping" | "payment") =>
     setBookingViewTab(v);
   const onChangePageService = (page: number) =>
     onChangeFilterService("page", page);
@@ -1119,6 +1119,8 @@ export default function useBookingManagement() {
     bookingListError,
     alert,
     closeSnackbar,
+    showSuccess,
+    showError,
     pagination,
     handleSearchBooking,
     handleChangePage,
