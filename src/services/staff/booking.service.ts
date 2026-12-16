@@ -51,20 +51,20 @@ class StaffBookingService {
   }
 
   static async checkin(id: string): Promise<BookingResponse> {
-    const { data } = await httpClient.patch(`${BASE_URL}/${id}/checkin`);
+    const { data } = await httpClient.patch(`${BASE_URL}/${id}/check-in`);
 
     return data;
   }
 
   static async checkout(id: string): Promise<BookingResponse> {
-    const { data } = await httpClient.patch(`${BASE_URL}/${id}/checkout`);
+    const { data } = await httpClient.patch(`${BASE_URL}/${id}/check-out`);
 
     return data;
   }
 
   static async cancel(body: BookingCancelRequest): Promise<BookingResponse> {
     const { id, reason } = body;
-    const { data } = await httpClient.patch(`${BASE_URL}/${id}/cancelled`, {
+    const { data } = await httpClient.patch(`${BASE_URL}/${id}/cancel`, {
       reason,
     });
 
@@ -92,7 +92,7 @@ class StaffBookingService {
   }
 
   static async quote(request: QuoteRequest): Promise<QuoteResponse> {
-    const { data } = await httpClient.post(`${BASE_URL}/quote`, request);
+    const { data } = await httpClient.post("/rooms/quote", request);
 
     return data;
   }

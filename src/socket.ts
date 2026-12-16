@@ -1,9 +1,14 @@
-import SockJS from "sockjs-client";
-import { Client } from "@stomp/stompjs";
+import { io } from "socket.io-client";
 
-export const socket = new Client({
-  webSocketFactory: () =>
-    new SockJS(import.meta.env.VITE_WS_URL || "http://localhost:3001/api/ws"),
-  reconnectDelay: 5000,
-  debug: (str) => console.log(str),
+const apiUrl = import.meta.env.VITE_API_URL || "http://localhost:3001/api";
+
+// Socket.IO runs on the API host root (not under /api).
+const SOCKET_URL =
+  import.meta.env.VITE_SOCKET_URL || new URL(apiUrl).origin;
+
+export const socket = io(SOCKET_URL, {
+  autoConnect: false,
+  transports: ["websocket"],
+  // Read the token on every (re)connect so a refreshed token is used.
+  auth: (cb) => cb({ token: localStorage.getItem("token") ?? "" }),
 });

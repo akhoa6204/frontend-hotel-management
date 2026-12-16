@@ -7,7 +7,7 @@ const BASE_URL = "/staff/invoices";
 
 class StaffInvoiceService {
   static async getById(id: string): Promise<InvoiceResponse> {
-    const { data } = await httpClient.get(`${BASE_URL}/${id}`);
+    const { data } = await httpClient.get(`/admin/invoices/${id}`);
 
     return data;
   }
