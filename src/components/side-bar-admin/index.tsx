@@ -26,6 +26,7 @@ import CalendarViewWeekOutlinedIcon from "@mui/icons-material/CalendarViewWeekOu
 import PeopleAltOutlinedIcon from "@mui/icons-material/PeopleAltOutlined";
 import PointOfSaleOutlinedIcon from "@mui/icons-material/PointOfSaleOutlined";
 import PriceChangeOutlinedIcon from "@mui/icons-material/PriceChangeOutlined";
+import HistoryOutlinedIcon from "@mui/icons-material/HistoryOutlined";
 import BuildOutlinedIcon from "@mui/icons-material/BuildOutlined";
 import SettingsOutlinedIcon from "@mui/icons-material/SettingsOutlined";
 import LogoutOutlinedIcon from "@mui/icons-material/LogoutOutlined";
@@ -180,6 +181,12 @@ const menuGroups: MenuGroup[] = [
         labelKey: "items.settings",
         icon: <SettingsOutlinedIcon />,
         path: "/manager/settings",
+        allowedRoles: ["ADMIN", "MANAGER"],
+      },
+      {
+        labelKey: "items.auditLog",
+        icon: <HistoryOutlinedIcon />,
+        path: "/manager/audit-logs",
         allowedRoles: ["ADMIN", "MANAGER"],
       },
     ],

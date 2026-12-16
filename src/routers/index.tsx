@@ -40,6 +40,7 @@ import {
   GuestDetailPage,
   CashierPage,
   PricingPage,
+  AuditLogPage,
 } from "@pages";
 import { Navigate, createBrowserRouter } from "react-router-dom";
 import { CustomerRoute, AdminRoute, StaffRoute } from "./ProtectedRoute";
@@ -240,6 +241,10 @@ const paths = [
                   {
                     path: "settings",
                     element: <SettingsPage />,
+                  },
+                  {
+                    path: "audit-logs",
+                    element: <AuditLogPage />,
                   },
                 ],
               },
