@@ -6,7 +6,7 @@ import type { SearchBookingFilter } from "@constant/internal/SearchBookingFilter
 import type { BookingStatus } from "@enums/BookingStatus";
 import type { BookingCancelRequest } from "@constant/request/BookingCancelRequest";
 
-const BASE_URL = "/me/bookings";
+const BASE_URL = "/bookings";
 
 class MyBookingService {
   static async getList(
@@ -26,7 +26,7 @@ class MyBookingService {
 
   static async cancel(payload: BookingCancelRequest): Promise<BookingResponse> {
     const { id, reason } = payload;
-    const { data } = await httpClient.patch(`${BASE_URL}/${id}/cancelled`, {
+    const { data } = await httpClient.patch(`${BASE_URL}/${id}/cancel`, {
       reason,
     });
 

@@ -3,7 +3,7 @@ import httpPublic from "..";
 import type { CheckoutLinkResponse } from "@constant/response/CheckoutLinkResponse";
 import type { PaymentResponse } from "@constant/response/PaymentResponse";
 
-const BASE_URL = "/public/payments";
+const BASE_URL = "/payments";
 
 class GuestPaymentService {
   static async create(

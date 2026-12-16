@@ -3,7 +3,7 @@ import httpClient from "..";
 import type { UserUpdateRequest } from "@constant/request/UserPasswordRequest";
 import type { UserUpdatePasswordRequest } from "@constant/request/UserUpdatePasswordRequest";
 
-const BASE_URL = "/api/me";
+const BASE_URL = "/me";
 
 class ProfileService {
   static async getMe(): Promise<UserShortResponse> {
@@ -14,7 +14,7 @@ class ProfileService {
   static async updateMe(
     request: UserUpdateRequest,
   ): Promise<UserShortResponse> {
-    const { data } = await httpClient.put(BASE_URL, request);
+    const { data } = await httpClient.patch(BASE_URL, request);
 
     return data;
   }

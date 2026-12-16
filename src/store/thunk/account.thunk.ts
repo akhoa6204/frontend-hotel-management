@@ -8,7 +8,7 @@ export const initializeAuth = createAsyncThunk(
       if (!token) {
         throw new Error("No token found");
       }
-      const response = await httpClient.get("/auth/me");
+      const response = await httpClient.get("/me");
       return { user: response.data, token };
     } catch (error: any) {
       localStorage.removeItem("accessToken");

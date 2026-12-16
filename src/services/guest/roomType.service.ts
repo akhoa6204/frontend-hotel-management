@@ -4,7 +4,7 @@ import type { ApiResponse } from "@constant/response/ApiResponse";
 import type { RoomTypeResponse } from "@constant/response/RoomTypeResponse";
 import httpPublic from "..";
 
-const BASE_URL = "/public/room-types";
+const BASE_URL = "/room-types";
 
 class GuestRoomTypeService {
   static async getList(

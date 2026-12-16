@@ -4,7 +4,7 @@ import type { BookingResponse } from "@constant/response/BookingResponse";
 import type { QuoteRequest } from "@constant/request/QuoteRequest";
 import type { QuoteResponse } from "@constant/response/QuoteResponse";
 
-const BASE_URL = "/public/bookings";
+const BASE_URL = "/bookings";
 
 class GuestBookingService {
   static async create(
@@ -16,7 +16,7 @@ class GuestBookingService {
   }
 
   static async quote(request: QuoteRequest): Promise<QuoteResponse> {
-    const { data } = await httpPublic.post(`${BASE_URL}/quote`, request);
+    const { data } = await httpPublic.post("/rooms/quote", request);
 
     return data;
   }
