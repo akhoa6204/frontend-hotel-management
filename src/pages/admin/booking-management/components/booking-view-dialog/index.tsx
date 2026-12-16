@@ -19,6 +19,8 @@ import BookingServiceTab from "./booking-service-tab";
 import BookingPaymentTab from "./booking-payment-tab";
 import HousekeepingTab from "./housekeeping-tab";
 import { useBookingManagementContext } from "@context/booking-management";
+import { useState } from "react";
+import ExtendStayDialog from "../ExtendStayDialog";
 import { useTranslation } from "react-i18next";
 
 function TabPanel({
@@ -52,7 +54,10 @@ export default function BookingViewDialog() {
     isCheckingOut,
     isCreatingHousekeepingTask,
     invoiceSummary,
+    showSuccess,
+    showError,
   } = useBookingManagementContext();
+  const [extendOpen, setExtendOpen] = useState(false);
 
   if (!bookingDetail || !invoiceDetail) {
     return null;
@@ -278,6 +283,7 @@ export default function BookingViewDialog() {
   const status = statusStyles[bookingDetail.status] ?? statusStyles.PENDING;
   const nights = Math.max(1, dayjs(bookingDetail.checkOutDate).diff(dayjs(bookingDetail.checkInDate), "day"));
   const footerAction = renderActionButton();
+  const canExtend = bookingDetail.status === "CHECKED_IN";
 
   return (
     <Dialog
@@ -335,7 +341,29 @@ export default function BookingViewDialog() {
         </TabPanel>
       </DialogContent>
 
-      {footerAction && <DialogActions sx={{ position: "sticky", bottom: 0, zIndex: 2, minHeight: 64, px: { xs: 2, sm: 3 }, py: 1.25, bgcolor: "#FFFFFF", borderTop: "1px solid #E4E7EC" }}>{footerAction}</DialogActions>}
+      {(footerAction || canExtend) && (
+        <DialogActions sx={{ position: "sticky", bottom: 0, zIndex: 2, minHeight: 64, px: { xs: 2, sm: 3 }, py: 1.25, bgcolor: "#FFFFFF", borderTop: "1px solid #E4E7EC", gap: 1 }}>
+          {canExtend && (
+            <Button size="small" variant="outlined" onClick={() => setExtendOpen(true)} sx={{ borderRadius: 1.5, py: 1, px: 2 }}>
+              {t("extend.action", { ns: "bookings" })}
+            </Button>
+          )}
+          {footerAction}
+        </DialogActions>
+      )}
+      {canExtend && (
+        <ExtendStayDialog
+          open={extendOpen}
+          booking={bookingDetail}
+          onClose={() => setExtendOpen(false)}
+          onError={showError}
+          onExtended={(payment) => {
+            setExtendOpen(false);
+            showSuccess(t("extend.success", { ns: "bookings" }));
+            if (payment === "COLLECT_NOW") onChangeBookingViewTab("payment");
+          }}
+        />
+      )}
     </Dialog>
   );
 }

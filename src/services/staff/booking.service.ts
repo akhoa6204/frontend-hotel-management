@@ -7,6 +7,10 @@ import type { BookingUpdateRequest } from "@constant/request/BookingUpdateReques
 import type { QuoteRequest } from "@constant/request/QuoteRequest";
 import type { QuoteResponse } from "@constant/response/QuoteResponse";
 import type { BookingCancelRequest } from "@constant/request/BookingCancelRequest";
+import type {
+  StayExtensionPreview,
+  StayExtensionRequest,
+} from "@constant/response/StayExtensionResponse";
 
 const BASE_URL = "/staff/bookings";
 
@@ -63,6 +67,26 @@ class StaffBookingService {
     const { data } = await httpClient.patch(`${BASE_URL}/${id}/cancelled`, {
       reason,
     });
+
+    return data;
+  }
+
+  static async previewExtension(
+    id: string,
+    checkOut: string,
+  ): Promise<StayExtensionPreview> {
+    const { data } = await httpClient.get(`${BASE_URL}/${id}/extension`, {
+      params: { checkOut },
+    });
+
+    return data;
+  }
+
+  static async extendStay(
+    id: string,
+    body: StayExtensionRequest,
+  ): Promise<BookingResponse> {
+    const { data } = await httpClient.patch(`${BASE_URL}/${id}/extend`, body);
 
     return data;
   }
