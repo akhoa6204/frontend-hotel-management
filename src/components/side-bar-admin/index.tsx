@@ -23,6 +23,7 @@ import RateReviewOutlinedIcon from "@mui/icons-material/RateReviewOutlined";
 import CalendarMonthOutlinedIcon from "@mui/icons-material/CalendarMonthOutlined";
 import PeopleOutlineIcon from "@mui/icons-material/PeopleOutline";
 import CalendarViewWeekOutlinedIcon from "@mui/icons-material/CalendarViewWeekOutlined";
+import PeopleAltOutlinedIcon from "@mui/icons-material/PeopleAltOutlined";
 import BuildOutlinedIcon from "@mui/icons-material/BuildOutlined";
 import SettingsOutlinedIcon from "@mui/icons-material/SettingsOutlined";
 import LogoutOutlinedIcon from "@mui/icons-material/LogoutOutlined";
@@ -78,6 +79,12 @@ const menuGroups: MenuGroup[] = [
         labelKey: "items.roomCalendar",
         icon: <CalendarViewWeekOutlinedIcon />,
         path: "/manager/room-calendar",
+        allowedRoles: ["ADMIN", "MANAGER", "RECEPTIONIST"],
+      },
+      {
+        labelKey: "items.guests",
+        icon: <PeopleAltOutlinedIcon />,
+        path: "/manager/guests",
         allowedRoles: ["ADMIN", "MANAGER", "RECEPTIONIST"],
       },
       {

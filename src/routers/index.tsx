@@ -36,6 +36,8 @@ import {
   SettingsPage,
   RoomCalendarPage,
   MaintenancePage,
+  GuestsPage,
+  GuestDetailPage,
 } from "@pages";
 import { Navigate, createBrowserRouter } from "react-router-dom";
 import { CustomerRoute, AdminRoute, StaffRoute } from "./ProtectedRoute";
@@ -188,6 +190,14 @@ const paths = [
                     path: "maintenance",
                     element: <MaintenancePage />,
                   },
+                ],
+              },
+
+              {
+                element: <StaffRoute roles={["MANAGER", "RECEPTIONIST"]} />,
+                children: [
+                  { path: "guests", element: <GuestsPage /> },
+                  { path: "guests/:id", element: <GuestDetailPage /> },
                 ],
               },
 

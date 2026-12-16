@@ -220,14 +220,25 @@ export default function useBookingManagement() {
           bookingId?: string;
           action?: "CHECK_IN" | "CHECK_OUT";
           /** Prefill from the room calendar when an empty cell is clicked. */
-          create?: { roomTypeId?: number; roomId?: number; checkInDate: string; checkOutDate: string };
+          create?: {
+            roomTypeId?: number;
+            roomId?: number;
+            checkInDate?: string;
+            checkOutDate?: string;
+            /** Prefill from a guest profile. */
+            guest?: { name: string; phone?: string | null };
+          };
         }
       | undefined;
     if (state?.create) {
       if (state.create.roomTypeId) onChangeField("roomTypeId", state.create.roomTypeId);
       if (state.create.roomId) onChangeField("roomId", state.create.roomId);
-      onChangeField("checkInDate", state.create.checkInDate);
-      onChangeField("checkOutDate", state.create.checkOutDate);
+      if (state.create.checkInDate) onChangeField("checkInDate", state.create.checkInDate);
+      if (state.create.checkOutDate) onChangeField("checkOutDate", state.create.checkOutDate);
+      if (state.create.guest) {
+        onChangeField("guestName", state.create.guest.name);
+        if (state.create.guest.phone) onChangeField("guestPhone", state.create.guest.phone);
+      }
       openDialog("CREATE");
       navigate(".", { replace: true, state: null });
       return;
