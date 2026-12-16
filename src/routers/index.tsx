@@ -35,6 +35,7 @@ import {
   AdminNotFoundPage,
   SettingsPage,
   RoomCalendarPage,
+  MaintenancePage,
 } from "@pages";
 import { Navigate, createBrowserRouter } from "react-router-dom";
 import { CustomerRoute, AdminRoute, StaffRoute } from "./ProtectedRoute";
@@ -178,6 +179,16 @@ const paths = [
               {
                 path: "housekeeping-tasks",
                 element: <HouseKeepingPage />,
+              },
+
+              {
+                element: <StaffRoute roles={["MANAGER", "RECEPTIONIST", "HOUSEKEEPING"]} />,
+                children: [
+                  {
+                    path: "maintenance",
+                    element: <MaintenancePage />,
+                  },
+                ],
               },
 
               {
