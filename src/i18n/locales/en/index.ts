@@ -1000,6 +1000,7 @@ const en = {
     items: {
       dashboard: "Dashboard",
       bookings: "Booking Management",
+      roomCalendar: "Room Calendar",
       frontDesk: "Front Desk",
       rooms: "Room Management",
       roomTypes: "Room Type Management",
@@ -1097,6 +1098,8 @@ const en = {
       CANCELLED: "Cancelled",
       CHECKED_IN: "Checked in",
       CHECKED_OUT: "Checked out",
+      OVERDUE: "Overdue",
+      NO_SHOW: "No-show",
     },
 
     actions: {
@@ -2340,6 +2343,23 @@ const en = {
         varianceHint: "Report to a manager above this",
       },
     },
+  },
+  roomCalendar: {
+    title: "Room calendar",
+    subtitle: "{{from}} to {{to}} · Click an empty cell to book, click a bar to open the booking.",
+    prev: "‹ Previous",
+    today: "Today",
+    next: "Next ›",
+    create: "New booking",
+    allRooms: "All rooms",
+    room: "Room",
+    freeRooms: "Free rooms",
+    loadFailed: "Could not load the room calendar.",
+    retry: "Retry",
+    empty: "No rooms.",
+    hint: "The highlighted column is today. Bars start and end mid-cell: guests arrive in the afternoon and leave by noon.",
+    outOfService: "Out of service",
+    weekdays: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"],
   },
 } as const;
 

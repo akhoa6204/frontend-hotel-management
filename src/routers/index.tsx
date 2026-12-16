@@ -34,6 +34,7 @@ import {
   PaymentPage,
   AdminNotFoundPage,
   SettingsPage,
+  RoomCalendarPage,
 } from "@pages";
 import { Navigate, createBrowserRouter } from "react-router-dom";
 import { CustomerRoute, AdminRoute, StaffRoute } from "./ProtectedRoute";
@@ -158,6 +159,10 @@ const paths = [
                         <BookingManagement />
                       </BookingManagementProvider>
                     ),
+                  },
+                  {
+                    path: "room-calendar",
+                    element: <RoomCalendarPage />,
                   },
                   {
                     path: "front-desk",

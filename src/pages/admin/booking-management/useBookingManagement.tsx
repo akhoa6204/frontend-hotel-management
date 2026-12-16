@@ -216,8 +216,22 @@ export default function useBookingManagement() {
 
   useEffect(() => {
     const state = location.state as
-      | { bookingId?: string; action?: "CHECK_IN" | "CHECK_OUT" }
+      | {
+          bookingId?: string;
+          action?: "CHECK_IN" | "CHECK_OUT";
+          /** Prefill from the room calendar when an empty cell is clicked. */
+          create?: { roomTypeId?: number; roomId?: number; checkInDate: string; checkOutDate: string };
+        }
       | undefined;
+    if (state?.create) {
+      if (state.create.roomTypeId) onChangeField("roomTypeId", state.create.roomTypeId);
+      if (state.create.roomId) onChangeField("roomId", state.create.roomId);
+      onChangeField("checkInDate", state.create.checkInDate);
+      onChangeField("checkOutDate", state.create.checkOutDate);
+      openDialog("CREATE");
+      navigate(".", { replace: true, state: null });
+      return;
+    }
     if (!state?.bookingId) return;
 
     onView(state.bookingId);
