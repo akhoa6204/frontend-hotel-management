@@ -41,6 +41,7 @@ import {
   CashierPage,
   PricingPage,
   AuditLogPage,
+  AttendancePage,
 } from "@pages";
 import { Navigate, createBrowserRouter } from "react-router-dom";
 import { CustomerRoute, AdminRoute, StaffRoute } from "./ProtectedRoute";
@@ -189,6 +190,7 @@ const paths = [
               {
                 element: <StaffRoute roles={["MANAGER", "RECEPTIONIST", "HOUSEKEEPING"]} />,
                 children: [
+                  { path: "attendance", element: <AttendancePage /> },
                   {
                     path: "maintenance",
                     element: <MaintenancePage />,

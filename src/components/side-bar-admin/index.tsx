@@ -27,6 +27,7 @@ import PeopleAltOutlinedIcon from "@mui/icons-material/PeopleAltOutlined";
 import PointOfSaleOutlinedIcon from "@mui/icons-material/PointOfSaleOutlined";
 import PriceChangeOutlinedIcon from "@mui/icons-material/PriceChangeOutlined";
 import HistoryOutlinedIcon from "@mui/icons-material/HistoryOutlined";
+import AlarmOnOutlinedIcon from "@mui/icons-material/AlarmOnOutlined";
 import BuildOutlinedIcon from "@mui/icons-material/BuildOutlined";
 import SettingsOutlinedIcon from "@mui/icons-material/SettingsOutlined";
 import LogoutOutlinedIcon from "@mui/icons-material/LogoutOutlined";
@@ -124,6 +125,12 @@ const menuGroups: MenuGroup[] = [
         labelKey: "items.schedules",
         icon: <CalendarMonthOutlinedIcon />,
         path: "/manager/shifts",
+        allowedRoles: ["ADMIN", "MANAGER", "RECEPTIONIST", "HOUSEKEEPING"],
+      },
+      {
+        labelKey: "items.attendance",
+        icon: <AlarmOnOutlinedIcon />,
+        path: "/manager/attendance",
         allowedRoles: ["ADMIN", "MANAGER", "RECEPTIONIST", "HOUSEKEEPING"],
       },
     ],
