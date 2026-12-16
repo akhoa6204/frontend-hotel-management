@@ -25,6 +25,7 @@ import PeopleOutlineIcon from "@mui/icons-material/PeopleOutline";
 import CalendarViewWeekOutlinedIcon from "@mui/icons-material/CalendarViewWeekOutlined";
 import PeopleAltOutlinedIcon from "@mui/icons-material/PeopleAltOutlined";
 import PointOfSaleOutlinedIcon from "@mui/icons-material/PointOfSaleOutlined";
+import PriceChangeOutlinedIcon from "@mui/icons-material/PriceChangeOutlined";
 import BuildOutlinedIcon from "@mui/icons-material/BuildOutlined";
 import SettingsOutlinedIcon from "@mui/icons-material/SettingsOutlined";
 import LogoutOutlinedIcon from "@mui/icons-material/LogoutOutlined";
@@ -133,6 +134,12 @@ const menuGroups: MenuGroup[] = [
         labelKey: "items.cashier",
         icon: <PointOfSaleOutlinedIcon />,
         path: "/manager/cashier",
+        allowedRoles: ["ADMIN", "MANAGER", "RECEPTIONIST"],
+      },
+      {
+        labelKey: "items.pricing",
+        icon: <PriceChangeOutlinedIcon />,
+        path: "/manager/pricing",
         allowedRoles: ["ADMIN", "MANAGER", "RECEPTIONIST"],
       },
       {

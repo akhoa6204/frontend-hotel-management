@@ -32,3 +32,4 @@ export { default as MaintenancePage } from "./admin/maintenance";
 export { default as GuestsPage } from "./admin/guests";
 export { default as GuestDetailPage } from "./admin/guest-detail";
 export { default as CashierPage } from "./admin/cashier";
+export { default as PricingPage } from "./admin/pricing";
