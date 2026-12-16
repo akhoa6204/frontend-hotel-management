@@ -201,7 +201,8 @@ const AdminSideBar = ({ onNavigate }: Props) => {
     .map((group) => ({
       ...group,
       items: group.items.filter((item) =>
-        item.allowedRoles.some((role) => hasRole(role)),
+        item.allowedRoles.some((role) => hasRole(role)) ||
+          (hasRole("MANAGER") && item.allowedRoles.includes("ADMIN")),
       ),
     }))
     .filter((group) => group.items.length > 0);

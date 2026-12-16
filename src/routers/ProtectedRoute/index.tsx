@@ -2,6 +2,7 @@ import { Navigate, Outlet } from "react-router-dom";
 import useAuth from "@hooks/useAuth";
 import { useMemo } from "react";
 import type { UserRole } from "src/enums/UserRole";
+import { staffHomePath } from "@utils/roleUtils";
 
 interface ProtectedRouteProps {
   children?: React.ReactNode;
@@ -20,16 +21,7 @@ export function ProtectedRoute({
 }: ProtectedRouteProps) {
   const { user, hasRole, hasAnyRole } = useAuth();
 
-  const defaultUnauthorized = useMemo(() => {
-    if (!user) return "/";
-    if (user.roleName === "ADMIN") return "/manager/dashboard";
-
-    if (user.roleName === "RECEPTIONIST") return "/manager/front-desk";
-
-    if (user.roleName === "HOUSEKEEPING") return "/manager/housekeeping-tasks";
-
-    return "/";
-  }, [user?.roleName]);
+  const defaultUnauthorized = useMemo(() => staffHomePath(user), [user]);
 
   if (!user) return <Navigate to={fallbackPath} replace />;
 
@@ -46,13 +38,13 @@ export function ProtectedRoute({
 }
 
 export const AdminRoute = () => (
-  <ProtectedRoute requiredRoles={["ADMIN"]}>
+  <ProtectedRoute requiredRoles={["ADMIN", "MANAGER"]}>
     <Outlet />
   </ProtectedRoute>
 );
 
 export const StaffRoute = ({ roles }: { roles: UserRole[] }) => (
-  <ProtectedRoute requiredRoles={["ADMIN", ...roles]}>
+  <ProtectedRoute requiredRoles={["ADMIN", "MANAGER", ...roles]}>
     <Outlet />
   </ProtectedRoute>
 );
