@@ -11,4 +11,12 @@ export type BookingCreationRequest = {
   customerId?: string;
   roomId: number;
   locale?: "VI" | "EN";
+  adults?: number;
+  children?: number;
+  childAges?: number[];
+  extraBeds?: number;
+  source?: "WEBSITE" | "PHONE" | "EMAIL" | "WALK_IN" | "OTHER";
+  /** Staff only: pay, confirm and check in now (check-in must be today). */
+  walkIn?: boolean;
+  paymentMethod?: "CASH" | "CARD" | "TRANSFER";
 };

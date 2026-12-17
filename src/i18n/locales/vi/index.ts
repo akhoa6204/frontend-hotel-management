@@ -1122,6 +1122,7 @@ const vi = {
     create: "Tạo đặt phòng",
     processingPayment: "Đang xử lý thanh toán, vui lòng chờ...",
 
+    sources: { WEBSITE: "Website", PHONE: "Điện thoại", EMAIL: "Email", WALK_IN: "Khách vãng lai", OTHER: "Khác" },
     status: {
       PENDING: "Chờ xác nhận",
       CONFIRMED: "Đã xác nhận",
@@ -1165,6 +1166,11 @@ const vi = {
     },
 
     createDialog: {
+      adults: "Người lớn",
+      children: "Trẻ em",
+      extraBeds: "Giường phụ",
+      walkIn: "Khách vãng lai: thu đủ tiền và nhận phòng ngay",
+      holdWithoutPayment: "Giữ phòng, chưa thu tiền",
       title: "Tạo đặt phòng",
       subtitle: "Nhập thông tin khách và chọn phòng phù hợp.",
 
@@ -1194,6 +1200,10 @@ const vi = {
     },
 
     detail: {
+      guests: "Số khách",
+      guestCount: "{{adults}} người lớn, {{children}} trẻ em",
+      extraBedCount: "{{count}} giường phụ",
+      source: "Nguồn đặt",
       eyebrow: "ĐẶT PHÒNG",
 
       tabs: {
@@ -1374,6 +1384,8 @@ const vi = {
     },
 
     messages: {
+      walkInCheckedIn: "Đã nhận phòng cho khách vãng lai",
+      bookingHeld: "Đã giữ phòng, chờ khách thanh toán",
       cashPaymentSuccess: "Thanh toán tiền mặt thành công",
       bookingAndPaymentSuccess: "Đặt phòng và thanh toán thành công",
       bookingCreatedContinuePayment: "Đặt phòng thành công, tiếp tục thanh toán để xác nhận đặt phòng",

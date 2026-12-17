@@ -15,6 +15,8 @@ import {
   IconButton,
   InputLabel,
   CircularProgress,
+  Checkbox,
+  FormControlLabel,
 } from "@mui/material";
 import { Close } from "@mui/icons-material";
 import dayjs from "dayjs";
@@ -134,7 +136,38 @@ export default function BookingCreateDialog() {
                       <MenuItem value="BANK_TRANSFER">
                         {t("paymentMethods.BANK_TRANSFER", { ns: "bookings" })}
                       </MenuItem>
+                      {values.walkIn && <MenuItem value="CARD">{t("paymentMethods.CARD", { ns: "bookings" })}</MenuItem>}
+                      {!values.walkIn && <MenuItem value="HOLD">{t("createDialog.holdWithoutPayment", { ns: "bookings" })}</MenuItem>}
                     </Select>
+                  </Grid>
+                  {(["adults", "children", "extraBeds"] as const).map((field) => (
+                    <Grid key={field} size={{ xs: 4, sm: 2 }}>
+                      <InputLabel shrink>{t(`createDialog.${field}`, { ns: "bookings" })}</InputLabel>
+                      <TextField
+                        type="number"
+                        fullWidth
+                        size="small"
+                        inputProps={{ min: field === "adults" ? 1 : 0, max: field === "extraBeds" ? 2 : 10 }}
+                        value={values[field]}
+                        onChange={(e) => onChange(field, Math.max(field === "adults" ? 1 : 0, Number(e.target.value) || 0))}
+                      />
+                    </Grid>
+                  ))}
+                  <Grid size={{ xs: 12, sm: 6 }} display="flex" alignItems="flex-end">
+                    <FormControlLabel
+                      control={
+                        <Checkbox
+                          checked={values.walkIn}
+                          disabled={values.checkInDate !== dayjs().format("YYYY-MM-DD")}
+                          onChange={(e) => {
+                            onChange("walkIn", e.target.checked);
+                            if (e.target.checked && values.paymentMethod === "HOLD") onChange("paymentMethod", "CASH");
+                            if (!e.target.checked && values.paymentMethod === "CARD") onChange("paymentMethod", "CASH");
+                          }}
+                        />
+                      }
+                      label={t("createDialog.walkIn", { ns: "bookings" })}
+                    />
                   </Grid>
                   <Grid size={{ xs: 12, sm: 6 }}>
                     <InputLabel shrink>{t("createDialog.roomType", { ns: "bookings" })}</InputLabel>
