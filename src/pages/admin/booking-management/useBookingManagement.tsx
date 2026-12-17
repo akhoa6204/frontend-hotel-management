@@ -35,11 +35,18 @@ import { useTranslation } from "react-i18next";
 import type { ApiResponse } from "@constant/response/ApiResponse";
 import type { HouseKeepingTaskResponse } from "@constant/response/HousekeepingResponse";
 
-export type BookingForm = Omit<BookingCreationRequest, "roomId"> & {
+export type BookingForm = Omit<BookingCreationRequest, "roomId" | "paymentMethod"> & {
   roomTypeId?: number;
-  paymentMethod: PaymentMethod;
+  /** HOLD keeps the room without payment until the policy hold time. */
+  paymentMethod: PaymentMethod | "HOLD";
   roomId?: number;
+  adults: number;
+  children: number;
+  extraBeds: number;
+  walkIn: boolean;
 };
+
+const API_PAYMENT_METHOD: Record<string, "CASH" | "CARD" | "TRANSFER"> = { CASH: "CASH", CARD: "CARD", BANK_TRANSFER: "TRANSFER", E_WALLET: "TRANSFER" };
 
 const defaultBookingFilter: SearchFilter = {
   q: "",
@@ -176,16 +183,32 @@ export default function useBookingManagement() {
       guestName: "",
       guestPhone: "",
       paymentMethod: "CASH",
+      adults: 1,
+      children: 0,
+      extraBeds: 0,
+      walkIn: false,
     },
     (form) => validateBookingForm(form, t),
     async (form: BookingForm) => {
       try {
+        const walkIn = form.walkIn && form.checkInDate === dayjs().format("YYYY-MM-DD");
         const { invoiceId, remainingAmount } =
-          await mCreateBooking.mutateAsync(form);
+          await mCreateBooking.mutateAsync({ ...form, walkIn });
+
+        if (walkIn) {
+          showSuccess(t("messages.walkInCheckedIn"));
+          resetForm();
+          return;
+        }
+        if (form.paymentMethod === "HOLD") {
+          showSuccess(t("messages.bookingHeld"));
+          resetForm();
+          return;
+        }
 
         const { id: paymentId } = await mCreatePayment.mutateAsync({
           invoiceId,
-          paymentMethod: form.paymentMethod,
+          paymentMethod: form.paymentMethod as PaymentMethod,
           paymentType: "ROOM_PAYMENT",
           amount: Number(remainingAmount),
         });
@@ -555,9 +578,12 @@ export default function useBookingManagement() {
     mutationFn: async (form: BookingForm) => {
       if (!form.roomId) throw new Error(t("validation.missingRoom"));
 
+      const { paymentMethod, walkIn, ...rest } = form;
       const payload: BookingCreationRequest = {
-        ...form,
+        ...rest,
         roomId: form.roomId,
+        source: walkIn ? "WALK_IN" : "PHONE",
+        ...(walkIn ? { walkIn: true, paymentMethod: API_PAYMENT_METHOD[paymentMethod] ?? "CASH" } : {}),
       };
 
       return await StaffBookingService.create(payload);

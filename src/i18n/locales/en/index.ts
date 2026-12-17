@@ -1118,6 +1118,7 @@ const en = {
     create: "Create booking",
     processingPayment: "Processing payment, please wait...",
 
+    sources: { WEBSITE: "Website", PHONE: "Phone", EMAIL: "Email", WALK_IN: "Walk-in", OTHER: "Other" },
     status: {
       PENDING: "Pending confirmation",
       CONFIRMED: "Confirmed",
@@ -1161,6 +1162,11 @@ const en = {
     },
 
     createDialog: {
+      adults: "Adults",
+      children: "Children",
+      extraBeds: "Extra beds",
+      walkIn: "Walk-in: collect in full and check in now",
+      holdWithoutPayment: "Hold without payment",
       title: "Create booking",
       subtitle: "Enter guest information and choose a suitable room.",
 
@@ -1190,6 +1196,10 @@ const en = {
     },
 
     detail: {
+      guests: "Guests",
+      guestCount: "{{adults}} adults, {{children}} children",
+      extraBedCount: "{{count}} extra beds",
+      source: "Source",
       eyebrow: "BOOKING",
 
       tabs: {
@@ -1370,6 +1380,8 @@ const en = {
     },
 
     messages: {
+      walkInCheckedIn: "Walk-in guest checked in",
+      bookingHeld: "Room held, waiting for payment",
       cashPaymentSuccess: "Cash payment completed successfully",
       bookingAndPaymentSuccess: "Booking and payment completed successfully",
       bookingCreatedContinuePayment: "Booking created. Continue payment to confirm the booking",

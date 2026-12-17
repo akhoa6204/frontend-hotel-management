@@ -109,6 +109,19 @@ export default function BookingInfoTab() {
                 {bookingDetail.estimatedArrivalTime || t("states.noInformation", { ns: "common" })}
               </DetailItem>
             </Grid>
+            {bookingDetail.adults != null && (
+              <Grid size={6}>
+                <DetailItem label={t("detail.guests", { ns: "bookings" })}>
+                  {t("detail.guestCount", { ns: "bookings", adults: bookingDetail.adults, children: bookingDetail.children ?? 0 })}
+                  {bookingDetail.extraBeds ? ` · ${t("detail.extraBedCount", { ns: "bookings", count: bookingDetail.extraBeds })}` : ""}
+                </DetailItem>
+              </Grid>
+            )}
+            {bookingDetail.source && (
+              <Grid size={6}>
+                <DetailItem label={t("detail.source", { ns: "bookings" })}>{t(`sources.${bookingDetail.source}`, { ns: "bookings" })}</DetailItem>
+              </Grid>
+            )}
             <Grid size={12}>
               <DetailItem label={t("detail.status", { ns: "bookings" })}>
                 {t(`status.${bookingDetail.status}`, { ns: "bookings" })}

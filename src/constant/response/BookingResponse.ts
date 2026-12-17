@@ -14,6 +14,11 @@ export interface BookingResponse {
   guestName: string;
   promotionCode?: string;
   estimatedArrivalTime: string;
+  adults?: number;
+  children?: number;
+  childAges?: number[];
+  extraBeds?: number;
+  source?: "WEBSITE" | "PHONE" | "EMAIL" | "WALK_IN" | "OTHER";
   bookingForSomeoneElse: boolean;
   refundable: boolean;
   room: RoomResponse;
