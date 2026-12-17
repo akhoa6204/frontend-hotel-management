@@ -5,12 +5,20 @@ import type { BookingResponse } from "@constant/response/BookingResponse";
 import useAuth from "@hooks/useAuth";
 import useSnackbar from "@hooks/useSnackbar";
 import GuestPaymentService from "@services/guest/payment.service";
-import { useMutation } from "@tanstack/react-query";
+import GuestSettingService from "@services/guest/setting.service";
+import { useMutation, useQuery } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 
-const DEPOSIT_AMOUNT = 150_000;
+const DEPOSIT_ROUNDING_UNIT = 1_000;
+
+/** Same rule as the server: depositPercent of the amount owed, rounded up to 1.000 đ. */
+export const calculateDepositAmount = (total: number, depositPercent: number) => {
+  const payable = Math.max(0, total);
+  const percent = Math.min(100, Math.max(0, depositPercent));
+  return Math.min(payable, Math.ceil((payable * percent) / 100 / DEPOSIT_ROUNDING_UNIT) * DEPOSIT_ROUNDING_UNIT);
+};
 
 interface PaymentNotice {
   open: boolean;
@@ -24,6 +32,13 @@ const usePayment = () => {
   const { state } = useLocation() as { state?: { booking?: BookingResponse } };
   const booking = state?.booking;
   const { alert, showSuccess, showError, closeSnackbar } = useSnackbar();
+  const { data: publicSettings, isLoading: loadingPolicy } = useQuery({
+    queryKey: ["public-settings"],
+    queryFn: GuestSettingService.getPublic,
+    staleTime: 5 * 60_000,
+  });
+  const finalTotal = Number(booking?.finalAmount ?? booking?.remainingAmount ?? 0);
+  const depositAmount = calculateDepositAmount(finalTotal, publicSettings?.bookingPolicy.depositPercent ?? 30);
 
   const [showNotice, setShowNotice] = useState<PaymentNotice>({ open: false, type: "success" });
   const [qrState, setQrState] = useState<QrState>({
@@ -87,7 +102,7 @@ const usePayment = () => {
     mCreatePayment.mutate({
       invoiceId: booking.invoiceId,
       paymentMethod: "BANK_TRANSFER",
-      amount: DEPOSIT_AMOUNT,
+      amount: depositAmount,
       paymentType: "DEPOSIT",
     });
   };
@@ -120,13 +135,14 @@ const usePayment = () => {
     navigate(user ? `/account/bookings/${booking.id}` : "/", { replace: true });
   };
 
-  const loadingPayment = mCreatePayment.isPending || mCreatePaymentOnline.isPending;
-  const finalTotal = Number(booking?.finalAmount ?? booking?.remainingAmount ?? 0);
-  const remainingBalance = Math.max(0, finalTotal - DEPOSIT_AMOUNT);
+  const loadingPayment = loadingPolicy || mCreatePayment.isPending || mCreatePaymentOnline.isPending;
+  const remainingBalance = Math.max(0, finalTotal - depositAmount);
 
   return {
     booking,
-    depositAmount: DEPOSIT_AMOUNT,
+    depositAmount,
+    freeCancellationHours: publicSettings?.bookingPolicy.freeCancellationHours ?? 48,
+    checkInTime: publicSettings?.bookingPolicy.checkInTime ?? "14:00",
     finalTotal,
     remainingBalance,
     onPayment,

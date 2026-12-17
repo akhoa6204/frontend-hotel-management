@@ -25,6 +25,8 @@ const PaymentPage = () => {
     qrState,
     closePaymentDialog,
     isPendingCreateQr,
+    freeCancellationHours,
+    checkInTime,
   } = usePayment();
 
   if (!booking) {
@@ -47,7 +49,7 @@ const PaymentPage = () => {
 
           <Box sx={{ display: "grid", gridTemplateColumns: { xs: "minmax(0, 1fr)", md: "minmax(0, 1fr) 380px" }, gap: { xs: 2.5, md: 5 }, alignItems: "start", mt: { xs: 3, md: 5 } }}>
             <Box sx={{ order: { xs: 2, md: 1 }, minWidth: 0 }}>
-              <PaymentDetails finalTotal={finalTotal} depositAmount={depositAmount} remainingBalance={remainingBalance} loading={loadingPayment} onPayment={onPayment} />
+              <PaymentDetails finalTotal={finalTotal} depositAmount={depositAmount} remainingBalance={remainingBalance} freeCancellationHours={freeCancellationHours} checkInTime={checkInTime} loading={loadingPayment} onPayment={onPayment} />
             </Box>
             <Box sx={{ order: { xs: 1, md: 2 }, minWidth: 0 }}>
               <PaymentReservationSummary booking={booking} finalTotal={finalTotal} />

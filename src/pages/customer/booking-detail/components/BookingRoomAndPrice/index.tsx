@@ -19,6 +19,8 @@ const BookingRoomAndPrice = ({ booking }: Props) => {
   const { t } = useTranslation("client");
   const roomAmount = Number(booking.roomAmount ?? 0);
   const discount = Number(booking.roomDiscountAmount ?? 0);
+  const serviceCharge = Number(booking.serviceChargeAmount ?? 0);
+  const vat = Number(booking.taxAmount ?? 0);
   const total = Number(booking.finalAmount ?? booking.roomFinalAmount ?? Math.max(0, roomAmount - discount));
   const paid = Number(booking.roomPaymentPaidAmount ?? booking.depositPaidAmount ?? 0);
   const remaining = Number(booking.remainingAmount ?? Math.max(0, total - paid));
@@ -29,6 +31,8 @@ const BookingRoomAndPrice = ({ booking }: Props) => {
       <Stack spacing={1.6}>
         <MoneyRow label={t("bookingDetail.payment.roomAmount")} value={roomAmount} />
         {discount > 0 && <MoneyRow label={booking.promotionCode ? t("bookingDetail.payment.discountWithCode", { code: booking.promotionCode }) : t("bookingDetail.payment.discount")} value={discount} accent />}
+        {serviceCharge > 0 && <MoneyRow label={t("bookingDetail.payment.serviceCharge")} value={serviceCharge} />}
+        {vat > 0 && <MoneyRow label={t("bookingDetail.payment.vat")} value={vat} />}
         <Divider sx={{ my: .5, borderStyle: "dashed", borderColor: glaze.dashed }} />
         <Stack direction="row" justifyContent="space-between" alignItems="baseline" spacing={2}>
           <Typography fontWeight={650}>{t("bookingDetail.payment.total")}</Typography>
