@@ -12,6 +12,11 @@ class StaffInvoiceService {
     return data;
   }
 
+  static async sendEmail(id: string | number, to?: string): Promise<{ invoiceId: number; to: string; sentAt: string }> {
+    const { data } = await httpClient.post(`${BASE_URL}/${id}/email`, to ? { to } : {});
+    return data;
+  }
+
   static async getById(id: string): Promise<InvoiceResponse> {
     const { data } = await httpClient.get(`/admin/invoices/${id}`);
 
