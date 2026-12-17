@@ -1,3 +1,4 @@
+import HotelReply from "@components/HotelReply";
 import type { ReviewOverviewResponse } from "@constant/response/ReviewOverviewResponse";
 import type { ReviewResponse } from "@constant/response/ReviewResponse";
 import { Avatar, Box, Rating, Stack, Typography } from "@mui/material";
@@ -85,6 +86,9 @@ const ReviewSection = ({ stats, reviews }: Props) => {
             >
               “{review.comment || t("roomDetail.reviews.noComment")}”
             </Typography>
+            {review.reply?.content && (
+              <HotelReply label={t("roomDetail.reviews.hotelReply")} content={review.reply.content} />
+            )}
 
             <Stack direction="row" spacing={1.25} alignItems="center" sx={{ pt: 0.25 }}>
               <Avatar

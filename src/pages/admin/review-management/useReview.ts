@@ -76,6 +76,21 @@ const useReviewManagement = () => {
     },
   });
 
+  const replyMutation = useMutation({
+    mutationFn: ({ id, reply }: { id: number; reply: string | null }) =>
+      StaffReviewService.reply(id, reply),
+    onSuccess: async (_data, payload) => {
+      await qc.invalidateQueries({ queryKey: ["reviews:list"] });
+      showSuccess(payload.reply == null ? t("reply.removed") : t("reply.saved"));
+    },
+    onError: (error) => {
+      showError(getErrorMessage(error, t("messages.updateError")));
+    },
+  });
+
+  const onReply = (id: number, reply: string | null) =>
+    replyMutation.mutateAsync({ id, reply });
+
   const onUpdateActive = (id: number, active: boolean) =>
     updateStatusMutation.mutateAsync({ id, active });
 
@@ -96,6 +111,8 @@ const useReviewManagement = () => {
 
     onUpdateActive,
     isUpdatingStatus: updateStatusMutation.isPending,
+    onReply,
+    isReplying: replyMutation.isPending,
 
     alert,
     closeSnackbar,

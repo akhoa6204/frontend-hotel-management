@@ -1,13 +1,16 @@
 import { MoreVert, StarRounded } from "@mui/icons-material";
 import {
   Box,
+  Button,
   Chip,
   IconButton,
   Menu,
   MenuItem,
   Stack,
+  TextField,
   Typography,
 } from "@mui/material";
+import HotelReply from "@components/HotelReply";
 import { useState } from "react";
 import dayjs from "dayjs";
 import type { ReviewResponse } from "@constant/response/ReviewResponse";
@@ -18,11 +21,29 @@ interface Props {
   isLast: boolean;
   disabled?: boolean;
   onToggleStatus: (review: ReviewResponse) => void;
+  onReply?: (id: number, reply: string | null) => Promise<unknown>;
+  replying?: boolean;
 }
 
-const ReviewCard = ({ review, isLast, disabled = false, onToggleStatus }: Props) => {
+const ReviewCard = ({ review, isLast, disabled = false, onToggleStatus, onReply, replying = false }: Props) => {
   const { t, i18n } = useTranslation("reviews");
   const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
+  const [editing, setEditing] = useState(false);
+  const [draft, setDraft] = useState("");
+  const startReply = () => {
+    setAnchorEl(null);
+    setDraft(review.reply?.content ?? "");
+    setEditing(true);
+  };
+  const saveReply = async (value: string | null) => {
+    if (!onReply) return;
+    try {
+      await onReply(review.id, value);
+      setEditing(false);
+    } catch {
+      // error shown by the page snackbar
+    }
+  };
   const isPublished = Boolean(review.active);
   const roomName = review.booking.room?.name;
   const roomType = review.booking.room?.roomType?.name;
@@ -113,6 +134,39 @@ const ReviewCard = ({ review, isLast, disabled = false, onToggleStatus }: Props)
         {review.comment}
       </Typography>
 
+      {editing ? (
+        <Box sx={{ mt: 1.25 }}>
+          <TextField
+            fullWidth
+            multiline
+            minRows={2}
+            maxRows={6}
+            size="small"
+            autoFocus
+            label={t("reply.label")}
+            placeholder={t("reply.placeholder")}
+            value={draft}
+            inputProps={{ maxLength: 2000 }}
+            onChange={(event) => setDraft(event.target.value)}
+          />
+          <Stack direction="row" justifyContent="flex-end" spacing={1} sx={{ mt: 1 }}>
+            <Button size="small" disabled={replying} onClick={() => setEditing(false)}>
+              {t("reply.cancel")}
+            </Button>
+            <Button
+              size="small"
+              variant="contained"
+              disabled={replying || !draft.trim()}
+              onClick={() => void saveReply(draft.trim())}
+            >
+              {t("reply.save")}
+            </Button>
+          </Stack>
+        </Box>
+      ) : review.reply ? (
+        <HotelReply tone="admin" label={t("reply.label")} content={review.reply.content} />
+      ) : null}
+
       <Menu
         id={`review-actions-${review.id}`}
         anchorEl={anchorEl}
@@ -126,6 +180,22 @@ const ReviewCard = ({ review, isLast, disabled = false, onToggleStatus }: Props)
         >
           {isPublished ? t("actions.hide") : t("actions.show")}
         </MenuItem>
+        {onReply && (
+          <MenuItem onClick={startReply} sx={{ minHeight: 38, fontSize: 13.5 }}>
+            {review.reply ? t("reply.edit") : t("reply.add")}
+          </MenuItem>
+        )}
+        {onReply && review.reply && (
+          <MenuItem
+            onClick={() => {
+              setAnchorEl(null);
+              void saveReply(null);
+            }}
+            sx={{ minHeight: 38, color: "#B42318", fontSize: 13.5 }}
+          >
+            {t("reply.remove")}
+          </MenuItem>
+        )}
       </Menu>
     </Box>
   );

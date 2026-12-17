@@ -11,6 +11,7 @@ export interface ReviewResponse {
   valueForMoney: number;
   hygiene: number;
   comment: string;
+  reply?: { content: string; repliedAt: string | null } | null;
   active: boolean;
   createdAt: string;
   updatedAt: string;

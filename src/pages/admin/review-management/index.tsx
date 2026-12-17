@@ -53,6 +53,8 @@ export default function ReviewManagement() {
     statsLoading,
     onUpdateActive,
     isUpdatingStatus,
+    onReply,
+    isReplying,
     alert,
     closeSnackbar,
   } = useReviewManagement();
@@ -137,6 +139,8 @@ export default function ReviewManagement() {
               isLast={index === rows.length - 1}
               disabled={isUpdatingStatus}
               onToggleStatus={requestStatusChange}
+              onReply={onReply}
+              replying={isReplying}
             />
           ))
         )}
