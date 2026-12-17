@@ -119,7 +119,8 @@ const InvoicePrintPage = () => {
             {[
               [t("sheet.subtotal"), money(data.money.subtotal)],
               ...(data.money.discount ? [[t("sheet.discount"), `− ${money(data.money.discount)}`]] : []),
-              ...(data.money.tax ? [[t("sheet.tax"), money(data.money.tax)]] : []),
+              ...(data.money.serviceCharge ? [[t("sheet.serviceCharge", { percent: data.money.serviceChargePercent }), money(data.money.serviceCharge)]] : []),
+              ...(data.money.tax ? [[t("sheet.vat", { percent: data.money.vatPercent }), money(data.money.tax)]] : []),
             ].map(([name, value]) => (
               <Stack key={name} direction="row" justifyContent="space-between" sx={{ py: 0.25 }}><span>{name}</span><span>{value}</span></Stack>
             ))}

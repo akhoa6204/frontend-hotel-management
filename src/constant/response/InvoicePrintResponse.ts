@@ -5,6 +5,6 @@ export interface InvoicePrint {
   guest: { name: string; phone: string; email: string | null };
   booking: { id: number; code: string; room: string | null; roomType: string | null; checkIn: string; checkOut: string; nights: number };
   lines: { id: number; type: "ROOM" | "SERVICE" | "FEE" | "TAX"; label: string; quantity: number; unit: "NIGHT" | "ITEM"; unitPrice: number; total: number }[];
-  money: { subtotal: number; discount: number; tax: number; total: number; deposit: number; paid: number; refunded: number; remaining: number };
+  money: { subtotal: number; discount: number; serviceCharge: number; serviceChargePercent: number; tax: number; vatPercent: number; total: number; deposit: number; paid: number; refunded: number; remaining: number };
   cashier: string | null;
 }

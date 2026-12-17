@@ -9,6 +9,8 @@ interface Props {
   finalTotal: number;
   depositAmount: number;
   remainingBalance: number;
+  freeCancellationHours: number;
+  checkInTime: string;
   loading: boolean;
   onPayment: () => void;
 }
@@ -16,7 +18,7 @@ interface Props {
 const card = { p: { xs: 2.5, sm: 3.5 }, border: `1px solid ${glaze.line}`, borderRadius: "22px", bgcolor: glaze.card } as const;
 
 /** Deposit due today, payment breakdown and deposit terms. */
-const PaymentDetails = ({ finalTotal, depositAmount, remainingBalance, loading, onPayment }: Props) => {
+const PaymentDetails = ({ finalTotal, depositAmount, remainingBalance, freeCancellationHours, checkInTime, loading, onPayment }: Props) => {
   const { t } = useTranslation("client");
   const row = (label: string, value: string, strong = false) => (
     <Stack direction="row" justifyContent="space-between" spacing={2} sx={{ py: 1.25, borderBottom: `1px solid ${glaze.lineSoft}`, "&:last-of-type": { borderBottom: "none" } }}>
@@ -59,7 +61,7 @@ const PaymentDetails = ({ finalTotal, depositAmount, remainingBalance, loading, 
           {t("payment.details.depositDescription", { amount: fmtVND(depositAmount) })}
         </Typography>
         <Box component="ul" sx={{ m: 0, mt: 2, p: 0, listStyle: "none", display: "grid", gap: 1 }}>
-          {[t("payment.details.cancelWindow"), t("payment.details.refundPolicy"), t("payment.details.noShowPolicy", { amount: fmtVND(depositAmount) })].map((text) => (
+          {[t("payment.details.cancelWindow", { hours: freeCancellationHours, time: checkInTime }), t("payment.details.refundPolicy"), t("payment.details.noShowPolicy", { amount: fmtVND(depositAmount) })].map((text) => (
             <Box component="li" key={text} sx={{ display: "flex", gap: 1.25, alignItems: "flex-start" }}>
               <Box aria-hidden sx={{ flex: "none", mt: "7px", width: 8, height: 10, borderRadius: "999px 999px 0 0", bgcolor: glaze.cobalt }} />
               <Typography variant="body2" sx={{ lineHeight: 1.7, color: "text.secondary" }}>{text}</Typography>

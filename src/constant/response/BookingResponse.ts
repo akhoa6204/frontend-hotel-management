@@ -23,6 +23,8 @@ export interface BookingResponse {
   inspected: boolean;
   inspectionTaskId?: number;
   finalAmount?: number;
+  serviceChargeAmount?: number;
+  taxAmount?: number;
   remainingAmount?: number;
   roomAmount?: number;
   roomDiscountAmount?: number;
