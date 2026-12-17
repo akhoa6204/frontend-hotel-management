@@ -76,3 +76,52 @@ class StaffShiftService {
 }
 
 export default StaffShiftService;
+
+export type ShiftRequestStatus = "PENDING" | "ACCEPTED" | "APPROVED" | "REJECTED" | "CANCELLED";
+export type ShiftRequestStaff = { id: number; fullName: string | null; position: string };
+export type ShiftRequestAssignment = { id: number; workDate: string; shift: ShiftResponse };
+export type ShiftRequestResponse = {
+  id: number;
+  type: "REGISTER" | "SWAP";
+  status: ShiftRequestStatus;
+  requester: ShiftRequestStaff;
+  targetStaff: ShiftRequestStaff | null;
+  shift: ShiftResponse | null;
+  workDate: string | null;
+  assignment: ShiftRequestAssignment | null;
+  targetAssignment: ShiftRequestAssignment | null;
+  note: string | null;
+  reviewNote: string | null;
+  createdAt: string;
+};
+export type SwapColleague = ShiftRequestStaff & { assignments: ShiftRequestAssignment[] };
+export type ShiftRequestCreate =
+  | { type: "REGISTER"; shiftId: number; workDate: string; note?: string }
+  | { type: "SWAP"; assignmentId: number; targetStaffId: number; targetAssignmentId?: number | null; note?: string };
+
+export const ShiftRequestService = {
+  async list(status?: ShiftRequestStatus): Promise<ShiftRequestResponse[]> {
+    const { data } = await httpClient.get(`${BASE_URL}/requests`, { params: status ? { status } : {} });
+    return data;
+  },
+  async colleagues(): Promise<SwapColleague[]> {
+    const { data } = await httpClient.get(`${BASE_URL}/requests/colleagues`);
+    return data;
+  },
+  async create(payload: ShiftRequestCreate): Promise<ShiftRequestResponse> {
+    const { data } = await httpClient.post(`${BASE_URL}/requests`, payload);
+    return data;
+  },
+  async respond(id: number, accept: boolean): Promise<ShiftRequestResponse> {
+    const { data } = await httpClient.patch(`${BASE_URL}/requests/${id}/respond`, { accept });
+    return data;
+  },
+  async cancel(id: number): Promise<ShiftRequestResponse> {
+    const { data } = await httpClient.patch(`${BASE_URL}/requests/${id}/cancel`);
+    return data;
+  },
+  async review(id: number, approve: boolean, note?: string): Promise<ShiftRequestResponse> {
+    const { data } = await httpClient.patch(`${BASE_URL}/requests/${id}/review`, { approve, note });
+    return data;
+  },
+};

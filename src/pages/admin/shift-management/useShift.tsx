@@ -254,7 +254,11 @@ const useShift = () => {
     onChangeField(field, value);
   };
 
+  const notify = (type: "success" | "error", message: string) =>
+    type === "success" ? showSuccess(message) : showError(message);
+
   return {
+    notify,
     shifts,
     shiftDefinitions,
     nextWeek,

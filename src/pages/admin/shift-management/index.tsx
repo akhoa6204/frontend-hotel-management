@@ -3,6 +3,7 @@ import WeeklyScheduleCalendar from "./components/weekly-schedule-calendar";
 import { GlobalSnackbar, EntityPickerDialog } from "@components";
 import CreateShiftDialog from "./components/create-shift-dialog";
 import StaffShiftImportDialog from "./components/staff-shift-import-dialog";
+import ShiftRequestsPanel from "./components/shift-requests-panel";
 import {
   Box,
   Button,
@@ -25,6 +26,7 @@ const ShiftManagement = () => {
   const {
     shifts,
     shiftDefinitions,
+    notify,
     nextWeek,
     prevWeek,
     start,
@@ -361,6 +363,7 @@ const ShiftManagement = () => {
         }}
       />
 
+      <ShiftRequestsPanel shiftDefinitions={shiftDefinitions ?? []} onNotify={notify} />
       <GlobalSnackbar alert={alert} closeSnackbar={closeSnackbar} />
 
       <EntityPickerDialog
