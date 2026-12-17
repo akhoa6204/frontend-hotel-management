@@ -102,6 +102,24 @@ class StaffBookingService {
     return data;
   }
 
+  static async markNoShow(id: string): Promise<BookingResponse> {
+    const { data } = await httpClient.patch(`${BASE_URL}/${id}/no-show`);
+
+    return data;
+  }
+
+  static async previewLateCheckOut(id: string): Promise<LateCheckOutPreview> {
+    const { data } = await httpClient.get(`${BASE_URL}/${id}/late-checkout`);
+
+    return data;
+  }
+
+  static async applyLateCheckOutFee(id: string): Promise<LateCheckOutPreview> {
+    const { data } = await httpClient.post(`${BASE_URL}/${id}/late-checkout`);
+
+    return data;
+  }
+
   static async quote(request: QuoteRequest): Promise<QuoteResponse> {
     const { data } = await httpClient.post("/rooms/quote", request);
 
@@ -110,3 +128,15 @@ class StaffBookingService {
 }
 
 export default StaffBookingService;
+
+export interface LateCheckOutPreview {
+  tier: "NONE" | "PARTIAL" | "FULL_NIGHT";
+  percent: number;
+  nightlyRate: number;
+  amount: number;
+  checkOutAt: string;
+  feeUntil: string;
+  fullNightAt: string;
+  appliedItemId: number | null;
+  appliedAmount: number;
+}
