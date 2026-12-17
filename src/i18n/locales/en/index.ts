@@ -1205,6 +1205,8 @@ const en = {
       hotelServices: "Hotel services",
       serviceTab: "Services",
       incidentalsTab: "Incidentals",
+      minibarTab: "Minibar",
+      compensationTab: "Compensation",
       bookingServices: "Booking services",
       noServices: "No services yet.",
       noServicesHint: "Select a service on the left to add it to the booking.",
@@ -1944,6 +1946,8 @@ const en = {
       SERVICE: "Service",
       AMENITY: "Amenity",
       EXTRA_FEE: "Surcharge",
+      MINIBAR: "Minibar",
+      COMPENSATION: "Compensation",
     },
 
     actions: {

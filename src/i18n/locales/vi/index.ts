@@ -1209,6 +1209,8 @@ const vi = {
       hotelServices: "Dịch vụ khách sạn",
       serviceTab: "Dịch vụ",
       incidentalsTab: "Phí phát sinh",
+      minibarTab: "Minibar",
+      compensationTab: "Đền bù",
       bookingServices: "Dịch vụ của booking",
       noServices: "Chưa có dịch vụ.",
       noServicesHint: "Chọn dịch vụ bên cạnh để thêm vào booking.",
@@ -1949,6 +1951,8 @@ const vi = {
       SERVICE: "Dịch vụ",
       AMENITY: "Tiện nghi",
       EXTRA_FEE: "Phụ phí",
+      MINIBAR: "Minibar",
+      COMPENSATION: "Đền bù",
     },
 
     actions: {
