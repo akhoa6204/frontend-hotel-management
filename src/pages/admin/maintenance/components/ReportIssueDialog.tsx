@@ -20,12 +20,14 @@ import { useTranslation } from "react-i18next";
 import StaffRoomService from "@services/staff/room.service";
 import type { MaintenanceCreateRequest, MaintenancePriority } from "@constant/response/MaintenanceResponse";
 import type { RoomResponse } from "@constant/response/RoomResponse";
+import { AddPhotosButton, PhotoGrid } from "./PhotoPicker";
+import { MAX_PHOTOS_PER_UPLOAD, useFilePreviews } from "./photoRules";
 
 interface Props {
   open: boolean;
   submitting: boolean;
   onClose: () => void;
-  onSubmit: (body: MaintenanceCreateRequest) => void;
+  onSubmit: (body: MaintenanceCreateRequest, photos: File[]) => void;
 }
 
 const PRIORITIES: MaintenancePriority[] = ["LOW", "MEDIUM", "HIGH"];
@@ -39,6 +41,9 @@ export default function ReportIssueDialog({ open, submitting, onClose, onSubmit 
   const [description, setDescription] = useState("");
   const [priority, setPriority] = useState<MaintenancePriority>("MEDIUM");
   const [blocksRoom, setBlocksRoom] = useState(false);
+  const [photos, setPhotos] = useState<File[]>([]);
+  const [photoError, setPhotoError] = useState("");
+  const previews = useFilePreviews(photos);
 
   useEffect(() => {
     if (!open) return;
@@ -49,6 +54,8 @@ export default function ReportIssueDialog({ open, submitting, onClose, onSubmit 
     setDescription("");
     setPriority("MEDIUM");
     setBlocksRoom(false);
+    setPhotos([]);
+    setPhotoError("");
   }, [open]);
 
   const rooms = useQuery({
@@ -73,7 +80,7 @@ export default function ReportIssueDialog({ open, submitting, onClose, onSubmit 
       description: description.trim(),
       priority,
       blocksRoom: scope === "ROOM" && blocksRoom,
-    });
+    }, photos);
 
   return (
     <Dialog open={open} onClose={submitting ? undefined : onClose} maxWidth="sm" fullWidth PaperProps={{ sx: { borderRadius: "12px" } }}>
@@ -100,6 +107,17 @@ export default function ReportIssueDialog({ open, submitting, onClose, onSubmit 
           )}
           <TextField size="small" label={t("report.category")} placeholder={t("report.categoryPlaceholder")} value={category} onChange={(e) => setCategory(e.target.value)} inputProps={{ maxLength: 60 }} />
           <TextField size="small" label={t("report.description")} value={description} onChange={(e) => setDescription(e.target.value)} multiline minRows={3} inputProps={{ maxLength: 2000 }} />
+          <Stack spacing={1}>
+            <Typography sx={{ fontSize: 13, fontWeight: 600 }}>{t("photos.title")}</Typography>
+            <PhotoGrid photos={previews.map((url, index) => ({ key: url, url, onRemove: () => setPhotos((list) => list.filter((_, i) => i !== index)) }))} />
+            <AddPhotosButton
+              remaining={MAX_PHOTOS_PER_UPLOAD - photos.length}
+              disabled={submitting}
+              onPick={(files) => { setPhotoError(""); setPhotos((list) => [...list, ...files]); }}
+              onInvalid={setPhotoError}
+            />
+            {photoError && <Alert severity="warning">{photoError}</Alert>}
+          </Stack>
           <Stack spacing={0.75}>
             <Typography sx={{ fontSize: 13, fontWeight: 600 }}>{t("report.priority")}</Typography>
             <ToggleButtonGroup exclusive fullWidth size="small" value={priority} onChange={(_, value) => value && setPriority(value)}>

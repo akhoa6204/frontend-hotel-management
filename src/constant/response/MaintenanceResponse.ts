@@ -17,9 +17,49 @@ export interface MaintenanceTicket {
   expectedDoneAt: string | null;
   resolvedAt: string | null;
   reportedById: number | null;
+  scheduleId: number | null;
+  photos: MaintenancePhoto[];
   createdAt: string;
   updatedAt: string;
 }
+
+export interface MaintenancePhoto {
+  id: number;
+  url: string;
+}
+
+export interface MaintenanceSchedule {
+  id: number;
+  room: { id: number; name: string | null } | null;
+  location: string | null;
+  category: string;
+  description: string;
+  priority: MaintenancePriority;
+  intervalDays: number;
+  nextDueAt: string;
+  isActive: boolean;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface MaintenanceScheduleCreateRequest {
+  roomId?: number | null;
+  location?: string | null;
+  category: string;
+  description: string;
+  priority: MaintenancePriority;
+  intervalDays: number;
+  nextDueAt: string;
+}
+
+export type MaintenanceScheduleUpdateRequest = Partial<{
+  category: string;
+  description: string;
+  priority: MaintenancePriority;
+  intervalDays: number;
+  nextDueAt: string;
+  isActive: boolean;
+}>;
 
 export interface MaintenanceSummary {
   open: number;
