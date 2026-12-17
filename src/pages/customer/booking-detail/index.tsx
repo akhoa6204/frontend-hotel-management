@@ -8,6 +8,7 @@ import BookingInformation from "./components/BookingInformation";
 import BookingRoomAndPrice from "./components/BookingRoomAndPrice";
 import BookingStayOverview from "./components/BookingStayOverview";
 import CancelBookingDialog from "./components/CancelBookingDialog";
+import GuestRequests from "./components/GuestRequests";
 import { BookingDetailContext } from "./BookingDetailContext";
 import useBookingDetail from "./useBookingDetail";
 import { glaze } from "../../../clientTheme";
@@ -59,6 +60,8 @@ const BookingDetailPage = () => {
           <BookingInformation booking={booking} />
           <BookingRoomAndPrice booking={booking} />
         </Box>
+
+        {booking.status === "CHECKED_IN" && <GuestRequests bookingId={booking.id} />}
 
         <Box component="section" sx={{ mt: 2.5, p: { xs: 2.5, sm: 3 }, border: `1px solid ${glaze.line}`, borderRadius: "22px" }}>
           <Typography variant="h5" component="h2" sx={{ mb: 1 }}>{t("bookingDetail.policies.title")}</Typography>

@@ -36,6 +36,7 @@ import {
   SettingsPage,
   RoomCalendarPage,
   MaintenancePage,
+  GuestRequestsPage,
   GuestsPage,
   GuestDetailPage,
   CashierPage,
@@ -197,6 +198,7 @@ const paths = [
                     path: "maintenance",
                     element: <MaintenancePage />,
                   },
+                  { path: "guest-requests", element: <GuestRequestsPage /> },
                 ],
               },
 
