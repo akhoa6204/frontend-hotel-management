@@ -32,10 +32,12 @@ import type {
 import ReportIssueDialog from "./components/ReportIssueDialog";
 import TicketDialog from "./components/TicketDialog";
 import ReopenRoomDialog from "./components/ReopenRoomDialog";
+import SchedulesPanel from "./components/SchedulesPanel";
 
-type TabKey = "ACTIVE" | "ALL" | "ROOM" | "COMMON";
+type ListTab = "ACTIVE" | "ALL" | "ROOM" | "COMMON";
+type TabKey = ListTab | "SCHEDULES";
 
-const TAB_PARAMS: Record<TabKey, Pick<MaintenanceListParams, "status" | "scope">> = {
+const TAB_PARAMS: Record<ListTab, Pick<MaintenanceListParams, "status" | "scope">> = {
   ACTIVE: { status: "ACTIVE" },
   ALL: {},
   ROOM: { scope: "ROOM" },
@@ -71,8 +73,9 @@ const MaintenancePage = () => {
   const [selected, setSelected] = useState<MaintenanceTicket | null>(null);
   const [reopenTarget, setReopenTarget] = useState<{ ticketId: number; code: string; roomName: string | null; roomType?: string | null } | null>(null);
 
-  const params: MaintenanceListParams = { page, limit: 10, ...TAB_PARAMS[tab] };
-  const list = useQuery({ queryKey: ["maintenance", params], queryFn: () => StaffMaintenanceService.list(params) });
+  const showSchedules = tab === "SCHEDULES";
+  const params: MaintenanceListParams = { page, limit: 10, ...(showSchedules ? {} : TAB_PARAMS[tab]) };
+  const list = useQuery({ queryKey: ["maintenance", params], queryFn: () => StaffMaintenanceService.list(params), enabled: !showSchedules });
   const summary = useQuery({ queryKey: ["maintenance", "summary"], queryFn: StaffMaintenanceService.summary });
 
   const refresh = () => {
@@ -81,8 +84,31 @@ const MaintenancePage = () => {
   };
 
   const mCreate = useMutation({
-    mutationFn: (body: MaintenanceCreateRequest) => StaffMaintenanceService.create(body),
-    onSuccess: (ticket) => { setReportOpen(false); refresh(); showSuccess(t("messages.reported", { code: ticket.code })); },
+    mutationFn: async ({ body, photos }: { body: MaintenanceCreateRequest; photos: File[] }) => {
+      const ticket = await StaffMaintenanceService.create(body);
+      if (photos.length === 0) return { ticket, photoFailed: false };
+      try {
+        return { ticket: await StaffMaintenanceService.addPhotos(ticket.id, photos), photoFailed: false };
+      } catch {
+        return { ticket, photoFailed: true };
+      }
+    },
+    onSuccess: ({ ticket, photoFailed }) => {
+      setReportOpen(false);
+      refresh();
+      if (photoFailed) showError(t("photos.uploadFailedAfterCreate", { code: ticket.code }));
+      else showSuccess(t("messages.reported", { code: ticket.code }));
+    },
+    onError: (error) => showError(getErrorMessage(error, t("messages.failed"))),
+  });
+  const mAddPhotos = useMutation({
+    mutationFn: ({ id, files }: { id: number; files: File[] }) => StaffMaintenanceService.addPhotos(id, files),
+    onSuccess: (ticket) => { setSelected(ticket); refresh(); showSuccess(t("photos.added")); },
+    onError: (error) => showError(getErrorMessage(error, t("messages.failed"))),
+  });
+  const mRemovePhoto = useMutation({
+    mutationFn: ({ id, photoId }: { id: number; photoId: number }) => StaffMaintenanceService.removePhoto(id, photoId),
+    onSuccess: (ticket) => { setSelected(ticket); refresh(); showSuccess(t("photos.removed")); },
     onError: (error) => showError(getErrorMessage(error, t("messages.failed"))),
   });
   const mUpdate = useMutation({
@@ -137,11 +163,12 @@ const MaintenancePage = () => {
       <Stack direction={{ xs: "column", lg: "row" }} gap={2.5} alignItems="flex-start">
         <Paper variant="outlined" sx={{ flex: 1, minWidth: 0, width: "100%", borderRadius: "12px", borderColor: "#E4E7EC" }}>
           <Tabs value={tab} onChange={(_, value: TabKey) => { setTab(value); setPage(1); }} sx={{ px: 1, borderBottom: "1px solid #E4E7EC" }}>
-            {(Object.keys(TAB_PARAMS) as TabKey[]).map((key) => <Tab key={key} value={key} label={t(`tabs.${key}`)} />)}
+            {([...Object.keys(TAB_PARAMS), "SCHEDULES"] as TabKey[]).map((key) => <Tab key={key} value={key} label={t(`tabs.${key}`)} />)}
           </Tabs>
-          {list.isLoading && <Stack alignItems="center" py={6}><CircularProgress size={26} /></Stack>}
-          {list.isError && <Alert severity="error" sx={{ m: 2 }}>{t("messages.loadFailed")}</Alert>}
-          {list.data && (
+          {showSchedules && <SchedulesPanel onSuccess={showSuccess} onError={(error) => showError(getErrorMessage(error, t("messages.failed")))} />}
+          {!showSchedules && list.isLoading && <Stack alignItems="center" py={6}><CircularProgress size={26} /></Stack>}
+          {!showSchedules && list.isError && <Alert severity="error" sx={{ m: 2 }}>{t("messages.loadFailed")}</Alert>}
+          {!showSchedules && list.data && (
             <TableContainer>
               <Table size="small">
                 <TableHead>
@@ -179,7 +206,7 @@ const MaintenancePage = () => {
               </Table>
             </TableContainer>
           )}
-          {pagination && pagination.totalPages > 1 && (
+          {!showSchedules && pagination && pagination.totalPages > 1 && (
             <Box sx={{ p: 1.5 }}><Pager page={pagination.page} totalPages={pagination.totalPages} onChange={setPage} /></Box>
           )}
         </Paper>
@@ -218,12 +245,15 @@ const MaintenancePage = () => {
         </Paper>
       </Stack>
 
-      <ReportIssueDialog open={reportOpen} submitting={mCreate.isPending} onClose={() => setReportOpen(false)} onSubmit={(body) => mCreate.mutate(body)} />
+      <ReportIssueDialog open={reportOpen} submitting={mCreate.isPending} onClose={() => setReportOpen(false)} onSubmit={(body, photos) => mCreate.mutate({ body, photos })} />
       <TicketDialog
         ticket={selected}
         submitting={mUpdate.isPending}
         onClose={() => setSelected(null)}
         onSubmit={(id, body) => mUpdate.mutate({ id, body })}
+        photoBusy={mAddPhotos.isPending || mRemovePhoto.isPending}
+        onAddPhotos={(id, files) => mAddPhotos.mutate({ id, files })}
+        onRemovePhoto={(id, photoId) => mRemovePhoto.mutate({ id, photoId })}
         onReopenRoom={(ticket) => setReopenTarget({ ticketId: ticket.id, code: ticket.code, roomName: ticket.room?.name ?? null, roomType: ticket.room?.roomType?.name })}
       />
       <ReopenRoomDialog target={reopenTarget} submitting={mReopen.isPending} onClose={() => setReopenTarget(null)} onConfirm={(id) => mReopen.mutate(id)} />

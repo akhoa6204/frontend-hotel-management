@@ -1,6 +1,9 @@
 import type { ApiResponse } from "@constant/response/ApiResponse";
 import type {
   MaintenanceCreateRequest,
+  MaintenanceSchedule,
+  MaintenanceScheduleCreateRequest,
+  MaintenanceScheduleUpdateRequest,
   MaintenanceSummary,
   MaintenanceTicket,
   MaintenanceUpdateRequest,
@@ -42,6 +45,35 @@ export const StaffMaintenanceService = {
       equipmentTested: true,
       roomCleaned: true,
     });
+    return data;
+  },
+
+  async addPhotos(id: number, files: File[]): Promise<MaintenanceTicket> {
+    const formData = new FormData();
+    files.forEach((file) => formData.append("photos", file));
+    const { data } = await httpClient.post(`${BASE_URL}/${id}/photos`, formData, {
+      headers: { "Content-Type": "multipart/form-data" },
+    });
+    return data;
+  },
+
+  async removePhoto(id: number, photoId: number): Promise<MaintenanceTicket> {
+    const { data } = await httpClient.delete(`${BASE_URL}/${id}/photos/${photoId}`);
+    return data;
+  },
+
+  async listSchedules(): Promise<MaintenanceSchedule[]> {
+    const { data } = await httpClient.get(`${BASE_URL}/schedules`);
+    return data;
+  },
+
+  async createSchedule(body: MaintenanceScheduleCreateRequest): Promise<MaintenanceSchedule> {
+    const { data } = await httpClient.post(`${BASE_URL}/schedules`, body);
+    return data;
+  },
+
+  async updateSchedule(id: number, body: MaintenanceScheduleUpdateRequest): Promise<MaintenanceSchedule> {
+    const { data } = await httpClient.patch(`${BASE_URL}/schedules/${id}`, body);
     return data;
   },
 };
