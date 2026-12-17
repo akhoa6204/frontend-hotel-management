@@ -46,11 +46,26 @@ export interface PaymentSettings {
   allowedCashVariance: number;
 }
 
+export interface EmailTemplate {
+  enabled: boolean;
+  subject: string;
+  body: string;
+}
+
+export interface EmailTemplateSettings {
+  arrivalReminder: EmailTemplate & { daysBefore: number };
+  cancellation: EmailTemplate;
+  reviewInvite: EmailTemplate & { daysAfter: number };
+}
+
+export type EmailTemplateType = "ARRIVAL_REMINDER" | "CANCELLATION" | "REVIEW_INVITE";
+
 export interface SettingsResponse {
   hotel: HotelSettings;
   bookingPolicy: BookingPolicySettings;
   taxFee: TaxFeeSettings;
   payment: PaymentSettings;
+  emailTemplates: EmailTemplateSettings;
 }
 
 export type SettingGroup = keyof SettingsResponse;
