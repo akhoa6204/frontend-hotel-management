@@ -35,6 +35,12 @@ class StaffHousekeepingService {
     return data;
   }
 
+  static async autoAssign(): Promise<AutoAssignResult> {
+    const { data } = await httpClient.post(`${BASE_URL}/auto-assign`);
+
+    return data;
+  }
+
   static async update(
     request: HousekeepingUpdateRequest,
   ): Promise<HouseKeepingTaskResponse> {
@@ -116,3 +122,10 @@ export const InspectionService = {
     return data;
   },
 };
+
+export interface AutoAssignResult {
+  assigned: number;
+  unassigned: number;
+  staffOnShift: number;
+  byStaff: { staffId: number; fullName: string | null; count: number }[];
+}

@@ -4,4 +4,5 @@ export type RoomUpdateRequest = {
   name?: string;
   status?: RoomStatus;
   roomTypeId?: number;
+  floor?: number | null;
 };

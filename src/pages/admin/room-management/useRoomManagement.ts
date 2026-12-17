@@ -91,6 +91,7 @@ export default function useRoomManagement() {
         await createMutation.mutateAsync({
           roomTypeId: form.roomTypeId,
           name: form.name,
+          floor: form.floor ?? undefined,
         });
       }
     },
@@ -139,6 +140,7 @@ export default function useRoomManagement() {
         roomTypeId: roomDetail.roomType.id,
         name: roomDetail.name,
         status: roomDetail.status,
+        floor: roomDetail.floor ?? null,
       });
     }
   }, [roomDetail, editingRoomId]);
@@ -188,6 +190,7 @@ export default function useRoomManagement() {
       StaffRoomService.create({
         roomTypeId: payload.roomTypeId,
         name: payload.name,
+        ...(payload.floor != null ? { floor: payload.floor } : {}),
       }),
     onSuccess: async () => {
       await queryClient.invalidateQueries({ queryKey: ["rooms"] });
@@ -205,6 +208,7 @@ export default function useRoomManagement() {
         name: args.payload.name,
         status: args.payload.status,
         roomTypeId: args.payload.roomTypeId,
+        floor: args.payload.floor ?? null,
       }),
     onSuccess: async () => {
       await queryClient.invalidateQueries({ queryKey: ["rooms"] });

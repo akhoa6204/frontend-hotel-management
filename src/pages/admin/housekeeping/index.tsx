@@ -25,6 +25,8 @@ const HouseKeeping = () => {
     refetch,
     isUpdatingTask,
     isCreatingTask,
+    autoAssign,
+    isAutoAssigning,
     notHouseKeeping,
     filters,
     onChangeFilter,
@@ -97,6 +99,10 @@ const HouseKeeping = () => {
           </Typography>
         </Box>
         {notHouseKeeping && (
+          <Stack direction="row" gap={1} sx={{ alignSelf: { sm: "center" } }}>
+          <Button variant="outlined" disabled={isAutoAssigning} onClick={autoAssign} sx={{ minHeight: 42, borderRadius: "8px" }}>
+            {t(isAutoAssigning ? "autoAssign.running" : "autoAssign.action", { ns: "housekeeping" })}
+          </Button>
           <Button
             startIcon={<Add />}
             variant="contained"
@@ -105,6 +111,7 @@ const HouseKeeping = () => {
           >
             {t("create", { ns: "housekeeping" })}
           </Button>
+          </Stack>
         )}
       </Stack>
       <Box

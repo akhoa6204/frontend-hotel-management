@@ -156,6 +156,16 @@ const useHouseKeeping = () => {
         onClose();
       },
     );
+  const mAutoAssign = useMutation({
+    mutationFn: () => StaffHousekeepingService.autoAssign(),
+    onSuccess: (result) => {
+      if (!result.staffOnShift) showError(t("autoAssign.noStaff"));
+      else if (!result.assigned) showSuccess(t("autoAssign.nothing"));
+      else showSuccess(t("autoAssign.done", { count: result.assigned, staff: result.byStaff.map((row) => `${row.fullName ?? `#${row.staffId}`} (${row.count})`).join(", ") }));
+      queryClient.invalidateQueries({ queryKey: ["housekeeping-tasks"] });
+    },
+    onError: () => showError(t("autoAssign.failed")),
+  });
   const mCreateTask = useMutation({
     mutationFn: async (data: HousekeepingCreationRequest) =>
       await StaffHousekeepingService.create(data),
@@ -335,6 +345,8 @@ const useHouseKeeping = () => {
     refetch,
     isUpdatingTask: mUpdateTask.isPending,
     isCreatingTask: mCreateTask.isPending,
+    autoAssign: () => mAutoAssign.mutate(),
+    isAutoAssigning: mAutoAssign.isPending,
     notHouseKeeping,
     filters,
     onChangeFilter,
