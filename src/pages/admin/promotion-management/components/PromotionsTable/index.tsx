@@ -33,19 +33,30 @@ interface Props {
   onDelete?: (promotion: PromotionResponse) => void;
 }
 
+const STATUS_COLORS: Record<string, [string, string]> = {
+  ACTIVE: ["#ECFDF3", "#027A48"],
+  UPCOMING: ["#EFF8FF", "#175CD3"],
+  SOLD_OUT: ["#FFFAEB", "#B54708"],
+  EXPIRED: ["#F2F4F7", "#667085"],
+  DISABLED: ["#FEF3F2", "#B42318"],
+};
+
 const PromotionStatus = ({ promotion }: { promotion: PromotionResponse }) => {
   const { t } = useTranslation("promotions");
-  const active = new Date() < new Date(promotion.endDate);
+  const status =
+    promotion.status ??
+    (new Date() < new Date(promotion.endDate) ? "ACTIVE" : "EXPIRED");
+  const [bg, fg] = STATUS_COLORS[status] ?? STATUS_COLORS.EXPIRED;
   return (
     <Chip
       size="small"
-      label={active ? t("status.active") : t("status.expired")}
+      label={t(`status.${status}`)}
       sx={{
         height: 25,
         borderRadius: "999px",
         border: 0,
-        bgcolor: active ? "#ECFDF3" : "#F2F4F7",
-        color: active ? "#027A48" : "#667085",
+        bgcolor: bg,
+        color: fg,
         fontSize: 12,
         fontWeight: 600,
         "& .MuiChip-label": { px: 1.15 },
@@ -72,10 +83,15 @@ const PromotionType = ({ automatic }: { automatic: boolean }) => {
   />;
 };
 
-const discountLabel = (promotion: PromotionResponse) =>
-  promotion.discountType === "PERCENTAGE"
-    ? `${promotion.discountValue}%`
-    : `${fmtVND(promotion.discountValue)} VND`;
+const discountLabel = (promotion: PromotionResponse) => {
+  switch (promotion.discountType) {
+    case "PERCENTAGE": return `${promotion.discountValue}%`;
+    case "FREE_NIGHTS": return `+${promotion.discountValue} đêm`;
+    case "FIXED_PRICE": return `${fmtVND(promotion.discountValue)} VND/đêm`;
+    case "FREE_SERVICE": return `Tặng x${promotion.discountValue}`;
+    default: return `${fmtVND(promotion.discountValue)} VND`;
+  }
+};
 
 export default function PromotionsTable({
   rows,

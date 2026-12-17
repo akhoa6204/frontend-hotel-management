@@ -1933,6 +1933,9 @@ const en = {
     discountTypes: {
       PERCENTAGE: "Percentage",
       FIXED_AMOUNT: "Fixed amount",
+      FREE_NIGHTS: "Free nights",
+      FIXED_PRICE: "Fixed nightly price",
+      FREE_SERVICE: "Free service",
     },
 
     scopes: {
@@ -1944,6 +1947,11 @@ const en = {
     status: {
       active: "Active",
       expired: "Expired",
+      ACTIVE: "Active",
+      UPCOMING: "Upcoming",
+      SOLD_OUT: "Sold out",
+      EXPIRED: "Expired",
+      DISABLED: "Disabled",
     },
 
     states: {
@@ -2018,6 +2026,20 @@ const en = {
       validityPeriod: "Validity period",
       startDate: "Start date",
       endDate: "End date",
+      randomCode: "Generate random code",
+      freeNights: "Free nights",
+      fixedNightlyPrice: "Nightly price",
+      giftQuantity: "Gift quantity",
+      giftService: "Gift service",
+      nightsUnit: "nights",
+      quantityUnit: "times",
+      roomTypes: "Room types",
+      allRoomTypes: "All room types",
+      minNights: "Minimum nights",
+      minAdvanceDays: "Book at least (days ahead)",
+      maxAdvanceDays: "Book at most (days ahead)",
+      advanceDaysHint: "Early bird: e.g. 30 days",
+      lastMinuteHint: "Last minute: e.g. 3 days",
     },
   },
 

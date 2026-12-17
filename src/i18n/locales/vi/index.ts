@@ -1937,6 +1937,9 @@ const vi = {
     discountTypes: {
       PERCENTAGE: "Phần trăm",
       FIXED_AMOUNT: "Số tiền cố định",
+      FREE_NIGHTS: "Tặng đêm miễn phí",
+      FIXED_PRICE: "Giá cố định mỗi đêm",
+      FREE_SERVICE: "Tặng dịch vụ",
     },
 
     scopes: {
@@ -1948,6 +1951,11 @@ const vi = {
     status: {
       active: "Đang hoạt động",
       expired: "Hết hạn",
+      ACTIVE: "Đang hoạt động",
+      UPCOMING: "Sắp diễn ra",
+      SOLD_OUT: "Hết lượt",
+      EXPIRED: "Hết hạn",
+      DISABLED: "Đã tắt",
     },
 
     states: {
@@ -2022,6 +2030,20 @@ const vi = {
       validityPeriod: "Thời gian hiệu lực",
       startDate: "Ngày bắt đầu",
       endDate: "Ngày kết thúc",
+      randomCode: "Tạo mã ngẫu nhiên",
+      freeNights: "Số đêm miễn phí",
+      fixedNightlyPrice: "Giá mỗi đêm",
+      giftQuantity: "Số lượng tặng",
+      giftService: "Dịch vụ tặng kèm",
+      nightsUnit: "đêm",
+      quantityUnit: "lần",
+      roomTypes: "Loại phòng áp dụng",
+      allRoomTypes: "Tất cả loại phòng",
+      minNights: "Số đêm tối thiểu",
+      minAdvanceDays: "Đặt trước tối thiểu (ngày)",
+      maxAdvanceDays: "Đặt trước tối đa (ngày)",
+      advanceDaysHint: "Early bird: ví dụ 30 ngày",
+      lastMinuteHint: "Last minute: ví dụ 3 ngày",
     },
   },
 

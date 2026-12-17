@@ -1,4 +1,4 @@
-import type { DiscountType } from "src/enums/DiscountType";
+import type { DiscountType, PromotionStatus } from "src/enums/DiscountType";
 import type { PromotionScope } from "src/enums/PromotionScope";
 
 export interface PromotionResponse {
@@ -26,4 +26,11 @@ export interface PromotionResponse {
   maxDiscountAmount?: number;
 
   autoApplied: boolean;
+
+  roomTypeIds?: number[] | null;
+  minNights?: number | null;
+  minAdvanceDays?: number | null;
+  maxAdvanceDays?: number | null;
+  giftServiceId?: number | null;
+  status?: PromotionStatus;
 }
