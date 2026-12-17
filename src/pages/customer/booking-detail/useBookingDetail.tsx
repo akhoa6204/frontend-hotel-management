@@ -97,11 +97,13 @@ const useBookingDetail = () => {
 
   const canRebook = booking?.status === "CHECKED_OUT" || booking?.status === "CANCELLED";
   const canCancel = booking?.status === "CONFIRMED";
+  const canViewInvoice = ["CONFIRMED", "CHECKED_IN", "CHECKED_OUT", "CANCELLED", "OVERDUE"].includes(booking?.status ?? "");
   const reviewAction =
     !booking || loadingReviews ? { type: "none" as const } : getBookingReviewAction(booking, booking.id, existingReview);
   const hasActions = canCancel || canRebook;
 
   return {
+    canViewInvoice,
     booking,
     canRebook,
     canCancel,

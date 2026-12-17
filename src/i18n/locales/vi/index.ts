@@ -772,11 +772,13 @@ const vi = {
       actions: {
         backToBookings: "Trở về đặt phòng của tôi",
         myBookings: "Đặt phòng của tôi",
+        viewInvoice: "Xem hoá đơn",
         cancelBooking: "Hủy đặt phòng",
         bookAgain: "Đặt lại phòng",
         writeReview: "Viết đánh giá",
         viewReview: "Xem đánh giá",
       },
+      invoice: { title: "Hoá đơn · {{code}}", back: "Trở về đặt phòng", print: "In / Lưu PDF", failed: "Không tải được hoá đơn" },
       timeline: { booked: "Phòng đã đặt", checkedIn: "Đã check-in", checkedOut: "Đã check-out", review: "Đánh giá", cancelled: "Hủy đặt phòng" },
       countdown: {
         upcoming: "Còn {{count}} ngày nữa cho kỳ nghỉ sắp tới của bạn!",
