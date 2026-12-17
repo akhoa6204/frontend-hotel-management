@@ -14,6 +14,11 @@ export default class StaffReviewService {
     });
   }
 
+  static async reply(id: number, reply: string | null): Promise<ReviewResponse> {
+    const { data } = await httpClient.put(`${BASE_URL}/${id}/reply`, { reply });
+    return data;
+  }
+
   static async updateActive(data: ReviewUpdateRequest): Promise<void> {
     const { id, ...body } = data;
     await httpClient.patch<ApiResponse<ReviewResponse>>(

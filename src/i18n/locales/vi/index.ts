@@ -454,6 +454,7 @@ const vi = {
         count_one: "{{count}} đánh giá",
         count_other: "{{count}} đánh giá",
         noComment: "Khách không để lại nhận xét.",
+        hotelReply: "Phản hồi từ khách sạn",
         nights_one: "{{count}} đêm",
         nights_other: "{{count}} đêm",
       },
@@ -914,6 +915,7 @@ const vi = {
         placeholder: "Hãy chia sẻ trải nghiệm của bạn tại khách sạn.",
         aria: "Nhận xét về kỳ nghỉ",
         noComment: "Bạn chưa để lại nhận xét bằng văn bản cho kỳ nghỉ này.",
+        hotelReply: "Phản hồi từ khách sạn",
         reviewDate: "Đánh giá ngày {{date}}",
       },
       actions: {
@@ -2135,6 +2137,18 @@ const vi = {
 
     visible: "Hiển thị",
     hiddenStatus: "Đã ẩn",
+    reply: {
+      label: "Phản hồi của khách sạn",
+      add: "Phản hồi",
+      edit: "Sửa phản hồi",
+      remove: "Xoá phản hồi",
+      placeholder: "Cảm ơn quý khách đã lưu trú…",
+      save: "Gửi phản hồi",
+      cancel: "Huỷ",
+      saved: "Đã lưu phản hồi",
+      removed: "Đã xoá phản hồi",
+      repliedAt: "Phản hồi lúc {{date}}",
+    },
     room: "Phòng {{name}}",
     ratingAriaLabel: "{{value}} trên 5 sao",
 

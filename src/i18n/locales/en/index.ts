@@ -455,6 +455,7 @@ const en = {
         count_one: "{{count}} review",
         count_other: "{{count}} reviews",
         noComment: "The guest did not leave a comment.",
+        hotelReply: "Response from the hotel",
         nights_one: "{{count}} night",
         nights_other: "{{count}} nights",
       },
@@ -915,6 +916,7 @@ const en = {
         placeholder: "Share your experience at the hotel.",
         aria: "Stay review comment",
         noComment: "You did not leave a written comment for this stay.",
+        hotelReply: "Response from the hotel",
         reviewDate: "Reviewed on {{date}}",
       },
       actions: {
@@ -2130,6 +2132,18 @@ const en = {
 
     visible: "Visible",
     hiddenStatus: "Hidden",
+    reply: {
+      label: "Hotel response",
+      add: "Reply",
+      edit: "Edit reply",
+      remove: "Remove reply",
+      placeholder: "Thank you for staying with us…",
+      save: "Send reply",
+      cancel: "Cancel",
+      saved: "Reply saved",
+      removed: "Reply removed",
+      repliedAt: "Replied {{date}}",
+    },
     room: "Room {{name}}",
     ratingAriaLabel: "{{value}} out of 5 stars",
 

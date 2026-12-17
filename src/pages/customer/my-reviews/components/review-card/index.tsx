@@ -1,3 +1,4 @@
+import HotelReply from "@components/HotelReply";
 import { BgRoom } from "@assets/images";
 import type { ReviewResponse } from "@constant/response/ReviewResponse";
 import { ArchFrame } from "@components/client-ui";
@@ -55,6 +56,9 @@ const ReviewCard = ({ review, onView }: ReviewCardProps) => {
         <Typography sx={{ mt: 1.25, fontFamily: serif, fontStyle: "italic", color: glaze.ink, fontSize: { xs: 16, sm: 17 }, lineHeight: 1.6, display: "-webkit-box", WebkitLineClamp: 3, WebkitBoxOrient: "vertical", overflow: "hidden", overflowWrap: "anywhere" }}>
           “{review.comment || t("reviews.comment.noComment")}”
         </Typography>
+        {review.reply?.content && (
+          <HotelReply label={t("reviews.comment.hotelReply")} content={review.reply.content} />
+        )}
       </Box>
 
       <Stack direction={{ xs: "column", sm: "row" }} justifyContent="space-between" alignItems={{ sm: "center" }} gap={1.5} sx={{ gridColumn: "1 / -1", pt: 1.75, borderTop: `1px dashed ${glaze.dashed}` }}>
