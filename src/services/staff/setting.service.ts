@@ -1,6 +1,7 @@
 import type { ApiResponse } from "@constant/response/ApiResponse";
 import type {
   DeepPartial,
+  EmailTemplateType,
   SettingGroup,
   SettingsResponse,
 } from "@constant/response/SettingsResponse";
@@ -18,6 +19,15 @@ export interface RoleCapabilities {
 export const StaffSettingService = {
   async roles(): Promise<RoleCapabilities> {
     const { data } = await httpClient.get(`${STAFF_URL}/roles`);
+    return data;
+  },
+
+  async previewEmail(payload: {
+    type: EmailTemplateType;
+    subject?: string;
+    body?: string;
+  }): Promise<{ subject: string; html: string; text: string }> {
+    const { data } = await httpClient.post(`${ADMIN_URL}/emailTemplates/preview`, payload);
     return data;
   },
 

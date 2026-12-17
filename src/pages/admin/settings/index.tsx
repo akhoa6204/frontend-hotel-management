@@ -21,9 +21,10 @@ import HotelSection from "./components/HotelSection";
 import PaymentSection from "./components/PaymentSection";
 import TaxFeeSection from "./components/TaxFeeSection";
 import AccountsSection from "./components/AccountsSection";
+import EmailTemplatesSection from "./components/EmailTemplatesSection";
 import useSettings from "./useSettings";
 
-const GROUPS: SettingGroup[] = ["hotel", "bookingPolicy", "taxFee", "payment"];
+const GROUPS: SettingGroup[] = ["hotel", "bookingPolicy", "taxFee", "payment", "emailTemplates"];
 /** Tabs: the settings groups plus read-only screens that have no save bar. */
 type SettingsTab = SettingGroup | "accounts";
 const TABS: SettingsTab[] = [...GROUPS, "accounts"];
@@ -54,6 +55,8 @@ const SettingsPage = () => {
         return <TaxFeeSection value={draft.taxFee} onChange={(v) => change("taxFee", v)} />;
       case "payment":
         return <PaymentSection value={draft.payment} onChange={(v) => change("payment", v)} />;
+      case "emailTemplates":
+        return <EmailTemplatesSection value={draft.emailTemplates} onChange={(v) => change("emailTemplates", v)} />;
     }
   };
 
