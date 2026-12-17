@@ -1,0 +1,117 @@
+import { Box, Stack, Typography } from "@mui/material";
+import dayjs from "dayjs";
+import { useTranslation } from "react-i18next";
+import type { InvoicePrint } from "@constant/response/InvoicePrintResponse";
+
+export type InvoicePaper = "A4" | "A5" | "K80";
+const PAPER_WIDTH: Record<InvoicePaper, string> = { A4: "210mm", A5: "148mm", K80: "80mm" };
+const PAGE_SIZE: Record<InvoicePaper, string> = { A4: "A4", A5: "A5", K80: "80mm 297mm" };
+
+const money = (value: number) => Math.round(value).toLocaleString("vi-VN");
+
+/** Print style: only #invoice-sheet is printed; the app chrome is hidden. */
+export const InvoicePrintStyle = ({ paper }: { paper: InvoicePaper }) => (
+  <style>{`@media print {
+    @page { size: ${PAGE_SIZE[paper]}; margin: ${paper === "K80" ? "4mm" : "12mm"}; }
+    body * { visibility: hidden !important; }
+    #invoice-sheet, #invoice-sheet * { visibility: visible !important; }
+    #invoice-sheet { position: absolute; left: 0; top: 0; width: 100% !important; box-shadow: none !important; border: 0 !important; margin: 0 !important; }
+  }`}</style>
+);
+
+/** The invoice sheet shared by the cashier print page and the guest's invoice page. */
+const InvoiceSheet = ({ data, paper = "A4" }: { data: InvoicePrint; paper?: InvoicePaper }) => {
+  const { t } = useTranslation("invoicePrint");
+  const narrow = paper === "K80";
+  return (
+    <Box
+      id="invoice-sheet"
+      sx={{
+        mx: "auto", width: PAPER_WIDTH[paper], maxWidth: "100%", bgcolor: "#fff", color: "#111827",
+        border: "1px solid #E4E7EC", boxShadow: "0 8px 24px rgba(16,24,40,0.08)", p: narrow ? "14px" : "36px",
+        fontSize: narrow ? 11 : 13, lineHeight: 1.5,
+        "& table": { width: "100%", borderCollapse: "collapse" },
+        "& th": { textAlign: "left", fontWeight: 600, color: "#475467", borderBottom: "1px solid #D0D5DD", py: 0.75, fontSize: narrow ? 10.5 : 12 },
+        "& td": { borderBottom: "1px solid #F2F4F7", py: 0.75, verticalAlign: "top" },
+        "& .num": { textAlign: "right", whiteSpace: "nowrap" },
+      }}
+    >
+      <Stack direction={narrow ? "column" : "row"} justifyContent="space-between" alignItems={narrow ? "center" : "flex-start"} gap={1.5} sx={{ textAlign: narrow ? "center" : "left" }}>
+        <Box>
+          <Typography sx={{ fontSize: narrow ? 14 : 18, fontWeight: 800, letterSpacing: 1, color: "#163B47" }}>{data.hotel.name.toUpperCase()}</Typography>
+          <Box>{data.hotel.address}</Box>
+          <Box>{[data.hotel.taxCode ? `MST ${data.hotel.taxCode}` : null, data.hotel.phone].filter(Boolean).join(" · ")}</Box>
+        </Box>
+        <Box sx={{ textAlign: narrow ? "center" : "right" }}>
+          <Typography sx={{ fontSize: narrow ? 14 : 20, fontWeight: 800, letterSpacing: 2 }}>{t("sheet.heading")}</Typography>
+          <Box>{t("sheet.number", { code: data.invoice.code, date: dayjs(data.invoice.paidAt ?? data.invoice.issuedAt).format("DD/MM/YYYY") })}</Box>
+          {data.eInvoice && <Box>{t("sheet.eInvoice", { series: data.eInvoice.series, number: data.eInvoice.number })}</Box>}
+        </Box>
+      </Stack>
+
+      <Box sx={{ display: "grid", gridTemplateColumns: narrow ? "1fr" : "1fr 1fr", gap: 1.5, my: 2.5, p: 1.5, bgcolor: "#F8FAFC", borderRadius: "6px" }}>
+        <Box>
+          <Box sx={{ color: "#667085", fontSize: "0.9em" }}>{t("sheet.guest")}</Box>
+          <Box sx={{ fontWeight: 700 }}>{data.guest.name}</Box>
+          <Box>{data.guest.phone}</Box>
+        </Box>
+        <Box>
+          <Box sx={{ color: "#667085", fontSize: "0.9em" }}>{t("sheet.booking")}</Box>
+          <Box sx={{ fontWeight: 700 }}>{data.booking.code}{data.booking.room ? ` · ${t("room", { room: data.booking.room })}` : ""}</Box>
+          <Box>{dayjs(data.booking.checkIn).format("DD/MM")} → {dayjs(data.booking.checkOut).format("DD/MM")} · {t("sheet.nights", { count: data.booking.nights })}</Box>
+        </Box>
+      </Box>
+
+      <table>
+        <thead>
+          <tr>
+            <th>{t("sheet.item")}</th>
+            <th className="num">{t("sheet.qty")}</th>
+            {!narrow && <th className="num">{t("sheet.unitPrice")}</th>}
+            <th className="num">{t("sheet.amount")}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {data.lines.map((line) => (
+            <tr key={line.id}>
+              <td>{line.label}</td>
+              <td className="num">{line.unit === "NIGHT" ? t("sheet.nights", { count: line.quantity }) : line.quantity}</td>
+              {!narrow && <td className="num">{money(line.unitPrice)}</td>}
+              <td className="num">{money(line.total)}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+
+      <Box sx={{ ml: "auto", mt: 1.5, width: narrow ? "100%" : "55%" }}>
+        {[
+          [t("sheet.subtotal"), money(data.money.subtotal)],
+          ...(data.money.discount ? [[t("sheet.discount"), `− ${money(data.money.discount)}`]] : []),
+          ...(data.money.serviceCharge ? [[t("sheet.serviceCharge", { percent: data.money.serviceChargePercent }), money(data.money.serviceCharge)]] : []),
+          ...(data.money.tax ? [[t("sheet.vat", { percent: data.money.vatPercent }), money(data.money.tax)]] : []),
+        ].map(([name, value]) => (
+          <Stack key={name} direction="row" justifyContent="space-between" sx={{ py: 0.25 }}><span>{name}</span><span>{value}</span></Stack>
+        ))}
+        <Stack direction="row" justifyContent="space-between" sx={{ py: 0.75, my: 0.5, borderTop: "1px solid #111827", borderBottom: "1px solid #111827", fontWeight: 800, fontSize: "1.15em" }}>
+          <span>{t("sheet.total")}</span><span>{money(data.money.total)} ₫</span>
+        </Stack>
+        <Stack direction="row" justifyContent="space-between" sx={{ py: 0.25 }}><span>{t("sheet.paid")}</span><span>{money(data.money.paid)} ₫</span></Stack>
+        {data.money.deposit > 0 && <Stack direction="row" justifyContent="space-between" sx={{ py: 0.25, color: "#667085" }}><span>{t("sheet.deposit")}</span><span>{money(data.money.deposit)} ₫</span></Stack>}
+        {data.money.refunded > 0 && <Stack direction="row" justifyContent="space-between" sx={{ py: 0.25 }}><span>{t("sheet.refunded")}</span><span>{money(data.money.refunded)} ₫</span></Stack>}
+        <Stack direction="row" justifyContent="space-between" sx={{ py: 0.25, fontWeight: 700, color: data.money.remaining > 0 ? "#B42318" : undefined }}>
+          <span>{t("sheet.remaining")}</span><span>{money(data.money.remaining)} ₫</span>
+        </Stack>
+      </Box>
+
+      {!narrow && (
+        <Box sx={{ display: "grid", gridTemplateColumns: "1fr 1fr", textAlign: "center", mt: 4, mb: 6 }}>
+          <Box><Box sx={{ fontWeight: 700 }}>{t("sheet.customer")}</Box><Box sx={{ color: "#667085", fontSize: "0.9em" }}>{t("sheet.sign")}</Box></Box>
+          <Box><Box sx={{ fontWeight: 700 }}>{t("sheet.cashier")}</Box><Box sx={{ mt: 6 }}>{data.cashier ?? ""}</Box></Box>
+        </Box>
+      )}
+      <Box sx={{ textAlign: "center", color: "#667085", fontSize: "0.9em", mt: narrow ? 2 : 0 }}>{t("sheet.footer")}</Box>
+    </Box>
+  );
+};
+
+export default InvoiceSheet;

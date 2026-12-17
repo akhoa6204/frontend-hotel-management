@@ -773,11 +773,13 @@ const en = {
       actions: {
         backToBookings: "Back to My Bookings",
         myBookings: "My Bookings",
+        viewInvoice: "View invoice",
         cancelBooking: "Cancel booking",
         bookAgain: "Book again",
         writeReview: "Write a review",
         viewReview: "View review",
       },
+      invoice: { title: "Invoice · {{code}}", back: "Back to booking", print: "Print / Save PDF", failed: "Could not load the invoice" },
       timeline: { booked: "Room booked", checkedIn: "Checked in", checkedOut: "Checked out", review: "Review", cancelled: "Booking cancelled" },
       countdown: {
         upcoming: "{{count}} days until your upcoming stay!",

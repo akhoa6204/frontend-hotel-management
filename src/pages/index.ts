@@ -11,6 +11,7 @@ export { default as RoomDetail } from "./common/room-detail-page";
 export { default as ProfilePage } from "./customer/profile-page";
 export { default as MyBookingPage } from "./customer/my-booking";
 export { default as BookingDetailPage } from "./customer/booking-detail";
+export { default as BookingInvoicePage } from "./customer/booking-invoice";
 export { default as MyReviewPage } from "./customer/my-reviews";
 export { default as ReviewDetailPage } from "./customer/review-detail";
 export { default as RegisterPage } from "./common/register-page";

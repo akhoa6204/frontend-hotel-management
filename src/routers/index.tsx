@@ -18,6 +18,7 @@ import {
   ProfilePage,
   MyBookingPage,
   BookingDetailPage,
+  BookingInvoicePage,
   MyReviewPage,
   ReviewDetailPage,
   RegisterPage,
@@ -106,6 +107,10 @@ const paths = [
                   {
                     path: "bookings/:id",
                     element: <BookingDetailPage />,
+                  },
+                  {
+                    path: "bookings/:id/invoice",
+                    element: <BookingInvoicePage />,
                   },
                   {
                     path: "reviews",
