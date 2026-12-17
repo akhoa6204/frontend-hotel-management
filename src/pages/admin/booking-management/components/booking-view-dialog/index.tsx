@@ -21,6 +21,8 @@ import HousekeepingTab from "./housekeeping-tab";
 import { useBookingManagementContext } from "@context/booking-management";
 import { useState } from "react";
 import ExtendStayDialog from "../ExtendStayDialog";
+import NoShowDialog from "../NoShowDialog";
+import LateCheckOutButton from "../LateCheckOutButton";
 import { useTranslation } from "react-i18next";
 
 function TabPanel({
@@ -58,6 +60,7 @@ export default function BookingViewDialog() {
     showError,
   } = useBookingManagementContext();
   const [extendOpen, setExtendOpen] = useState(false);
+  const [noShowOpen, setNoShowOpen] = useState(false);
 
   if (!bookingDetail || !invoiceDetail) {
     return null;
@@ -154,6 +157,31 @@ export default function BookingViewDialog() {
             {t("actions.tooEarly", { ns: "bookings" })}
           </Button>
         </Box>
+      );
+    }
+
+    // Past the no-show time on the arrival day: the guest can still check in,
+    // or the front desk records the no-show.
+    if (bookingDetail.status === "OVERDUE") {
+      return (
+        <Stack direction="row" gap={1}>
+          <Button size="small" variant="outlined" color="error" onClick={openCancelDialog} sx={{ borderRadius: 1.5, py: 1, px: 2 }}>
+            {t("actions.cancel", { ns: "bookings" })}
+          </Button>
+          <Button size="small" variant="contained" color="error" onClick={() => setNoShowOpen(true)} sx={{ borderRadius: 1.5, py: 1, px: 2 }}>
+            {t("noShow.action", { ns: "bookings" })}
+          </Button>
+          <Button
+            size="small"
+            variant="outlined"
+            color="primary"
+            disabled={isCheckingIn}
+            onClick={() => bookingDetail.id && invoiceSummary && handleCheckIn(bookingDetail.id, invoiceSummary.remain)}
+            sx={{ borderRadius: 1.5, py: 1, px: 2 }}
+          >
+            {t(isCheckingIn ? "actions.checkingIn" : "actions.checkIn", { ns: "bookings" })}
+          </Button>
+        </Stack>
       );
     }
 
@@ -279,6 +307,8 @@ export default function BookingViewDialog() {
     CANCELLED: { background: "#FDECEC", color: "#A43B3B" },
     CHECKED_IN: { background: "#EAF4FF", color: "#1D6FC2" },
     CHECKED_OUT: { background: "#F2F4F7", color: "#475467" },
+    OVERDUE: { background: "#FEF3F2", color: "#B42318" },
+    NO_SHOW: { background: "#F2F4F7", color: "#667085" },
   };
   const status = statusStyles[bookingDetail.status] ?? statusStyles.PENDING;
   const nights = Math.max(1, dayjs(bookingDetail.checkOutDate).diff(dayjs(bookingDetail.checkInDate), "day"));
@@ -344,12 +374,36 @@ export default function BookingViewDialog() {
       {(footerAction || canExtend) && (
         <DialogActions sx={{ position: "sticky", bottom: 0, zIndex: 2, minHeight: 64, px: { xs: 2, sm: 3 }, py: 1.25, bgcolor: "#FFFFFF", borderTop: "1px solid #E4E7EC", gap: 1 }}>
           {canExtend && (
+            <LateCheckOutButton
+              bookingId={bookingDetail.id}
+              onError={showError}
+              onApplied={() => {
+                showSuccess(t("lateCheckOut.success", { ns: "bookings" }));
+                onChangeBookingViewTab("payment");
+              }}
+            />
+          )}
+          {canExtend && (
             <Button size="small" variant="outlined" onClick={() => setExtendOpen(true)} sx={{ borderRadius: 1.5, py: 1, px: 2 }}>
               {t("extend.action", { ns: "bookings" })}
             </Button>
           )}
           {footerAction}
         </DialogActions>
+      )}
+      {bookingDetail.status === "OVERDUE" && (
+        <NoShowDialog
+          open={noShowOpen}
+          bookingId={bookingDetail.id}
+          bookingCode={bookingDetail.bookingCode}
+          onClose={() => setNoShowOpen(false)}
+          onError={showError}
+          onDone={() => {
+            setNoShowOpen(false);
+            showSuccess(t("noShow.success", { ns: "bookings" }));
+            closeDialog();
+          }}
+        />
       )}
       {canExtend && (
         <ExtendStayDialog
