@@ -1,4 +1,4 @@
-import { Close } from "@mui/icons-material";
+import { Close, Casino } from "@mui/icons-material";
 import {
   Box,
   Button,
@@ -21,7 +21,9 @@ import {
 import type { DialogMode } from "@constant/internal/DialogState";
 import type { DiscountType } from "@enums/DiscountType";
 import type { PromotionScope } from "@enums/PromotionScope";
-import type { PromotionForm } from "../../usePromotionManagement";
+import { randomPromotionCode, type PromotionForm } from "../../usePromotionManagement";
+import type { RoomTypeResponse } from "@constant/response/RoomTypeResponse";
+import type { ServiceResponse } from "@constant/response/ServiceResponse";
 import { useTranslation } from "react-i18next";
 
 interface Props {
@@ -36,6 +38,8 @@ interface Props {
   onSubmit: () => void;
   loading: boolean;
   saving: boolean;
+  roomTypes?: RoomTypeResponse[];
+  services?: ServiceResponse[];
 }
 
 const fieldSx = {
@@ -52,6 +56,11 @@ const formatNumeric = (value: number | undefined, locale: string) =>
 const parseNumeric = (value: string) => {
   const digits = value.replace(/\D/g, "");
   return digits ? Number(digits) : 0;
+};
+
+const parseOptional = (value: string) => {
+  const digits = value.replace(/\D/g, "");
+  return digits ? Number(digits) : null;
 };
 
 const FieldLabel = ({ children }: { children: React.ReactNode }) => (
@@ -101,6 +110,8 @@ export default function PromotionUpsertDialog({
   onSubmit,
   loading,
   saving,
+  roomTypes = [],
+  services = [],
 }: Props) {
   const { t, i18n } = useTranslation(["promotions", "common"]);
   const theme = useTheme();
@@ -234,8 +245,23 @@ export default function PromotionUpsertDialog({
                         size="small"
                         value={values.code ?? ""}
                         onChange={(event) =>
-                          onChange("code", event.target.value)
+                          onChange("code", event.target.value.toUpperCase())
                         }
+                        InputProps={{
+                          endAdornment: (
+                            <InputAdornment position="end">
+                              <IconButton
+                                size="small"
+                                edge="end"
+                                aria-label={t("form.randomCode", { ns: "promotions" })}
+                                title={t("form.randomCode", { ns: "promotions" })}
+                                onClick={() => onChange("code", randomPromotionCode())}
+                              >
+                                <Casino fontSize="small" />
+                              </IconButton>
+                            </InputAdornment>
+                          ),
+                        }}
                         sx={fieldSx}
                       />
                     </Grid>
@@ -298,11 +324,22 @@ export default function PromotionUpsertDialog({
                     >
                       <MenuItem value="PERCENTAGE">{t("form.percentage", { ns: "promotions" })}</MenuItem>
                       <MenuItem value="FIXED_AMOUNT">{t("form.fixedAmount", { ns: "promotions" })}</MenuItem>
+                      <MenuItem value="FREE_NIGHTS">{t("discountTypes.FREE_NIGHTS", { ns: "promotions" })}</MenuItem>
+                      <MenuItem value="FIXED_PRICE">{t("discountTypes.FIXED_PRICE", { ns: "promotions" })}</MenuItem>
+                      <MenuItem value="FREE_SERVICE">{t("discountTypes.FREE_SERVICE", { ns: "promotions" })}</MenuItem>
                     </TextField>
                   </Grid>
                   <Grid size={{ xs: 12, sm: 6 }}>
-                    <FieldLabel>{t("form.discountValue", { ns: "promotions" })}</FieldLabel>
-                    {values.discountType === "PERCENTAGE" ? (
+                    <FieldLabel>
+                      {values.discountType === "FREE_NIGHTS"
+                        ? t("form.freeNights", { ns: "promotions" })
+                        : values.discountType === "FIXED_PRICE"
+                          ? t("form.fixedNightlyPrice", { ns: "promotions" })
+                          : values.discountType === "FREE_SERVICE"
+                            ? t("form.giftQuantity", { ns: "promotions" })
+                            : t("form.discountValue", { ns: "promotions" })}
+                    </FieldLabel>
+                    {["PERCENTAGE", "FREE_NIGHTS", "FREE_SERVICE"].includes(values.discountType) ? (
                       <TextField
                         fullWidth
                         size="small"
@@ -317,7 +354,13 @@ export default function PromotionUpsertDialog({
                         }
                         InputProps={{
                           endAdornment: (
-                            <InputAdornment position="end">%</InputAdornment>
+                            <InputAdornment position="end">
+                              {values.discountType === "PERCENTAGE"
+                                ? "%"
+                                : values.discountType === "FREE_NIGHTS"
+                                  ? t("form.nightsUnit", { ns: "promotions" })
+                                  : t("form.quantityUnit", { ns: "promotions" })}
+                            </InputAdornment>
                           ),
                         }}
                         sx={fieldSx}
@@ -336,13 +379,36 @@ export default function PromotionUpsertDialog({
                         inputProps={{ inputMode: "numeric" }}
                         InputProps={{
                           endAdornment: (
-                            <InputAdornment position="end">VND</InputAdornment>
+                            <InputAdornment position="end">
+                              {values.discountType === "FIXED_PRICE" ? "VND/đêm" : "VND"}
+                            </InputAdornment>
                           ),
                         }}
                         sx={fieldSx}
                       />
                     )}
                   </Grid>
+                  {values.discountType === "FREE_SERVICE" && (
+                    <Grid size={{ xs: 12, sm: 6 }}>
+                      <FieldLabel>{t("form.giftService", { ns: "promotions" })}</FieldLabel>
+                      <TextField
+                        select
+                        fullWidth
+                        size="small"
+                        value={values.giftServiceId ?? ""}
+                        onChange={(event) =>
+                          onChange("giftServiceId", Number(event.target.value) || null)
+                        }
+                        sx={fieldSx}
+                      >
+                        {services.map((service) => (
+                          <MenuItem key={service.id} value={service.id}>
+                            {service.name}
+                          </MenuItem>
+                        ))}
+                      </TextField>
+                    </Grid>
+                  )}
                   {values.discountType === "PERCENTAGE" && (
                     <Grid size={{ xs: 12, sm: 6 }}>
                       <FieldLabel>{t("form.maximumDiscount", { ns: "promotions" })}</FieldLabel>
@@ -419,6 +485,77 @@ export default function PromotionUpsertDialog({
                       onChange={(event) =>
                         onChange("quotaTotal", Number(event.target.value) || 0)
                       }
+                      sx={fieldSx}
+                    />
+                  </Grid>
+                  <Grid size={{ xs: 12, sm: 6 }}>
+                    <FieldLabel>{t("form.roomTypes", { ns: "promotions" })}</FieldLabel>
+                    <TextField
+                      select
+                      fullWidth
+                      size="small"
+                      SelectProps={{
+                        multiple: true,
+                        displayEmpty: true,
+                        renderValue: (selected) => {
+                          const ids = selected as number[];
+                          if (!ids.length) return t("form.allRoomTypes", { ns: "promotions" });
+                          return roomTypes
+                            .filter((roomType) => ids.includes(roomType.id))
+                            .map((roomType) => roomType.name)
+                            .join(", ");
+                        },
+                      }}
+                      value={values.roomTypeIds ?? []}
+                      onChange={(event) => {
+                        const value = event.target.value as unknown;
+                        onChange(
+                          "roomTypeIds",
+                          (Array.isArray(value) ? value : String(value).split(",")).map(Number),
+                        );
+                      }}
+                      sx={fieldSx}
+                    >
+                      {roomTypes.map((roomType) => (
+                        <MenuItem key={roomType.id} value={roomType.id}>
+                          {roomType.name}
+                        </MenuItem>
+                      ))}
+                    </TextField>
+                  </Grid>
+                  <Grid size={{ xs: 12, sm: 6 }}>
+                    <FieldLabel>{t("form.minNights", { ns: "promotions" })}</FieldLabel>
+                    <TextField
+                      fullWidth
+                      size="small"
+                      value={values.minNights ?? ""}
+                      onChange={(event) => onChange("minNights", parseOptional(event.target.value))}
+                      inputProps={{ inputMode: "numeric" }}
+                      helperText={t("form.optional", { ns: "promotions" })}
+                      sx={fieldSx}
+                    />
+                  </Grid>
+                  <Grid size={{ xs: 12, sm: 6 }}>
+                    <FieldLabel>{t("form.minAdvanceDays", { ns: "promotions" })}</FieldLabel>
+                    <TextField
+                      fullWidth
+                      size="small"
+                      value={values.minAdvanceDays ?? ""}
+                      onChange={(event) => onChange("minAdvanceDays", parseOptional(event.target.value))}
+                      inputProps={{ inputMode: "numeric" }}
+                      helperText={t("form.advanceDaysHint", { ns: "promotions" })}
+                      sx={fieldSx}
+                    />
+                  </Grid>
+                  <Grid size={{ xs: 12, sm: 6 }}>
+                    <FieldLabel>{t("form.maxAdvanceDays", { ns: "promotions" })}</FieldLabel>
+                    <TextField
+                      fullWidth
+                      size="small"
+                      value={values.maxAdvanceDays ?? ""}
+                      onChange={(event) => onChange("maxAdvanceDays", parseOptional(event.target.value))}
+                      inputProps={{ inputMode: "numeric" }}
+                      helperText={t("form.lastMinuteHint", { ns: "promotions" })}
                       sx={fieldSx}
                     />
                   </Grid>

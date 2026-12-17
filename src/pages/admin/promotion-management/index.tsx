@@ -34,6 +34,8 @@ export default function PromotionManagement() {
 
     // optional
     handleDeletePromotion,
+    roomTypes,
+    services,
     isLoadingPromotion,
     isSaving,
     isDeleting,
@@ -105,6 +107,8 @@ export default function PromotionManagement() {
         onSubmit={onSubmit}
         loading={isLoadingPromotion}
         saving={isSaving}
+        roomTypes={roomTypes}
+        services={services}
       />
 
       <Dialog open={Boolean(deleteTarget)} onClose={isDeleting ? undefined : () => setDeleteTarget(null)} maxWidth="xs" fullWidth PaperProps={{ sx: { width: 470, maxWidth: "calc(100vw - 24px)", borderRadius: "12px" } }}>

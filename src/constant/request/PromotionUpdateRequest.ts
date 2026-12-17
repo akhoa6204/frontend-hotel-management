@@ -24,4 +24,10 @@ export interface PromotionUpdateRequest {
 
   minTotal?: number;
   maxDiscountAmount?: number;
+
+  roomTypeIds?: number[] | null;
+  minNights?: number | null;
+  minAdvanceDays?: number | null;
+  maxAdvanceDays?: number | null;
+  giftServiceId?: number | null;
 }

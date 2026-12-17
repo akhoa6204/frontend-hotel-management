@@ -10,6 +10,7 @@ import type { SearchFilter } from "@constant/internal/SearchFilter";
 import type { DialogState } from "@constant/internal/DialogState";
 import StaffPromotionService from "@services/staff/promotion.service";
 import StaffRoomTypeService from "@services/staff/roomType.service";
+import StaffExtraServiceService from "@services/staff/extraService.service";
 
 const initialFilters: SearchFilter = {
   q: "",
@@ -24,7 +25,7 @@ const getErrorMessage = (error: unknown, fallback: string) => {
 };
 export type PromotionForm = Omit<
   PromotionResponse,
-  "id" | "quotaUsed" | "active"
+  "id" | "quotaUsed" | "active" | "status"
 >;
 const initialForm: PromotionForm = {
   name: "",
@@ -41,6 +42,29 @@ const initialForm: PromotionForm = {
   autoApplied: false,
   quotaTotal: 100,
   stackable: false,
+  roomTypeIds: [],
+  minNights: null,
+  minAdvanceDays: null,
+  maxAdvanceDays: null,
+  giftServiceId: null,
+};
+
+const optionalNumber = (value?: number | null) =>
+  value == null || Number.isNaN(Number(value)) ? null : Number(value);
+
+const conditionPayload = (form: PromotionForm) => ({
+  roomTypeIds: form.roomTypeIds?.length ? form.roomTypeIds : null,
+  minNights: optionalNumber(form.minNights),
+  minAdvanceDays: optionalNumber(form.minAdvanceDays),
+  maxAdvanceDays: optionalNumber(form.maxAdvanceDays),
+  giftServiceId:
+    form.discountType === "FREE_SERVICE" ? optionalNumber(form.giftServiceId) : null,
+});
+
+/** Random 8-character promotion code, without look-alike characters. */
+export const randomPromotionCode = () => {
+  const alphabet = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+  return Array.from({ length: 8 }, () => alphabet[Math.floor(Math.random() * alphabet.length)]).join("");
 };
 export const getPromotionLabels = (
   promotion: PromotionResponse,
@@ -53,10 +77,9 @@ export const getPromotionLabels = (
         ? t("scopes.SERVICE", { ns: "promotions" })
         : t("scopes.INVOICE", { ns: "promotions" });
 
-  const discountTypeTransform =
-    promotion.discountType === "FIXED_AMOUNT"
-      ? t("discountTypes.FIXED_AMOUNT", { ns: "promotions" })
-      : t("discountTypes.PERCENTAGE", { ns: "promotions" });
+  const discountTypeTransform = t(`discountTypes.${promotion.discountType}`, {
+    ns: "promotions",
+  });
 
   const usedLabel =
     promotion.quotaTotal == null
@@ -120,6 +143,16 @@ const usePromotionManagement = () => {
     staleTime: 30_000,
   });
 
+  const { data: serviceResponse } = useQuery({
+    queryKey: ["extraServices", "promotion-gift"],
+    queryFn: () => StaffExtraServiceService.getAll({ q: "", page: 1, limit: 100 }),
+    staleTime: 60_000,
+  });
+  const services = useMemo(
+    () => serviceResponse?.data || [],
+    [serviceResponse?.data],
+  );
+
   const roomTypes = useMemo(
     () => roomTypeResponse?.data || [],
     [roomTypeResponse?.data],
@@ -165,6 +198,7 @@ const usePromotionManagement = () => {
         maxDiscountAmount: Number(form.maxDiscountAmount) || undefined,
         stackable: Boolean(form.stackable),
         quotaTotal: form.quotaTotal || 100,
+        ...conditionPayload(form),
       }),
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: ["promotions"] });
@@ -196,6 +230,7 @@ const usePromotionManagement = () => {
         maxDiscountAmount: Number(form.maxDiscountAmount) || undefined,
         stackable: Boolean(form.stackable),
         quotaTotal: form.quotaTotal || 100,
+        ...conditionPayload(form),
       }),
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: ["promotions"] });
@@ -254,6 +289,7 @@ const usePromotionManagement = () => {
 
     handleDeletePromotion,
     roomTypes,
+    services,
 
     alert,
     closeSnackbar,
