@@ -29,6 +29,7 @@ export { default as PaymentPage } from "./common/payment-page";
 export { default as SettingsPage } from "./admin/settings";
 export { default as RoomCalendarPage } from "./admin/room-calendar";
 export { default as MaintenancePage } from "./admin/maintenance";
+export { default as GuestRequestsPage } from "./admin/guest-requests";
 export { default as GuestsPage } from "./admin/guests";
 export { default as GuestDetailPage } from "./admin/guest-detail";
 export { default as CashierPage } from "./admin/cashier";

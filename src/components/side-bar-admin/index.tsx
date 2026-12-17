@@ -129,6 +129,12 @@ const menuGroups: MenuGroup[] = [
         allowedRoles: ["ADMIN", "MANAGER", "RECEPTIONIST", "HOUSEKEEPING"],
       },
       {
+        labelKey: "items.guestRequests",
+        icon: <RoomServiceOutlinedIcon />,
+        path: "/manager/guest-requests",
+        allowedRoles: ["ADMIN", "MANAGER", "RECEPTIONIST", "HOUSEKEEPING"],
+      },
+      {
         labelKey: "items.schedules",
         icon: <CalendarMonthOutlinedIcon />,
         path: "/manager/shifts",
