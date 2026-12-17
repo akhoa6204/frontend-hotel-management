@@ -6,11 +6,7 @@ import type { RoomTypeResponse } from "@constant/response/RoomTypeResponse";
 import type { RoomTypeUpdateRequest } from "@constant/request/RoomTypeUpdateRequest";
 import type { AmenityResponse } from "@constant/response/AmenityResponse";
 import type { RoomTypeImageResponse } from "@constant/response/RoomTypeImageResponse";
-import UploadImageService from "@services/UploadImageService";
-import type {
-  RoomTypeCreationRequest,
-  RoomTypeImageMetadata,
-} from "@constant/request/RoomTypeCreationRequest";
+import type { RoomTypeCreationRequest } from "@constant/request/RoomTypeCreationRequest";
 import type { SearchFilter } from "@constant/internal/SearchFilter";
 import StaffRoomTypeService from "@services/staff/roomType.service";
 import StaffAmenityService from "@services/staff/amenity.service";
@@ -54,7 +50,6 @@ const initialForm: UpsertFormRoomType = {
   capacity: undefined,
   description: "",
   amenities: [],
-  roomTypeImages: [],
   files: [],
   amenitiesResponse: [],
   roomTypeImagesResponse: [],
@@ -96,46 +91,24 @@ const useRoomTypesManagement = () => {
         }),
       async () => {
         setIsUploadingImages(form.files.length > 0);
-        const uploadedImageMetadata: RoomTypeImageMetadata[] = [];
-        let entityMutationStarted = false;
         try {
-          await Promise.all(
-            form.files.map(async (file, index) => {
-              const image = await UploadImageService.upload({
-                file,
-                context: "room-types",
-              });
-              uploadedImageMetadata[index] = {
-                secureUrl: image.secure_url,
-                publicId: image.public_id,
-              };
-            }),
-          );
-
-          const existingImageMetadata = (form.roomTypeImagesResponse || [])
-            .filter((image) => !image.url.startsWith("blob:"))
-            .map((image) => ({
-              secureUrl: image.url,
-              publicId: image.publicId,
-              alt: image.alt,
-            }));
-          const roomTypeImageMetadata = [
-            ...existingImageMetadata,
-            ...uploadedImageMetadata,
-          ];
-          const roomTypeImages = roomTypeImageMetadata.map(
-            (image) => image.secureUrl,
-          );
-
-          entityMutationStarted = true;
+          // Images go to the backend as multipart files; the backend uploads
+          // them to Cloudinary and keeps the listed existing image ids.
+          const imageIds = (form.roomTypeImagesResponse || [])
+            .map((image) => image.id)
+            .filter((id): id is number => typeof id === "number");
 
           if (dialogState.mode === "EDIT" && editingId) {
             await updateMutation.mutateAsync({
               id: editingId,
               payload: {
-                ...form,
-                roomTypeImages,
-                roomTypeImageMetadata,
+                name: form.name,
+                description: form.description,
+                basePrice: form.basePrice,
+                capacity: form.capacity,
+                amenities: form.amenities || [],
+                imageIds,
+                images: form.files,
               },
             });
           } else {
@@ -145,30 +118,11 @@ const useRoomTypesManagement = () => {
               basePrice: form.basePrice || 0,
               capacity: form.capacity || 2,
               amenities: form.amenities || [],
-              roomTypeImages,
-              roomTypeImageMetadata,
+              images: form.files,
             });
           }
-        } catch (error) {
-          await Promise.allSettled(
-            uploadedImageMetadata
-              .map((image) => image.publicId)
-              .filter((publicId): publicId is string => Boolean(publicId))
-              .map((publicId) =>
-                UploadImageService.deleteUploadedImage(publicId),
-              ),
-          );
-
-          if (!entityMutationStarted) {
-            showError(
-              getErrorMessage(
-                error,
-                dialogState.mode === "EDIT"
-                  ? t("notifications.updateError")
-                  : t("notifications.createError"),
-              ),
-            );
-          }
+        } catch {
+          // Mutation onError already shows the message.
         } finally {
           setIsUploadingImages(false);
         }
@@ -238,12 +192,6 @@ const useRoomTypesManagement = () => {
       capacity: roomTypeDetail.capacity || undefined,
       description: roomTypeDetail.description || "",
       amenities: roomTypeDetail.amenities.map((amenity) => amenity.id),
-      roomTypeImages: roomTypeDetail.roomTypeImages?.map((image) => image.url),
-      roomTypeImageMetadata: roomTypeDetail.roomTypeImages?.map((image) => ({
-        secureUrl: image.url,
-        publicId: image.publicId,
-        alt: image.alt,
-      })),
       amenitiesResponse: roomTypeDetail.amenities || [],
       roomTypeImagesResponse: roomTypeDetail.roomTypeImages || [],
       files: [],
