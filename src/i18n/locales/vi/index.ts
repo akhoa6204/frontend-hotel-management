@@ -3281,6 +3281,21 @@ const vi = {
       footer: "Cảm ơn quý khách!",
     },
   },
+  search: {
+    placeholder: "Tìm mã đặt phòng, khách, SĐT, phòng, hoá đơn…",
+    loading: "Đang tìm…",
+    empty: "Không tìm thấy kết quả.",
+    bookings: "Đặt phòng",
+    guests: "Khách",
+    rooms: "Phòng",
+    invoices: "Hoá đơn",
+    room: "Phòng",
+    floor: "Tầng {{floor}}",
+    blacklist: "Danh sách đen",
+    corporate: "Doanh nghiệp",
+    note: "Ghi chú khách",
+    status: { PENDING: "Chờ xác nhận", CONFIRMED: "Đã xác nhận", CHECKED_IN: "Đang ở", CHECKED_OUT: "Đã trả phòng", CANCELLED: "Đã huỷ", NO_SHOW: "Không đến", OVERDUE: "Quá hạn" },
+  },
 } as const;
 
 export default vi;

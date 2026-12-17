@@ -1,3 +1,4 @@
+import GuestProfileBadge from "@components/GuestProfileBadge";
 import {
   Dialog,
   DialogTitle,
@@ -332,6 +333,7 @@ export default function BookingViewDialog() {
               <Chip label={t(`status.${bookingDetail.status}`, { ns: "bookings" })} size="small" sx={{ height: 25, bgcolor: status.background, color: status.color, fontSize: 12, fontWeight: 650 }} />
             </Stack>
             <Typography sx={{ mt: 0.75, fontSize: 13.5, fontWeight: 600 }}>{bookingDetail.guestName}</Typography>
+            <GuestProfileBadge bookingId={bookingDetail.id} />
             <Typography sx={{ mt: 0.25, color: "#667085", fontSize: 12.5 }}>
               {bookingDetail.room.name} · {bookingDetail.room.roomType.name} · {dayjs(bookingDetail.checkInDate).format("DD/MM/YYYY")} → {dayjs(bookingDetail.checkOutDate).format("DD/MM/YYYY")} · {t("detail.nightCount", { ns: "bookings", count: nights })}
             </Typography>
