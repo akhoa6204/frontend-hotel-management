@@ -206,6 +206,19 @@ export default function RoomUpsertDialog({
                       </Typography>
                     )}
                   </Grid>
+                  <Grid size={{ xs: 12, sm: 6 }}>
+                    <InputLabel shrink sx={{ color: "#475467", fontSize: 13, fontWeight: 600 }}>
+                      {t("createDialog.floor", { ns: "rooms" })}
+                    </InputLabel>
+                    <TextField
+                      fullWidth
+                      size="small"
+                      type="number"
+                      placeholder={t("createDialog.floorPlaceholder", { ns: "rooms" })}
+                      value={values.floor ?? ""}
+                      onChange={(event) => onChange("floor", event.target.value === "" ? null : Number(event.target.value))}
+                    />
+                  </Grid>
                 </Grid>
               </Box>
 

@@ -15,6 +15,17 @@ import RoomCard from "./components/RoomCard";
 import RoomCardSkeleton from "./components/RoomCardSkeleton";
 import Pager from "@components/pager";
 import useRoomManagement from "./useRoomManagement";
+import type { RoomResponse } from "@constant/response/RoomResponse";
+
+/** Rooms grouped by floor, lowest first; rooms without a floor last. */
+const groupByFloor = (rooms: RoomResponse[]) => {
+  const groups = new Map<number | null, RoomResponse[]>();
+  rooms.forEach((room) => {
+    const key = room.floor ?? null;
+    groups.set(key, [...(groups.get(key) ?? []), room]);
+  });
+  return [...groups.entries()].sort(([a], [b]) => (a == null ? 1 : b == null ? -1 : a - b));
+};
 import { useTranslation } from "react-i18next";
 
 export default function RoomManagement() {
@@ -112,18 +123,27 @@ export default function RoomManagement() {
             <Box sx={{ py: 7, textAlign: "center", bgcolor: "#FFFFFF", border: "1px solid #E4E7EC", borderRadius: "11px" }}><Typography fontWeight={650}>{t("empty", { ns: "rooms" })}</Typography><Typography variant="body2" color="text.secondary" sx={{ mt: 0.5 }}>{t("emptyHint", { ns: "rooms" })}</Typography></Box>
           ) : (
             <>
-              <Grid container spacing={2}>
-                {rooms.map((room) => (
-                  <Grid key={room.id} size={{ xs: 12, sm: 6, lg: 4, xl: 3 }}>
-                    <RoomCard
-                      room={room}
-                      onEdit={() => openEditDialog(room.id)}
-                      onDelete={deleteRoom}
-                      onEditStatus={editStatusRoomHandler}
-                    />
+              {groupByFloor(rooms).map(([floor, list]) => (
+                <Box key={floor ?? "none"} sx={{ mb: 2.5 }}>
+                  {rooms.some((room) => room.floor != null) && (
+                    <Typography sx={{ fontSize: 13, fontWeight: 700, color: "#475467", mb: 1 }}>
+                      {floor == null ? t("floorUnknown", { ns: "rooms" }) : t("floorLabel", { ns: "rooms", floor })} · {list.length}
+                    </Typography>
+                  )}
+                  <Grid container spacing={2}>
+                    {list.map((room) => (
+                      <Grid key={room.id} size={{ xs: 12, sm: 6, lg: 4, xl: 3 }}>
+                        <RoomCard
+                          room={room}
+                          onEdit={() => openEditDialog(room.id)}
+                          onDelete={deleteRoom}
+                          onEditStatus={editStatusRoomHandler}
+                        />
+                      </Grid>
+                    ))}
                   </Grid>
-                ))}
-              </Grid>
+                </Box>
+              ))}
               {totalPages > 1 && (
                 <Box mt={2} display="flex" justifyContent="center">
                   <Pager

@@ -233,6 +233,8 @@ const vi = {
         },
       },
       rooms: {
+    floorLabel: "Tầng {{floor}}",
+    floorUnknown: "Chưa có tầng",
         eyebrow: "KHÔNG GIAN NGHỈ DƯỠNG",
         title: "Phòng dành cho những ngày thật chậm.",
         viewAll: "Xem tất cả hạng phòng",
@@ -1166,6 +1168,8 @@ const vi = {
     },
 
     createDialog: {
+      floor: "Tầng",
+      floorPlaceholder: "Để trống sẽ lấy theo số phòng (301 → tầng 3)",
       adults: "Người lớn",
       children: "Trẻ em",
       extraBeds: "Giường phụ",
@@ -1642,6 +1646,14 @@ const vi = {
   },
 
   housekeeping: {
+    autoAssign: {
+      action: "Tự động phân công",
+      running: "Đang phân công...",
+      done: "Đã phân công {{count}} việc: {{staff}}",
+      nothing: "Không còn việc nào chưa phân công",
+      noStaff: "Không có nhân viên buồng phòng nào trong ca lúc này",
+      failed: "Không phân công được, vui lòng thử lại",
+    },
     inspection: {
       open: "Checklist kiểm phòng",
       title: "Checklist kiểm phòng",

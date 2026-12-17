@@ -234,6 +234,8 @@ const en = {
         },
       },
       rooms: {
+    floorLabel: "Floor {{floor}}",
+    floorUnknown: "No floor",
         eyebrow: "RESTFUL SPACES",
         title: "Rooms made for unhurried days.",
         viewAll: "View All Room Types",
@@ -1162,6 +1164,8 @@ const en = {
     },
 
     createDialog: {
+      floor: "Floor",
+      floorPlaceholder: "Left empty, taken from the room number (301 → floor 3)",
       adults: "Adults",
       children: "Children",
       extraBeds: "Extra beds",
@@ -1638,6 +1642,14 @@ const en = {
   },
 
   housekeeping: {
+    autoAssign: {
+      action: "Auto-assign",
+      running: "Assigning...",
+      done: "Assigned {{count}} tasks: {{staff}}",
+      nothing: "No unassigned tasks left",
+      noStaff: "No housekeeping staff on shift right now",
+      failed: "Could not assign, please try again",
+    },
     inspection: {
       open: "Inspection checklist",
       title: "Inspection checklist",
