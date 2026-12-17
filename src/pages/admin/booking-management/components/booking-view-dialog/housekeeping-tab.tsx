@@ -17,6 +17,8 @@ import type { HouseKeepingTaskResponse } from "@constant/response/HousekeepingRe
 import { useBookingManagementContext } from "@context/booking-management";
 import type { HousekeepingTaskStatus } from "@enums/HousekeepingTaskStatus";
 import { useTranslation } from "react-i18next";
+import { useState } from "react";
+import InspectionChecklistDialog from "@components/InspectionChecklistDialog";
 
 export default function HousekeepingTab() {
   const { t } = useTranslation(["bookings", "common"]);
@@ -33,7 +35,10 @@ export default function HousekeepingTab() {
     housekeepingDetail,
     handleUpdateTask,
     bookingDetail,
+    showSuccess,
+    showError,
   } = useBookingManagementContext();
+  const [checklistTaskId, setChecklistTaskId] = useState<number | null>(null);
   return (
     <Grid container spacing={{ xs: 3, md: 2.5 }}>
       <Grid size={{ xs: 12, md: 5 }} sx={{ borderRight: { md: "1px solid #E4E7EC" }, pr: { md: 2.5 } }}>
@@ -155,6 +160,11 @@ export default function HousekeepingTab() {
                   <Typography>
                     {t(`housekeepingTypes.${housekeepingDetail.type}`, { ns: "bookings" })}
                   </Typography>
+                  {housekeepingDetail.type === "INSPECTION" && (
+                    <Button size="small" variant="outlined" sx={{ mt: 1 }} onClick={() => setChecklistTaskId(housekeepingDetail.id)}>
+                      {t("inspection.open", { ns: "housekeeping" })}
+                    </Button>
+                  )}
                 </Grid>
 
                 <Grid size={{ xs: 12, md: 6 }}>
@@ -228,6 +238,13 @@ export default function HousekeepingTab() {
           ) || <Box sx={{ minHeight: 280, display: "grid", placeItems: "center", textAlign: "center" }}><Box><Typography fontWeight={600}>{t("detail.chooseTask", { ns: "bookings" })}</Typography><Typography variant="body2" color="text.secondary">{t("detail.chooseTaskHint", { ns: "bookings" })}</Typography></Box></Box>
         )}
       </Grid>
+      <InspectionChecklistDialog
+        open={checklistTaskId != null}
+        taskId={checklistTaskId}
+        canCharge={bookingDetail?.status === "CHECKED_IN"}
+        onClose={() => setChecklistTaskId(null)}
+        onNotify={(kind, message) => (kind === "success" ? showSuccess(message) : showError(message))}
+      />
     </Grid>
   );
 }

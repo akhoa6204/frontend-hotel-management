@@ -1,3 +1,4 @@
+import { useState } from "react";
 import EntityPickerField from "@components/entity-picker-field";
 import type { DialogMode } from "@constant/internal/DialogState";
 import type { RoomResponse } from "@constant/response/RoomResponse";
@@ -22,6 +23,7 @@ import {
   useTheme,
 } from "@mui/material";
 import type { TaskForm } from "../../useHouseKeeping";
+import InspectionChecklistDialog from "@components/InspectionChecklistDialog";
 import { useTranslation } from "react-i18next";
 
 interface Props {
@@ -125,6 +127,7 @@ const HousekeepingUpsertDialog = ({
   onRetryStaffOptions,
 }: Props) => {
   const { t, i18n } = useTranslation(["housekeeping", "common"]);
+  const [checklistOpen, setChecklistOpen] = useState(false);
   const theme = useTheme();
   const fullScreen = useMediaQuery(theme.breakpoints.down("sm"));
   const isCreate = mode === "CREATE";
@@ -479,6 +482,11 @@ const HousekeepingUpsertDialog = ({
             "& > :not(style) ~ :not(style)": { ml: 0 },
           }}
         >
+          {!isCreate && form.type === "INSPECTION" && form.id != null && (
+            <Button variant="outlined" onClick={() => setChecklistOpen(true)} sx={{ minHeight: 40, width: { xs: "100%", sm: "auto" }, borderRadius: "8px", mr: { sm: "auto" } }}>
+              {t("inspection.open", { ns: "housekeeping" })}
+            </Button>
+          )}
           <Button
             variant="outlined"
             color="inherit"
@@ -514,6 +522,7 @@ const HousekeepingUpsertDialog = ({
           )}
         </DialogActions>
       </Box>
+      <InspectionChecklistDialog open={checklistOpen} taskId={form.id ?? null} onClose={() => setChecklistOpen(false)} />
     </Dialog>
   );
 };
