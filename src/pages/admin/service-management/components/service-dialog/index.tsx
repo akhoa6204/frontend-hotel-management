@@ -220,6 +220,8 @@ const ServiceDialog = ({
                 >
                   <MenuItem value="SERVICE">{t("types.SERVICE", { ns: "services" })}</MenuItem>
                   <MenuItem value="EXTRA_FEE">{t("types.EXTRA_FEE", { ns: "services" })}</MenuItem>
+                  <MenuItem value="MINIBAR">{t("types.MINIBAR", { ns: "services" })}</MenuItem>
+                  <MenuItem value="COMPENSATION">{t("types.COMPENSATION", { ns: "services" })}</MenuItem>
                 </TextField>
               </Grid>
             </Grid>

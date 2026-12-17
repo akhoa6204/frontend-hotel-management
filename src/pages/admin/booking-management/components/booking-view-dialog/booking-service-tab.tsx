@@ -56,6 +56,8 @@ export default function BookingServiceTab() {
         >
           <Tab value="SERVICE" label={t("detail.serviceTab", { ns: "bookings" })} />
           <Tab value="EXTRA_FEE" label={t("detail.incidentalsTab", { ns: "bookings" })} />
+          <Tab value="MINIBAR" label={t("detail.minibarTab", { ns: "bookings" })} />
+          <Tab value="COMPENSATION" label={t("detail.compensationTab", { ns: "bookings" })} />
         </Tabs>
 
         <List className="admin-scrollbar" disablePadding sx={{ minHeight: 260, maxHeight: 360, overflowY: "auto" }}>
