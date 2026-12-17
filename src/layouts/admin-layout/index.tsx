@@ -4,6 +4,7 @@ import MenuRoundedIcon from "@mui/icons-material/MenuRounded";
 import { Box, Drawer, IconButton, Typography, useMediaQuery, useTheme } from "@mui/material";
 import { Outlet } from "react-router-dom";
 import { useTranslation } from "react-i18next";
+import GlobalSearch from "@components/GlobalSearch";
 
 const AdminLayout = () => {
   const { t } = useTranslation("navigation");
@@ -61,6 +62,10 @@ const AdminLayout = () => {
             </Typography>
           </Box>
         )}
+
+        <Box sx={{ px: { xs: 2, sm: 2.5, lg: 3 }, pt: { xs: 1.5, lg: 2 }, display: "flex", justifyContent: "flex-end" }}>
+          <GlobalSearch />
+        </Box>
 
         <Box className="admin-scrollbar" sx={{ flex: 1, minHeight: 0, overflowY: "auto", px: { xs: 2, sm: 2.5, lg: 3 }, py: { xs: 2, lg: 3 } }}>
           <Outlet />

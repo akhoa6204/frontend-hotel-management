@@ -3276,6 +3276,21 @@ const en = {
       footer: "Thank you for staying with us!",
     },
   },
+  search: {
+    placeholder: "Search booking code, guest, phone, room, invoice…",
+    loading: "Searching…",
+    empty: "No results.",
+    bookings: "Bookings",
+    guests: "Guests",
+    rooms: "Rooms",
+    invoices: "Invoices",
+    room: "Room",
+    floor: "Floor {{floor}}",
+    blacklist: "Blacklist",
+    corporate: "Corporate",
+    note: "Guest note",
+    status: { PENDING: "Pending", CONFIRMED: "Confirmed", CHECKED_IN: "In house", CHECKED_OUT: "Checked out", CANCELLED: "Cancelled", NO_SHOW: "No-show", OVERDUE: "Overdue" },
+  },
 } as const;
 
 export default en;
