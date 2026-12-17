@@ -2877,7 +2877,10 @@ const en = {
       hint: "Series 1C26TDS. The details and number are saved here; no e-invoice provider is connected yet, so issue it on the provider portal.",
       submit: "Save VAT invoice",
     },
+    refundActions: { complete: "Paid out", fail: "Cancel" },
     messages: {
+      refundCompleted: "Refund marked as paid",
+      refundFailed: "Refund cancelled",
       collected: "Collected {{amount}} · {{method}} · {{code}}",
       awaitingTransfer: "Receipt {{amount}} · transfer · {{code}} · waiting for SePay",
       refunded: "Refund of {{amount}} created for {{guest}}",

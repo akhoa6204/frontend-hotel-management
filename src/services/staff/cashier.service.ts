@@ -44,6 +44,12 @@ export const StaffCashierService = {
     const { data } = await httpClient.post(`/staff/payments/${paymentId}/refunds`, body);
     return data as { id: number; status: string; amount: number; method: string };
   },
+
+  /** Marks a pending CASH refund as paid out (SUCCESS) or cancelled (FAILED). */
+  async setRefundStatus(refundId: number, status: "SUCCESS" | "FAILED") {
+    const { data } = await httpClient.patch(`/staff/refunds/${refundId}/status`, { status });
+    return data;
+  },
 };
 
 export default StaffCashierService;

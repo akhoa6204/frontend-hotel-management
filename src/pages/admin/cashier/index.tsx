@@ -96,6 +96,15 @@ const CashierPage = () => {
     },
     onError: (error) => showError(getErrorMessage(error, t("messages.failed"))),
   });
+  const mRefundStatus = useMutation({
+    mutationFn: ({ id, status }: { id: number; status: "SUCCESS" | "FAILED" }) =>
+      StaffCashierService.setRefundStatus(id, status),
+    onSuccess: (_, { status }) => {
+      refresh();
+      showSuccess(t(status === "SUCCESS" ? "messages.refundCompleted" : "messages.refundFailed"));
+    },
+    onError: (error) => showError(getErrorMessage(error, t("messages.failed"))),
+  });
   const mEInvoice = useMutation({
     mutationFn: (body: EInvoiceRequest) => StaffCashierService.issueEInvoice(body),
     onSuccess: (invoice) => {
@@ -196,7 +205,15 @@ const CashierPage = () => {
                           {row.type === "REFUND" ? "− " : ""}{vnd(row.amount)}
                         </TableCell>
                         <TableCell>
-                          <Chip size="small" label={t(`states.${row.state}`)} sx={{ bgcolor: STATE_STYLE[row.state].bg, color: STATE_STYLE[row.state].fg, fontWeight: 600 }} />
+                          <Stack direction="row" alignItems="center" gap={1} flexWrap="wrap">
+                            <Chip size="small" label={t(`states.${row.state}`)} sx={{ bgcolor: STATE_STYLE[row.state].bg, color: STATE_STYLE[row.state].fg, fontWeight: 600 }} />
+                            {row.type === "REFUND" && row.state === "REFUND_PENDING" && row.method === "CASH" && (
+                              <>
+                                <Button size="small" variant="contained" disabled={mRefundStatus.isPending} onClick={() => mRefundStatus.mutate({ id: row.id, status: "SUCCESS" })} sx={{ borderRadius: "8px", py: 0.25 }}>{t("refundActions.complete")}</Button>
+                                <Button size="small" color="error" disabled={mRefundStatus.isPending} onClick={() => mRefundStatus.mutate({ id: row.id, status: "FAILED" })} sx={{ py: 0.25 }}>{t("refundActions.fail")}</Button>
+                              </>
+                            )}
+                          </Stack>
                         </TableCell>
                       </TableRow>
                     ))}

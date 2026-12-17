@@ -2882,7 +2882,10 @@ const vi = {
       hint: "Ký hiệu 1C26TDS. Hệ thống lưu thông tin và cấp số hoá đơn; chưa kết nối nhà cung cấp hoá đơn điện tử nên cần phát hành trên cổng của nhà cung cấp.",
       submit: "Lưu hoá đơn VAT",
     },
+    refundActions: { complete: "Đã chi tiền", fail: "Huỷ lệnh" },
     messages: {
+      refundCompleted: "Đã xác nhận chi tiền hoàn",
+      refundFailed: "Đã huỷ lệnh hoàn",
       collected: "Đã thu {{amount}} · {{method}} · {{code}}",
       awaitingTransfer: "Đã tạo phiếu thu {{amount}} · chuyển khoản · {{code}} · chờ SePay xác nhận",
       refunded: "Đã tạo lệnh hoàn {{amount}} cho {{guest}}",
